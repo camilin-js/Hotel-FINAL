@@ -19,7 +19,11 @@ namespace Hotel.Controllers
 
             return View();
         }
-
+        public ActionResult PageNotFound()
+        {
+            // Esto busca la vista Error404.cshtml que crearemos ahora
+            return View("Error404");
+        }
         public ActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";
