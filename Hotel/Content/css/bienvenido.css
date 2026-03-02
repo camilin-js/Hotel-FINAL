@@ -1,0 +1,565 @@
+﻿
+:root {
+    --primary: #0B5FA5;
+    --primary-foreground: #FFFFFF;
+    --secondary: #3FB3FF;
+    --background: #FFFFFF;
+    --foreground: #1F2937;
+    --card: #FFFFFF;
+    --border: #E6EAF0;
+    --radius: 0.5rem;
+    --muted-foreground: #667085;
+    --glow: rgba(63, 179, 255, 0.4);
+    --gradient-hero: radial-gradient(circle at top right, #E6F9FF 0%, #FFFFFF 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* --- FONDO TECNOLÓGICO --- */
+.bg-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- NAVEGACIÓN --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    background-color: var(--primary);
+    color: white;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 800;
+    font-family: 'Poppins';
+    box-shadow: 0 0 15px var(--glow);
+}
+
+.logo-text {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--foreground);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+    }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+.btn-nav-login {
+    background-color: var(--primary);
+    color: white !important;
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    padding-top: 120px;
+    min-height: 100vh;
+    background: var(--gradient-hero);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding-bottom: 4rem;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    padding: 0 2rem;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-badge {
+    background: white;
+    border: 1px solid var(--primary);
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(11, 95, 165, 0.1);
+}
+
+.hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #0F172A;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+}
+
+/* --- LA RULETA (Carousel 3D) --- */
+.carousel-viewport {
+    width: 100%;
+    padding: 2rem 0;
+    overflow: hidden;
+    perspective: 1200px;
+    position: relative;
+    z-index: 3;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+.carousel-viewport:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-50% - 1rem));
+    }
+}
+
+.card-3d {
+    width: 280px;
+    background: white;
+    padding: 1rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+    .card-3d:hover {
+        transform: scale(1.05) translateY(-15px) rotateX(5deg);
+        box-shadow: 0 20px 40px rgba(11, 95, 165, 0.15);
+        border-color: var(--secondary);
+    }
+
+    .card-3d img {
+        width: 100%;
+        height: 180px;
+        border-radius: 18px;
+        object-fit: cover;
+        margin-bottom: 1rem;
+    }
+
+.card-info {
+    text-align: left;
+}
+
+.card-tag {
+    font-size: 0.7rem;
+    color: var(--secondary);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.card-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 4px 0;
+    color: var(--foreground);
+}
+
+.stars {
+    color: #F59E0B;
+    font-size: 0.9rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-main {
+    padding: 1.1rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Efecto de "Presionado" al hacer clic */
+.btn-nav-login:active {
+    transform: scale(0.95); /* Se encoge un poquito */
+    box-shadow: 0 2px 8px rgba(11, 95, 165, 0.4);
+    transition: transform 0.1s;
+}
+/* Clase que añadiremos con JS */
+.btn-loading {
+    color: transparent !important;
+    pointer-events: none; /* Evita múltiples clics */
+    position: relative;
+}
+
+    .btn-loading::before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 50%;
+        left: 50%;
+        margin: -10px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 0.8s ease-in-out infinite;
+    }
+/* Contenedor general de la rejilla */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+/* Estilo de cada tarjeta de característica */
+.feature-item {
+    background: #ffffff;
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+    .feature-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+/* EL TRUCO PARA LOS ICONOS: El contenedor circular */
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%; /* Esto lo hace circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem; /* Centra el círculo y da espacio abajo */
+    transition: all 0.3s ease;
+}
+
+    /* Tamaños del icono interno */
+    .feature-icon i {
+        width: 28px;
+        height: 28px;
+    }
+
+/* Variaciones de colores (Pasteles) */
+.bg-blue {
+    background-color: #e0f2fe; /* Azul claro */
+    color: #0369a1; /* Azul oscuro para el icono */
+}
+
+.bg-green {
+    background-color: #f0fdf4; /* Verde claro */
+    color: #166534; /* Verde oscuro para el icono */
+}
+
+.bg-purple {
+    background-color: #f5f3ff; /* Morado claro */
+    color: #5b21b6; /* Morado oscuro para el icono */
+}
+
+/* Ajuste de los títulos */
+.feature-item h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #1f2937;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* Efecto de brillo (Glint) que pasa por el botón */
+.btn-nav-login {
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-nav-login::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(30deg);
+        transition: all 0.6s ease;
+    }
+
+    .btn-nav-login:hover::after {
+        left: 120%; /* El brillo cruza el botón al pasar el mouse */
+    }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 20px rgba(11, 95, 165, 0.2);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px var(--glow);
+    }
+
+.btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--border);
+}
+
+    .btn-outline:hover {
+        background: #F8FAFC;
+        border-color: var(--primary);
+    }
+
+/* --- FEATURES --- */
+.features {
+    padding: 6rem 10%;
+    background: white;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-item {
+    padding: 3rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+    .feature-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        border-color: var(--secondary);
+    }
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+
+    .feature-icon i {
+        width: 28px;
+        height: 28px;
+    }
+
+/* Estas clases son vitales para que se vean los colores */
+.bg-blue {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.bg-green {
+    background-color: #f0fdf4;
+    color: #166534;
+}
+
+.bg-purple {
+    background-color: #f5f3ff;
+    color: #5b21b6;
+}
+/* --- FOOTER (Estilo Oscuro Inmersivo) --- */
+.footer {
+    background: #0F172A;
+    color: #F3F4F6;
+    padding: 5rem 10% 2rem;
+    border-top: 4px solid var(--primary);
+    border-radius: 40px 40px 0 0;
+    margin-top: 4rem;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-brand .logo-icon {
+    background: white;
+    color: var(--primary);
+}
+
+.footer-brand .logo-text {
+    color: white;
+}
+
+.footer-col h4 {
+    color: white;
+    font-family: 'Poppins';
+    margin-bottom: 1.5rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-col a {
+    color: #9CA3AF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+    .footer-col a:hover {
+        color: var(--secondary);
+    }
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid #374151;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+    color: #9CA3AF;
+}
+
+    .social-icons i:hover {
+        color: white;
+        cursor: pointer;
+    }
+
+@media (max-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .carousel-track {
+        animation-duration: 25s;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+}
