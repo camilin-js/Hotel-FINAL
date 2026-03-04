@@ -13,22 +13,20 @@ namespace Hotel.Controllers
             return View();
         }
 
-        public ActionResult About()
+        public ActionResult habitaciones()
         {
-            ViewBag.Message = "Your application description page.";
-
-            return View();
+            return View("~/Views/cliente/habitaciones.cshtml");
         }
+
+        public ActionResult detalle()
+        {
+            
+            return View("~/Views/cliente/detalle.cshtml");
+        }
+
         public ActionResult PageNotFound()
         {
-            // Esto busca la vista Error404.cshtml que crearemos ahora
             return View("Error404");
-        }
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
-
-            return View();
         }
     }
 }

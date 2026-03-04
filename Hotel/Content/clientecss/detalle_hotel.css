@@ -1,0 +1,99 @@
+
+/* ══════════════════════════════════════════════════════════════════
+   ESTILOS DE SERVICIOS EXTRA - GRANDSTAY HOTEL
+   ══════════════════════════════════════════════════════════════════ */
+
+.extra-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-top: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.extra-service-item {
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+}
+
+.extra-service-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.service-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.service-checkbox-label:hover {
+    transform: translateX(5px);
+}
+
+.service-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #c5a059;
+    cursor: pointer;
+}
+
+.service-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-name {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.service-price {
+    font-size: 0.875rem;
+    color: #c5a059;
+    font-weight: 600;
+}
+
+/* Sidebar Added Services Listing */
+.itinerary-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.itinerary-item:last-child {
+    border-bottom: none;
+}
+
+.itinerary-item-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0;
+    color: #1e293b;
+}
+
+.itinerary-item-price {
+    font-size: 0.75rem;
+    color: #c5a059;
+    margin: 0;
+    font-weight: 600;
+}
+
+.itinerary-empty {
+    text-align: center;
+    padding: 1.5rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-style: italic;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}

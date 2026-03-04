@@ -1,0 +1,884 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Reserva las mejores habitaciones en GrandStay Hotel. Suites de lujo, habitaciones dobles y servicios premium para una estancia inolvidable.">
+    <title>GrandStay Hotel – Reserva de Habitaciones</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+          rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <span class="logo-text">GrandStay Hotel</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <a href="#" class="nav-link active" id="nav-inicio">
+                <i data-lucide="home"></i> Inicio
+            </a>
+            <a href="#rooms-section" class="nav-link" id="nav-rooms">
+                <i data-lucide="door-open"></i> Habitaciones
+            </a>
+            <a href="#" class="nav-link" id="nav-servicios">
+                <i data-lucide="utensils"></i> Servicios
+            </a>
+            <a href="mis-reservas.html" class="nav-link" id="nav-mis-reservas">
+                <i data-lucide="calendar"></i> Mis Reservas
+            </a>
+        </div>
+
+        <div class="nav-right">
+
+            <!-- Chat IA -->
+            <div class="nav-icon-wrapper">
+                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                    <i data-lucide="bot"></i>
+                </button>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="nav-icon-wrapper" id="btn-notificaciones">
+                <button class="icon-btn notification" aria-label="Notificaciones">
+                    <i data-lucide="bell"></i>
+                    <span class="dot"></span>
+                </button>
+                <div class="dropdown notif-dropdown" id="notif-dropdown">
+                    <p class="dropdown-title">Notificaciones</p>
+                    <div class="notif-item unread">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <p>¡Nueva oferta en Playa Paraíso!</p>
+                            <span>Hace 5 min</span>
+                        </div>
+                    </div>
+                    <div class="notif-item unread">
+                        <i data-lucide="tag"></i>
+                        <div>
+                            <p>Tu reserva fue confirmada</p>
+                            <span>Hace 1 hora</span>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <i data-lucide="star"></i>
+                        <div>
+                            <p>Califícanos tu experiencia</p>
+                            <span>Ayer</span>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-footer">Ver todas</a>
+                </div>
+            </div>
+
+            <!-- Recomendaciones IA -->
+            <div class="nav-icon-wrapper" id="btn-ia">
+                <button class="icon-btn ia-btn" aria-label="Recomendaciones IA">
+                    <i data-lucide="wand-2"></i>
+                </button>
+                <div class="dropdown ia-dropdown" id="ia-dropdown">
+                    <p class="dropdown-title"><i data-lucide="sparkles"></i> IA Recomienda</p>
+                    <div class="ia-card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=120&q=80"
+                             alt="Airlie Beach">
+                        <div>
+                            <strong>Airlie Beach</strong>
+                            <p>Perfecta para tus preferencias</p>
+                        </div>
+                    </div>
+                    <div class="ia-card">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=120&q=80"
+                             alt="Machu Picchu">
+                        <div>
+                            <strong>Machu Picchu</strong>
+                            <p>Tendencia esta semana</p>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-footer">Ver más sugerencias</a>
+                </div>
+            </div>
+
+            <!-- Perfil -->
+            <div class="nav-icon-wrapper" id="btn-perfil">
+                <button class="icon-btn avatar-btn" aria-label="Perfil">
+                    <span class="avatar-initials">RG</span>
+                </button>
+                <div class="dropdown perfil-dropdown" id="perfil-dropdown">
+                    <div class="perfil-header">
+                        <div class="avatar-lg">RG</div>
+                        <div>
+                            <p class="perfil-name">Ronald García</p>
+                            <p class="perfil-email">ronald@email.com</p>
+                        </div>
+                    </div>
+                    <a href="cliente_perfil.html" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+                    <hr class="dropdown-divider">
+                    <a href="/login.html" class="dropdown-item danger">
+                        <i data-lucide="log-out"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hamburger mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#" class="mobile-link active">Inicio</a>
+        <a href="#destinations-section" class="mobile-link">Destinos</a>
+        <a href="#" class="mobile-link">Recomendaciones</a>
+        <a href="#" class="mobile-link">Mis Viajes</a>
+        <hr>
+        <a href="#" class="mobile-link">Mi Perfil</a>
+        <a href="../../public/inicio.html" class="mobile-link danger">Cerrar Sesión</a>
+    </div>
+
+    <!-- ═══════════════════════════ HERO / CARRUSEL ═══════════════════════════ -->
+    <section class="carousel-section" aria-label="Carrusel de habitaciones destacadas">
+        <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide active"
+                 style="background-image: url('/hotel_presidential_suite_1772641850467.png')">
+                <div class="slide-overlay">
+                    <span class="slide-badge">👑 Premium</span>
+                    <h2 class="slide-title">Suite Presidencial</h2>
+                    <p class="slide-subtitle">Vista Panorámica • Jacuzzi Privado • Mayordomo</p>
+                    <a href="#" class="slide-btn">Reservar ahora</a>
+                </div>
+            </div>
+            <div class="carousel-slide"
+                 style="background-image: url('/hotel_junior_suite_1772641868771.png')">
+                <div class="slide-overlay">
+                    <span class="slide-badge">✨ Elegancia</span>
+                    <h2 class="slide-title">Junior Suite Deluxe</h2>
+                    <p class="slide-subtitle">Sala de estar • Cama King • Minibar Premium</p>
+                    <a href="#" class="slide-btn">Ver disponibilidad</a>
+                </div>
+            </div>
+            <div class="carousel-slide"
+                 style="background-image: url('/hotel_standard_double_1772641887020.png')">
+                <div class="slide-overlay">
+                    <span class="slide-badge">🛌 Familiar</span>
+                    <h2 class="slide-title">Doble Estándar</h2>
+                    <p class="slide-subtitle">Dos camas queen • Escritorio • WiFi 6G</p>
+                    <a href="#" class="slide-btn">Detalles</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles del carrusel -->
+        <button class="carousel-btn prev" id="carousel-prev" aria-label="Anterior">
+            <i data-lucide="chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" id="carousel-next" aria-label="Siguiente">
+            <i data-lucide="chevron-right"></i>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-dots" id="carousel-dots">
+            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Barra de progreso automático -->
+        <div class="carousel-progress" id="carousel-progress"></div>
+    </section>
+
+    <!-- ═══════════════════════════ BÚSQUEDA + FILTROS ═══════════════════════════ -->
+    <section class="search-section">
+        <div class="search-container">
+            <!-- Barra de búsqueda principal -->
+            <div class="search-bar-wrapper">
+                <div class="search-input-group">
+                    <i data-lucide="search" class="search-icon-input"></i>
+                    <input type="text" id="search-input"
+                           placeholder="¿Qué buscas? Suite, doble, cama extra..." class="search-input-main"
+                           autocomplete="off">
+                    <button class="search-clear" id="search-clear" aria-label="Limpiar búsqueda" style="display:none;">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <button class="search-btn" id="search-btn">
+                    <i data-lucide="search"></i> Buscar
+                </button>
+            </div>
+
+            <!-- Panel de filtros -->
+            <div class="filters-panel">
+                <div class="filters-scroll">
+
+                    <!-- Filtro: Tipo de Habitación -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i data-lucide="bed"></i> Tipo de Habitación</label>
+                        <div class="filter-chips" id="filter-categoria">
+                            <button class="chip active" data-value="todos">Todos</button>
+                            <button class="chip" data-value="presidencial">👑 Presidencial</button>
+                            <button class="chip" data-value="junior">✨ Junior Suite</button>
+                            <button class="chip" data-value="doble">🛌 Doble</button>
+                            <button class="chip" data-value="individual">👤 Individual</button>
+                            <button class="chip" data-value="familiar">👨‍👩‍👧‍👦 Familiar</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtro: Precio -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i data-lucide="dollar-sign"></i> Rango de Precio</label>
+                        <div class="filter-chips" id="filter-presupuesto">
+                            <button class="chip active" data-value="todos">Todos</button>
+                            <button class="chip" data-value="economico">� Económica</button>
+                            <button class="chip" data-value="premium">⭐ Premium</button>
+                            <button class="chip" data-value="lujo">💎 Gran Lujo</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtro: Vista / Planta -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i data-lucide="building"></i> Vista / Ubicación</label>
+                        <div class="filter-chips" id="filter-clima">
+                            <button class="chip active" data-value="todos">Todas</button>
+                            <button class="chip" data-value="mar">🌊 Vista al Mar</button>
+                            <button class="chip" data-value="ciudad">�️ Ciudad</button>
+                            <button class="chip" data-value="jardin">� Jardín Interior</button>
+                            <button class="chip" data-value="terraza">☀️ Terraza Privada</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtro: Servicios In-Room -->
+                    <div class="filter-group">
+                        <label class="filter-label"><i data-lucide="check-circle"></i> Servicios</label>
+                        <div class="filter-chips" id="filter-actividad">
+                            <button class="chip active" data-value="todas">Todos</button>
+                            <button class="chip" data-value="wifi">📶 WiFi Premium</button>
+                            <button class="chip" data-value="mini">🥂 Minibar</button>
+                            <button class="chip" data-value="spa">🛁 Jacuzzi</button>
+                            <button class="chip" data-value="office">💼 Office Zone</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtro: Ordenar -->
+                    <div class="filter-group sort-group">
+                        <label class="filter-label"><i data-lucide="arrow-up-down"></i> Ordenar por</label>
+                        <select class="sort-select" id="sort-select">
+                            <option value="relevancia">Destacadas</option>
+                            <option value="precio-asc">Menor precio</option>
+                            <option value="precio-desc">Mayor precio</option>
+                            <option value="rating">Mejor valoradas</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Resumen activo de filtros -->
+                <div class="active-filters" id="active-filters" style="display:none;">
+                    <span class="active-filters-label">Filtros aplicados:</span>
+                    <div class="active-chips" id="active-chips"></div>
+                    <button class="clear-all-btn" id="clear-all-btn">
+                        <i data-lucide="x"></i> Limpiar filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ DESTINOS ═══════════════════════════ -->
+    <main class="destinations-section" id="rooms-section">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2><i data-lucide="key"></i> <span id="results-count">8</span> Habitaciones Disponibles</h2>
+                <p class="section-subtitle">Selecciona la habitación que mejor se adapte a tu viaje</p>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" id="view-grid" aria-label="Vista cuadrícula">
+                    <i data-lucide="grid-3x3"></i>
+                </button>
+                <button class="view-btn" id="view-list" aria-label="Vista lista">
+                    <i data-lucide="list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de destinos -->
+        <div class="destinations-grid" id="destinations-grid">
+
+            <!-- Card 1: Presidential Suite -->
+            <article class="card" data-categoria="presidencial" data-presupuesto="lujo" data-clima="mar"
+                     data-actividad="spa" data-price="850" data-rating="5.0">
+                <div class="card-image">
+                    <img src="/hotel_presidential_suite_1772641850467.png"
+                         alt="Suite Presidencial" loading="lazy">
+                    <span class="badge category">👑 Presidencial</span>
+                    <span class="badge status premium">Top Seller</span>
+                    <button class="favorite-btn" data-id="1" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Suite Presidencial</h3>
+                        <span class="rating">★ 5.0</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Piso 15 - Vista al Mar</p>
+                    <p class="description">
+                        La máxima expresión de lujo. 120m², cama King size, terraza privada con jacuzzi 
+                        y servicio de mayordomo las 24 horas.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🛁 Jacuzzi</span>
+                        <span class="tag">� WiFi 6</span>
+                        <span class="tag">🥂 Minibar</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$850</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/1" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: Junior Suite -->
+            <article class="card" data-categoria="junior" data-presupuesto="premium" data-clima="jardin"
+                     data-actividad="wifi" data-price="420" data-rating="4.9">
+                <div class="card-image">
+                    <img src="/hotel_junior_suite_1772641868771.png"
+                         alt="Junior Suite Deluxe" loading="lazy">
+                    <span class="badge category">✨ Junior Suite</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="2" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Junior Suite Deluxe</h3>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Piso 5 al 10 - Vista Jardín</p>
+                    <p class="description">
+                        Espaciosa suite con zona de estar independiente, acabados en madera noble 
+                        y las comodidades tecnológicas más modernas.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🧊 Aire Acond.</span>
+                        <span class="tag">💼 Office</span>
+                        <span class="tag">☕ Nespresso</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$420</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/2" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3: Double Standard -->
+            <article class="card" data-categoria="doble" data-presupuesto="economico" data-clima="ciudad"
+                     data-actividad="wifi" data-price="180" data-rating="4.7">
+                <div class="card-image">
+                    <img src="/hotel_standard_double_1772641887020.png"
+                         alt="Doble Estándar" loading="lazy">
+                    <span class="badge category">🛌 Doble</span>
+                    <span class="badge status available">Mejor Precio</span>
+                    <button class="favorite-btn" data-id="3" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Doble Estándar</h3>
+                        <span class="rating">★ 4.7</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Alas Este y Oeste</p>
+                    <p class="description">
+                        Habitación clásica y funcional perfecta para parejas o viajes de negocios. 
+                        Equipada con dos camas individuales o una doble.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">📶 WiFi</span>
+                        <span class="tag">📺 Smart TV</span>
+                        <span class="tag">🚿 Ducha Rain</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$180</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/3" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="card" data-categoria="selva" data-presupuesto="economico" data-clima="tropical"
+                     data-actividad="ecoturismo" data-price="650" data-rating="4.6">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
+                         alt="Amazonas Profundo" loading="lazy">
+                    <span class="badge category">🌿 Selva</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="4" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Amazonas Profundo</h3>
+                        <span class="rating">★ 4.6</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Loreto, Perú</p>
+                    <p class="description">
+                        Sumérgete en la biodiversidad del Amazonas, hogar de miles de especies únicas
+                        y comunidades indígenas.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">☀️ Tropical</span>
+                        <span class="tag">🌱 Ecoturismo</span>
+                        <span class="tag">🦜 Fauna</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$650</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/4" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="card" data-categoria="nieve" data-presupuesto="lujo" data-clima="frio"
+                     data-actividad="aventura" data-price="2400" data-rating="4.9">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80"
+                         alt="Patagonia Blanca" loading="lazy">
+                    <span class="badge category">❄️ Nieve</span>
+                    <span class="badge status premium">Premium</span>
+                    <button class="favorite-btn" data-id="5" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Patagonia Blanca</h3>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Punta Arenas, Chile</p>
+                    <p class="description">
+                        Aventura en los glaciares patagónicos con paisajes que quitan el aliento y
+                        experiencias de lujo extremo.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">❄️ Frío</span>
+                        <span class="tag">🧗 Aventura</span>
+                        <span class="tag">🏔️ Glaciares</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$2,400</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/5" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="card" data-categoria="desierto" data-presupuesto="moderado" data-clima="arido"
+                     data-actividad="aventura" data-price="1100" data-rating="4.5">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=600&q=80"
+                         alt="Desierto de Atacama" loading="lazy">
+                    <span class="badge category">🏜️ Desierto</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="6" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Desierto de Atacama</h3>
+                        <span class="rating">★ 4.5</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> San Pedro, Chile</p>
+                    <p class="description">
+                        El desierto más árido del mundo ofrece paisajes lunares, géiseres y cielos
+                        estrellados incomparables.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🌵 Árido</span>
+                        <span class="tag">🧗 Aventura</span>
+                        <span class="tag">🌌 Astroturismo</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$1,100</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/6" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="card" data-categoria="playa" data-presupuesto="lujo" data-clima="tropical"
+                     data-actividad="relax" data-price="3200" data-rating="5.0">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80"
+                         alt="Maldivas Resort" loading="lazy">
+                    <span class="badge category">🌴 Playa</span>
+                    <span class="badge status premium">Premium</span>
+                    <button class="favorite-btn" data-id="7" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Maldivas Resort</h3>
+                        <span class="rating">★ 5.0</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Atolón de Malé, Maldivas</p>
+                    <p class="description">
+                        Villas sobre el agua en el Índico con atención personalizada, spa y arrecifes
+                        de coral vírgenes.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">☀️ Tropical</span>
+                        <span class="tag">😌 Relax</span>
+                        <span class="tag">💎 Lujo</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$3,200</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/7" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 8 -->
+            <article class="card" data-categoria="ciudad" data-presupuesto="premium" data-clima="templado"
+                     data-actividad="gastronomia" data-price="1800" data-rating="4.8">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+                         alt="Buenos Aires" loading="lazy">
+                    <span class="badge category">🏛️ Ciudad</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="8" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Buenos Aires</h3>
+                        <span class="rating">★ 4.8</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Buenos Aires, Argentina</p>
+                    <p class="description">
+                        La París de Sudamérica con tango, gastronomía de primer nivel, moda y una
+                        vida nocturna legendaria.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🌤️ Templado</span>
+                        <span class="tag">🍽️ Gastronomía</span>
+                        <span class="tag">💃 Tango</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$1,800</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/8" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 9 -->
+            <article class="card" data-categoria="selva" data-presupuesto="moderado" data-clima="tropical"
+                     data-actividad="ecoturismo" data-price="780" data-rating="4.4">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80"
+                         alt="Costa Rica Biodiversa" loading="lazy">
+                    <span class="badge category">🌿 Selva</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="9" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Costa Rica Biodiversa</h3>
+                        <span class="rating">★ 4.4</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Tortuguero, Costa Rica</p>
+                    <p class="description">
+                        País de paz con volcanes activos, selvas tropicales y playas en dos océanos
+                        para el ecoturista ideal.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">☀️ Tropical</span>
+                        <span class="tag">🌱 Ecoturismo</span>
+                        <span class="tag">🐢 Tortugas</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$780</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/9" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 10 -->
+            <article class="card" data-categoria="montana" data-presupuesto="economico" data-clima="templado"
+                     data-actividad="cultura" data-price="550" data-rating="4.7">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1499591934245-40b55745b905?auto=format&fit=crop&w=600&q=80"
+                         alt="Bolivia Mística" loading="lazy">
+                    <span class="badge category">⛰️ Montaña</span>
+                    <span class="badge status available">Disponible</span>
+                    <button class="favorite-btn" data-id="10" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Bolivia Mística</h3>
+                        <span class="rating">★ 4.7</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Salar de Uyuni, Bolivia</p>
+                    <p class="description">
+                        El espejo natural más grande del mundo en el Salar de Uyuni y la riqueza
+                        cultural del altiplano andino.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🌤️ Templado</span>
+                        <span class="tag">🎨 Cultura</span>
+                        <span class="tag">🧂 Salar</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$550</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/10" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 11 -->
+            <article class="card" data-categoria="playa" data-presupuesto="moderado" data-clima="tropical"
+                     data-actividad="aventura" data-price="1050" data-rating="4.6">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?auto=format&fit=crop&w=600&q=80"
+                         alt="Galápagos Encantadas" loading="lazy">
+                    <span class="badge category">🌴 Playa</span>
+                    <span class="badge status popular">Popular</span>
+                    <button class="favorite-btn" data-id="11" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Galápagos Encantadas</h3>
+                        <span class="rating">★ 4.6</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Islas Galápagos, Ecuador</p>
+                    <p class="description">
+                        Archipiélago único donde conviven tortugas gigantes, iguanas marinas y vida
+                        silvestre sin miedo al humano.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">☀️ Tropical</span>
+                        <span class="tag">🧗 Aventura</span>
+                        <span class="tag">🐋 Buceo</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$1,050</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/11" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 12 -->
+            <article class="card" data-categoria="ciudad" data-presupuesto="lujo" data-clima="templado"
+                     data-actividad="gastronomia" data-price="2700" data-rating="4.9">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=600&q=80"
+                         alt="Venecia Eterna" loading="lazy">
+                    <span class="badge category">🏛️ Ciudad</span>
+                    <span class="badge status premium">Premium</span>
+                    <button class="favorite-btn" data-id="12" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Venecia Eterna</h3>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Venecia, Italia</p>
+                    <p class="description">
+                        La ciudad flotante más romántica del mundo, con canales históricos, arte del
+                        Renacimiento y cocina italiana.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🌤️ Templado</span>
+                        <span class="tag">🍽️ Gastronomía</span>
+                        <span class="tag">🎭 Arte</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$2,700</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/12" class="btn-details">Ver detalle</a>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- /destinations-grid -->
+        <!-- Estado vacío -->
+        <div class="empty-state" id="empty-state" style="display:none;">
+            <i data-lucide="search-x"></i>
+            <h3>Sin resultados</h3>
+            <p>No encontramos destinos con esos filtros. Prueba cambiando la búsqueda.</p>
+            <button class="btn-details" id="reset-btn">Restablecer filtros</button>
+        </div>
+
+        <!-- Paginación / Load More -->
+        <div class="load-more-wrapper" id="load-more-wrapper">
+            <button class="load-more-btn" id="load-more-btn">
+                <i data-lucide="refresh-cw"></i> Cargar más destinos
+            </button>
+        </div>
+
+    </main><!-- /destinations-section -->
+    <!-- ═══════════════════════════ MODAL DETALLE ═══════════════════════════ -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close" aria-label="Cerrar"><i data-lucide="x"></i></button>
+            <div class="modal-image-wrapper">
+                <img id="modal-img" src="" alt="">
+                <span id="modal-badge" class="badge category"></span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-title-row">
+                    <h2 id="modal-title">Nombre del Destino</h2>
+                    <span id="modal-rating" class="rating"></span>
+                </div>
+                <p id="modal-location" class="location"><i data-lucide="map-pin"></i></p>
+                <p id="modal-desc" class="description"></p>
+                <div id="modal-tags" class="card-tags"></div>
+                <div class="modal-footer">
+                    <p class="price" id="modal-price"></p>
+                    <button class="btn-details" id="modal-reserve">Reservar ahora</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ CHAT PANEL ═══════════════════════════ -->
+    <div class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i data-lucide="bot"></i>
+                <span>Asistente Virtual</span>
+            </div>
+            <button id="chat-close" class="chat-close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message bot">
+                <div class="msg-text">
+                    ¡Hola! Soy tu asistente de viajes impulsado por IA local. ¿En qué puedo ayudarte
+                    hoy?
+                </div>
+                <div class="msg-time">06:58</div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off" />
+            <button id="chat-send">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Columna: Marca -->
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <div class="logo-icon">G</div>
+                    <span class="logo-text">GrandStay Hotel</span>
+                </div>
+                <p class="footer-desc">
+                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
+                    perfecta con nuestro sistema inteligente de gestión de habitaciones.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Columna: Destinos -->
+            <div class="footer-col">
+                <h4>Nuestras Habitaciones</h4>
+                <ul class="footer-links">
+                    <li><a href="#">👑 Suites Presidenciales</a></li>
+                    <li><a href="#">✨ Junior Suites Deluxe</a></li>
+                    <li><a href="#">🛌 Habitaciones Dobles</a></li>
+                    <li><a href="#">👤 Habitaciones Individuales</a></li>
+                    <li><a href="#">👨‍👩‍👧‍👦 Family Rooms</a></li>
+                    <li><a href="#">♿ Acceso Accesible</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna: Plataforma -->
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i data-lucide="info"></i> Sobre Nosotros</a></li>
+                    <li><a href="#"><i data-lucide="star"></i> Cómo funciona</a></li>
+                    <li><a href="#"><i data-lucide="shield"></i> Política de privacidad</a></li>
+                    <li><a href="#"><i data-lucide="file-text"></i> Términos y condiciones</a></li>
+                    <li><a href="#"><i data-lucide="help-circle"></i> Centro de ayuda</a></li>
+                    <li><a href="#"><i data-lucide="briefcase"></i> Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna: Contacto -->
+            <div class="footer-col contact-col">
+                <h4>Contacto</h4>
+                <ul class="footer-contact">
+                    <li><i data-lucide="mail"></i><span>soporte@turismoapp.com</span></li>
+                    <li><i data-lucide="phone"></i><span>+51 900 000 123</span></li>
+                    <li><i data-lucide="map-pin"></i><span>Lima, Perú</span></li>
+                    <li><i data-lucide="clock"></i><span>Lun–Vie: 9am – 6pm</span></li>
+                </ul>
+                <div class="newsletter">
+                    <p>Suscríbete a nuestras ofertas:</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="tu@email.com" id="newsletter-email">
+                        <button id="newsletter-btn"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /footer-container -->
+
+        <div class="footer-bottom">
+            <p>© 2026 GrandStay Hotel. Excelencia en hospitalidad. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Mapa del sitio</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/Scripts/clientejs/busqueda.js"></script>
+</body>
+
+</html>

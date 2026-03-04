@@ -125,6 +125,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\clientecss\busqueda.css" />
+    <Content Include="Content\clientecss\detalle.css" />
     <Content Include="Content\css\bienvenido.css" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -152,6 +154,8 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\clientejs\busqueda.js" />
+    <Content Include="Scripts\clientejs\detalle.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -174,19 +178,19 @@
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error404.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Home\About.cshtml" />
-    <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\cliente\habitaciones.cshtml" />
+    <Content Include="Views\cliente\detalle.cshtml" />
+    <Content Include="Views\cliente\reservas.cshtml" />
+    <Content Include="Views\cliente\chatbot.cshtml" />
+    <Content Include="Views\cliente\factura.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\admincss\" />
-    <Folder Include="Content\clientecss\" />
     <Folder Include="Models\" />
     <Folder Include="Scripts\adminjs\" />
-    <Folder Include="Scripts\clientejs\" />
     <Folder Include="Views\admin\" />
-    <Folder Include="Views\cliente\" />
+    <Folder Include="Views\Home\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
