@@ -1,9 +1,17 @@
+/**
+ * login.js - Adaptado para HotelApp
+ * Gestión de acceso con diseño Bold Minimalism
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('.login-form');
+    // Asegúrate de que los IDs en tu HTML coincidan: 'email' y 'password'
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
 
-    // Configuración de Alerta Bold Minimalism
+    /**
+     * Configuración de Alerta Personalizada (Design System HotelApp)
+     */
     const customAlert = (config) => {
         return Swal.fire({
             ...config,
@@ -24,13 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        // Estructura de datos según tu modelo de Usuario
         const loginData = {
             correo_usuario: emailInput.value.trim(),
             contrasena_usuario: passwordInput.value
         };
 
         try {
-            // Loader inmersivo estilo HUD
+            // Loader inmersivo estilo HUD (Heads-Up Display)
             Swal.showLoading();
 
             const response = await fetch('/api/usuarios/login', {
@@ -42,31 +51,37 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok) {
+                // Guardamos sesión
                 localStorage.setItem('token', result.token);
                 localStorage.setItem('user', JSON.stringify(result.user));
 
+                // Mensaje de bienvenida adaptado a HotelApp
                 customAlert({
                     icon: 'success',
-                    title: `¡Hola de nuevo, ${result.user.nombre}!`,
-                    text: 'Estamos preparando tu próxima aventura...',
+                    title: `\u00A1Bienvenido, ${result.user.nombre}!`, // ¡Bienvenido!
+                    text: 'Accediendo al panel de gesti\u00F3n...', // gestión
                     timer: 1800,
                     showConfirmButton: false,
                     timerProgressBar: true
                 }).then(() => {
-                    window.location.href = '/cliente/busqueda.html';
+                    // Redirección según el rol o página principal del hotel
+                    // Ajustado a tu ruta de ASP.NET (ej: Home o Dashboard)
+                    window.location.href = '/Dashboard/Index';
                 });
             } else {
+                // Error de credenciales
                 customAlert({
                     icon: 'error',
                     title: 'Acceso Denegado',
-                    text: result.error || 'Credenciales inválidas',
+                    text: result.error || 'Correo o contrase\u00F1a incorrectos.', // contraseña
                 });
             }
         } catch (error) {
+            console.error('Error de red:', error);
             customAlert({
                 icon: 'warning',
                 title: 'Error de Red',
-                text: 'No logramos conectar con el centro de datos.',
+                text: 'No logramos conectar con el servidor de HotelApp.',
             });
         }
     });

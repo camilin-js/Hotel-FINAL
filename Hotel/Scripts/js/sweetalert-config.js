@@ -1,20 +1,18 @@
 ﻿/**
  * sweetalert-config.js
- * Configuración global de SweetAlert2 para TurismoApp
- * Implementa Minimalismo Audaz + Diseño 3D + Microinteracciones
+ * Configuración global de SweetAlert2 para HotelApp
+ * Implementa Minimalismo Audaz + Diseño 3D + Microinteracciones Inmersivas
  */
 
 /**
- * Alerta personalizada aplicando todas las tendencias de diseño
- * @param {Object} config - Configuración de SweetAlert2
- * @returns {Promise}
+ * Alerta base con el Design System de HotelApp
  */
 const showAlert = (config = {}) => {
     return Swal.fire({
-        background: 'var(--color-bg-light)',
-        color: 'var(--color-text)',
-        confirmButtonColor: 'var(--color-primary)',
-        cancelButtonColor: 'var(--color-border)',
+        background: 'var(--color-bg-light, #ffffff)',
+        color: 'var(--color-text, #1e293b)',
+        confirmButtonColor: 'var(--color-primary, #0b5fa5)',
+        cancelButtonColor: 'var(--color-border, #e2e8f0)',
         borderRadius: '1.5rem',
         allowOutsideClick: false,
         customClass: {
@@ -35,13 +33,9 @@ const showAlert = (config = {}) => {
 };
 
 /**
- * Alerta de éxito con animación y feedback
- * @param {String} title - Título del mensaje
- * @param {String} text - Texto del mensaje
- * @param {Number} timer - Tiempo en ms (sin timer si es 0)
- * @returns {Promise}
+ * Mensajes de Éxito adaptados al flujo de gestión
  */
-const showSuccess = (title = '¡Éxito!', text = '', timer = 1500) => {
+const showSuccess = (title = '\u00A1\u00C9xito!', text = '', timer = 1500) => {
     return showAlert({
         icon: 'success',
         title,
@@ -53,12 +47,9 @@ const showSuccess = (title = '¡Éxito!', text = '', timer = 1500) => {
 };
 
 /**
- * Alerta de error
- * @param {String} title - Título del mensaje
- * @param {String} text - Texto del mensaje
- * @returns {Promise}
+ * Alerta de Error con soporte para tildes
  */
-const showError = (title = 'Error', text = '') => {
+const showError = (title = 'Error de Sistema', text = '') => {
     return showAlert({
         icon: 'error',
         title,
@@ -68,47 +59,36 @@ const showError = (title = 'Error', text = '') => {
 };
 
 /**
- * Alerta de advertencia
- * @param {String} title - Título del mensaje
- * @param {String} text - Texto del mensaje
- * @returns {Promise}
+ * Alerta de Advertencia/Validación
  */
-const showWarning = (title = 'Advertencia', text = '') => {
+const showWarning = (title = 'Atenci\u00F3n', text = '') => {
     return showAlert({
         icon: 'warning',
         title,
         text,
-        confirmButtonText: 'Aceptar'
+        confirmButtonText: 'Revisar'
     });
 };
 
 /**
- * Alerta de información
- * @param {String} title - Título del mensaje
- * @param {String} text - Texto del mensaje
- * @returns {Promise}
+ * Alerta de Información HUD
  */
-const showInfo = (title = 'Información', text = '') => {
+const showInfo = (title = 'Informaci\u00F3n', text = '') => {
     return showAlert({
         icon: 'info',
         title,
         text,
-        confirmButtonText: 'Ok'
+        confirmButtonText: 'Cerrar'
     });
 };
 
 /**
- * Diálogo de confirmación (Reemplaza confirm())
- * @param {String} title - Título del diálogo
- * @param {String} text - Texto del diálogo
- * @param {String} confirmText - Texto del botón confirmar
- * @param {String} cancelText - Texto del botón cancelar
- * @returns {Promise<Boolean>}
+ * Diálogo de Confirmación para acciones administrativas
  */
 const showConfirm = (
-    title = '¿Confirmar?',
-    text = '',
-    confirmText = 'Sí, continuar',
+    title = '\u00BFConfirmar acci\u00F3n?',
+    text = 'Esta operaci\u00F3n afectar\u00E1 los registros del hotel.',
+    confirmText = 'S\u00ED, proceder',
     cancelText = 'Cancelar'
 ) => {
     return showAlert({
@@ -117,47 +97,36 @@ const showConfirm = (
         icon: 'question',
         showCancelButton: true,
         confirmButtonText: confirmText,
-        cancelButtonText: cancelText
-    }).then(result => result.isConfirmed);
-};
-
-/**
- * Diálogo de eliminación (con animación de riesgo)
- * @param {String} elementName - Nombre del elemento a eliminar
- * @returns {Promise<Boolean>}
- */
-const showDeleteConfirm = (elementName = 'este elemento') => {
-    return showAlert({
-        title: '¿Eliminar permanentemente?',
-        html: `<p>Estás a punto de eliminar <strong>${elementName}</strong>.</p><p class="text-warning" style="color: #ef4444; margin-top: 10px;">⚠️ Esta acción <strong>NO se puede deshacer</strong></p>`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#ef4444',
-        confirmButtonText: 'Sí, eliminar',
-        cancelButtonText: 'Cancelar',
+        cancelButtonText: cancelText,
         reverseButtons: true
     }).then(result => result.isConfirmed);
 };
 
 /**
- * Mostrar un cargador/loader
+ * Confirmación de eliminación crítica
  */
-const showLoading = () => {
-    Swal.showLoading();
+const showDeleteConfirm = (elementName = 'este registro') => {
+    return showAlert({
+        title: '\u00BFEliminar permanentemente?',
+        html: `
+            <div style="text-align: center;">
+                <p>Est\u00E1s a punto de eliminar: <strong>${elementName}</strong></p>
+                <div style="background: #fff1f2; color: #e11d48; padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 0.9rem;">
+                    \u26A0\uFE0F Esta acci\u00F3n es irreversible en la base de datos de HotelApp.
+                </div>
+            </div>
+        `,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        confirmButtonText: 'Eliminar Registro',
+        cancelButtonText: 'Mantener',
+        reverseButtons: true
+    }).then(result => result.isConfirmed);
 };
 
 /**
- * Ocultar/cerrar el alert actual
- */
-const closeAlert = () => {
-    Swal.close();
-};
-
-/**
- * Toast (notificación tipo toast en la esquina)
- * @param {String} message - Mensaje a mostrar
- * @param {String} type - 'success' | 'error' | 'warning' | 'info'
- * @param {Number} timer - Duración en ms
+ * Notificación rápida (Toast) en la esquina superior
  */
 const showToast = (message = '', type = 'success', timer = 3000) => {
     const Toast = Swal.mixin({
@@ -166,6 +135,8 @@ const showToast = (message = '', type = 'success', timer = 3000) => {
         showConfirmButton: false,
         timer: timer,
         timerProgressBar: true,
+        background: 'var(--color-primary, #0b5fa5)',
+        color: '#ffffff',
         customClass: {
             popup: 'alert-toast'
         }
@@ -178,143 +149,46 @@ const showToast = (message = '', type = 'success', timer = 3000) => {
 };
 
 /**
- * Modal de paso a paso (para múltiples pasos)
- * @param {Array} steps - Array de pasos
- * @param {Function} onComplete - Callback al completar
+ * Inyectar estilos dinámicos para el diseño 3D e Inmersivo
  */
-const showStepModal = (steps = [], onComplete = null) => {
-    let currentStep = 0;
-
-    const showStep = () => {
-        if (currentStep >= steps.length) {
-            if (onComplete) onComplete();
-            return;
-        }
-
-        const step = steps[currentStep];
-        showAlert({
-            title: step.title,
-            html: step.html || step.text,
-            icon: step.icon || 'info',
-            showCancelButton: currentStep > 0,
-            showConfirmButton: true,
-            confirmButtonText: currentStep === steps.length - 1 ? 'Finalizar' : 'Siguiente',
-            cancelButtonText: 'Anterior'
-        }).then(result => {
-            if (result.isConfirmed) {
-                currentStep++;
-                showStep();
-            } else if (result.dismiss) {
-                currentStep--;
-                showStep();
-            }
-        });
-    };
-
-    showStep();
-};
-
-/**
- * Agregar estilos CSS personalizados para animaciones
- */
-if (!document.querySelector('#swal-animations-style')) {
+if (!document.querySelector('#hotelapp-swal-styles')) {
     const style = document.createElement('style');
-    style.id = 'swal-animations-style';
+    style.id = 'hotelapp-swal-styles';
     style.textContent = `
-        /* Estilos personalizados para SweetAlert2 */
         .alert-popup-glass {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 249, 255, 0.8) 100%) !important;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 40px rgba(11, 95, 165, 0.12), 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(11, 95, 165, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(11, 95, 165, 0.25) !important;
         }
 
         .alert-title {
             font-family: 'Poppins', sans-serif !important;
-            font-size: 1.5rem !important;
             font-weight: 700 !important;
-            color: var(--color-text) !important;
-            margin-bottom: 12px !important;
-        }
-
-        .alert-content {
-            color: var(--color-text-light) !important;
-            line-height: 1.6;
-        }
-
-        .alert-confirm-btn,
-        .alert-cancel-btn {
-            border-radius: 0.75rem !important;
-            padding: 0.75rem 2rem !important;
-            font-weight: 600 !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            border: none !important;
+            letter-spacing: -0.02em !important;
         }
 
         .alert-confirm-btn {
-            background: var(--gradient-primary) !important;
-            color: white !important;
-            box-shadow: 0 4px 20px rgba(11, 95, 165, 0.08) !important;
-        }
-
-        .alert-confirm-btn:hover {
-            transform: translateY(-2px) !important;
-            box-shadow: 0 10px 30px rgba(11, 95, 165, 0.12) !important;
-        }
-
-        .alert-confirm-btn:active {
-            transform: translateY(0) !important;
-        }
-
-        .alert-cancel-btn {
-            background: var(--color-border) !important;
-            color: var(--color-text) !important;
-            margin-left: 10px !important;
-        }
-
-        .alert-cancel-btn:hover {
-            background: #e5e7eb !important;
+            padding: 0.8rem 2.5rem !important;
+            font-size: 0.9rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+            box-shadow: 0 4px 15px rgba(11, 95, 165, 0.2) !important;
         }
 
         .alert-toast {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
-            color: white !important;
-            border-radius: 0.75rem !important;
-            box-shadow: var(--shadow-lg) !important;
-        }
-
-        .text-warning {
-            color: #f59e0b !important;
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            border-left: 5px solid rgba(255,255,255,0.3) !important;
         }
 
         @keyframes animate__fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.9) translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        @keyframes animate__fadeOutScale {
-            from {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-            to {
-                opacity: 0;
-                transform: scale(0.9) translateY(-20px);
-            }
+            from { opacity: 0; transform: scale(0.85) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .animate__animated.animate__fadeInScale {
-            animation: animate__fadeInScale 0.3s ease-out !important;
-        }
-
-        .animate__animated.animate__fadeOutScale {
-            animation: animate__fadeOutScale 0.2s ease-in !important;
+            animation: animate__fadeInScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
         }
     `;
     document.head.appendChild(style);

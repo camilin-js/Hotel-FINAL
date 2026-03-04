@@ -7,118 +7,548 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Página no encontrada</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>404 - Habitación no encontrada | HotelApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* --- VARIABLES DE HOTELAPP --- */
         :root {
             --primary: #0B5FA5;
-            --bg: #f4f7f6;
+            --secondary: #3FB3FF;
+            --background: #f4f7f6;
+            --card-bg: #0F172A; /* Fondo oscuro para el espacio */
+            --text-light: #F3F4F6;
+            --muted: #9CA3AF;
+            --glow: rgba(63, 179, 255, 0.4);
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #E6F9FF 0%, var(--background) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
 
-        .error-container {
-            text-align: center;
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* --- TARJETA ASTRONAUTA --- */
+        .error-card-404 {
+            position: relative;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid rgba(63, 179, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(11, 95, 165, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 24px 24px;
+            gap: 16px;
+        }
+
+        .glow-bg-404 {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 60%);
+            pointer-events: none;
+            animation: glowPulse-404 4s ease-in-out infinite;
+        }
+
+        @@keyframes glowPulse-404 {
+            0%, 100% {
+                opacity: 0.5;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        .stars-404 {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star-404 {
+            position: absolute;
+            width: 2px;
+            height: 2px;
             background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            max-width: 500px;
-            width: 90%;
+            border-radius: 50%;
+            animation: twinkle-404 2s infinite;
         }
 
-        h1 {
-            font-size: 6rem;
-            margin: 0;
-            color: var(--primary);
+            /* Posiciones de estrellas */
+            .star-404:nth-child(1) {
+                top: 15%;
+                left: 15%;
+                animation-delay: 0s;
+            }
+
+            .star-404:nth-child(2) {
+                top: 25%;
+                left: 85%;
+                animation-delay: 0.3s;
+            }
+
+            .star-404:nth-child(3) {
+                top: 60%;
+                left: 10%;
+                animation-delay: 0.6s;
+            }
+
+            .star-404:nth-child(4) {
+                top: 75%;
+                left: 80%;
+                animation-delay: 0.9s;
+            }
+
+            .star-404:nth-child(5) {
+                top: 40%;
+                left: 90%;
+                animation-delay: 1.2s;
+            }
+
+        @@keyframes twinkle-404 {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.2);
+            }
+        }
+
+        /* --- ASTRONAUTA --- */
+        .astronaut-section-404 {
+            position: relative;
+            width: 80px;
+            height: 100px;
+            flex-shrink: 0;
+            margin-top: 10px;
+        }
+
+        .cable-404 {
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--secondary), transparent);
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.6;
+            animation: cableSway-404 3s ease-in-out infinite;
+        }
+
+        @@keyframes cableSway-404 {
+            0%, 100% {
+                transform: translateX(-50%) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateX(-50%) rotate(2deg);
+            }
+        }
+
+        .astronaut-404 {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: astronautFloat-404 3s ease-in-out infinite;
+        }
+
+        @@keyframes astronautFloat-404 {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .helmet-404 {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(145deg, #f5f5f5 0%, #e0e0e0 50%, #c0c0c0 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .visor-404 {
+            width: 30px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--primary) 0%, #063d6b 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+
+            .visor-404::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
+                animation: visorShine-404 2.5s ease-in-out infinite;
+            }
+
+        @@keyframes visorShine-404 {
+            0%, 100% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            50% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .body-404 {
+            width: 36px;
+            height: 32px;
+            background: linear-gradient(145deg, #ffffff 0%, #e8e8e8 100%);
+            border-radius: 18px 18px 12px 12px;
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .chest-panel-404 {
+            width: 20px;
+            height: 14px;
+            background: #1f2937;
+            border-radius: 4px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2px;
+            padding: 3px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .light-404 {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: lightBlink-404 1.5s ease-in-out infinite;
+        }
+
+        .light-red-404 {
+            background: #ef4444;
+            animation-delay: 0s;
+        }
+
+        .light-blue-404 {
+            background: var(--secondary);
+            animation-delay: 0.3s;
+        }
+
+        @@keyframes lightBlink-404 {
+            0%, 100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 6px currentColor;
+            }
+        }
+
+        .arm-left-404, .arm-right-404, .leg-left-404, .leg-right-404 {
+            background: linear-gradient(145deg, #ffffff 0%, #d8d8d8 100%);
+            position: absolute;
+        }
+
+        .arm-left-404, .arm-right-404 {
+            width: 12px;
+            height: 28px;
+            border-radius: 8px;
+            top: 50px;
+        }
+
+        .arm-left-404 {
+            left: 14px;
+            transform: rotate(15deg);
+            transform-origin: top center;
+            animation: armWaveLeft-404 2.5s ease-in-out infinite;
+        }
+
+        .arm-right-404 {
+            right: 14px;
+            transform: rotate(-15deg);
+            transform-origin: top center;
+            animation: armWaveRight-404 2.5s ease-in-out infinite;
+        }
+
+        .leg-left-404, .leg-right-404 {
+            width: 14px;
+            height: 24px;
+            border-radius: 0 0 8px 8px;
+            top: 76px;
+        }
+
+        .leg-left-404 {
+            left: 26px;
+        }
+
+        .leg-right-404 {
+            right: 26px;
+        }
+
+        .backpack-404 {
+            width: 32px;
+            height: 26px;
+            background: #c0c0c0;
+            border-radius: 8px;
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        @@keyframes armWaveLeft-404 {
+            0%, 100% {
+                transform: rotate(15deg);
+            }
+
+            50% {
+                transform: rotate(25deg);
+            }
+        }
+
+        @@keyframes armWaveRight-404 {
+            0%, 100% {
+                transform: rotate(-15deg);
+            }
+
+            50% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        /* --- TEXTOS Y BOTONES --- */
+        .content-section-404 {
+            text-align: center;
+            z-index: 1;
+            margin-top: 10px;
+        }
+
+        .error-code-404 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             line-height: 1;
+            margin-bottom: 8px;
         }
 
-        p {
-            color: #64748b;
-            font-size: 1.1rem;
+        .error-title-404 {
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        .btn {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 10px;
+        .error-message-404 {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 260px;
+            margin: 0 auto 20px;
+        }
+
+        .buttons-section-404 {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .btn-404 {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            margin-top: 1rem;
-            transition: opacity 0.2s;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             border: none;
             cursor: pointer;
         }
 
-        /* Estilo para el error desplegable */
+        .btn-primary-404 {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(11, 95, 165, 0.3);
+        }
+
+            .btn-primary-404:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(11, 95, 165, 0.5);
+                background: #0c6ab8;
+            }
+
+        .btn-secondary-404 {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+            .btn-secondary-404:hover {
+                border-color: var(--secondary);
+                background: rgba(63, 179, 255, 0.1);
+            }
+
+        /* --- BLOQUE DE DEBUG --- */
         details {
-            margin-top: 2rem;
+            width: 100%;
             text-align: left;
-            background: #f8fafc;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(11, 95, 165, 0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            overflow: hidden;
         }
 
         summary {
             padding: 1rem;
             cursor: pointer;
-            color: #475569;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
             font-weight: 600;
+            font-size: 0.9rem;
             outline: none;
+            background: #ffffff;
         }
+
+            summary:hover {
+                background: #f8fafc;
+            }
 
         .debug-info {
             padding: 1rem;
             position: relative;
             background: #1e293b;
             color: #cbd5e1;
-            border-radius: 0 0 8px 8px;
             font-family: monospace;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             overflow-x: auto;
+            line-height: 1.6;
         }
 
         .btn-copy {
             position: absolute;
             top: 10px;
             right: 10px;
-            background: #475569;
+            background: rgba(255,255,255,0.1);
             color: white;
-            border: none;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.7rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
             cursor: pointer;
+            transition: all 0.2s;
         }
+
+            .btn-copy:hover {
+                background: var(--secondary);
+                border-color: var(--secondary);
+            }
     </style>
 </head>
 <body>
-    <div class="error-container">
-        <h1>404</h1>
-        <h2>Página no encontrada</h2>
-        <p>Parece que el destino al que intentas viajar no está disponible en nuestro catálogo.</p>
 
-        <a href="@Url.Action("Index", "Home")" class="btn">Volver al Inicio</a>
+    <div class="page-wrapper">
+        <div class="error-card-404">
+            <div class="glow-bg-404"></div>
+            <div class="stars-404">
+                <span class="star-404"></span><span class="star-404"></span><span class="star-404"></span>
+                <span class="star-404"></span><span class="star-404"></span>
+            </div>
+
+            <div class="astronaut-section-404">
+                <div class="cable-404"></div>
+                <div class="astronaut-404">
+                    <div class="backpack-404"></div>
+                    <div class="helmet-404"><div class="visor-404"></div></div>
+                    <div class="body-404">
+                        <div class="chest-panel-404">
+                            <div class="light-404 light-red-404"></div>
+                            <div class="light-404 light-blue-404"></div>
+                        </div>
+                    </div>
+                    <div class="arm-left-404"></div><div class="arm-right-404"></div>
+                    <div class="leg-left-404"></div><div class="leg-right-404"></div>
+                </div>
+            </div>
+
+            <div class="content-section-404">
+                <div class="error-code-404">404</div>
+                <div class="error-title-404">Perdido en el Espacio</div>
+                <div class="error-message-404">
+                    Parece que la habitación o recurso que intentas buscar no existe en nuestro hotel o fue movido de lugar.
+                </div>
+            </div>
+
+            <div class="buttons-section-404">
+                <a href="@Url.Action("Bienvenido", "Home")" class="btn-404 btn-primary-404">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Ir al Inicio
+                </a>
+            </div>
+        </div>
 
         <details>
-            <summary>Información técnica para soporte</summary>
+            <summary>Ver detalles técnicos del error</summary>
             <div class="debug-info">
                 <button class="btn-copy" onclick="copyToClipboard()">Copiar</button>
                 <code id="errorCode">
                     Error: 404 Not Found<br>
-                    URL: @Request.Url.AbsoluteUri<br>
-                    Time: @DateTime.Now.ToString()
+                    URL Solicitada: @(Request.Url != null ? Request.Url.AbsoluteUri : "Desconocida")<br>
+                    Ruta Interna: @Request.QueryString["aspxerrorpath"]<br>
+                    Fecha: @DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
                 </code>
             </div>
         </details>
@@ -130,7 +560,13 @@
             navigator.clipboard.writeText(text).then(() => {
                 const btn = document.querySelector('.btn-copy');
                 btn.innerText = '¡Copiado!';
-                setTimeout(() => btn.innerText = 'Copiar', 2000);
+                btn.style.background = '#10B981'; // Verde éxito
+                btn.style.borderColor = '#10B981';
+                setTimeout(() => {
+                    btn.innerText = 'Copiar';
+                    btn.style.background = '';
+                    btn.style.borderColor = '';
+                }, 2500);
             });
         }
     </script>

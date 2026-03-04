@@ -1,12 +1,12 @@
 /**
- * registro.js
- * Maneja el registro con diseño Bold Minimalism y microinteracciones.
+ * registro.js - Adaptado para HotelApp
+ * Maneja el registro de nuevos usuarios con validación y diseño 3D.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     const registroForm = document.querySelector('.register-form');
 
-    // Función de alerta personalizada que rige el diseño global
+    // Función de alerta personalizada (Design System HotelApp)
     const customAlert = (config) => {
         return Swal.fire({
             ...config,
@@ -18,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 popup: '3d-shadow-class',
                 title: 'font-poppins-bold'
             },
-            // Animación de entrada inmersiva
             showClass: {
                 popup: 'animate__animated animate__fadeInDown'
             }
@@ -36,18 +35,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (contrasena_usuario !== confirmar_contrasena) {
             customAlert({
                 icon: 'warning',
-                title: '¡Ups!',
-                text: 'Las contraseñas no coinciden. Por favor, verifica.',
+                title: '\u00A1Ups!', // ¡Ups!
+                text: 'Las contrase\u00F1as no coinciden. Por favor, verifique.', // contraseñas
             });
             return;
         }
 
-        // 2. Validación de longitud mínima
+        // 2. Validación de longitud mínima (Seguridad HotelApp)
         if (contrasena_usuario.length < 6) {
             customAlert({
                 icon: 'info',
                 title: 'Seguridad',
-                text: 'La contraseña debe tener al menos 6 caracteres para proteger tu cuenta.',
+                text: 'La contrase\u00F1a debe tener al menos 6 caracteres para proteger su perfil.',
             });
             return;
         }
@@ -66,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            // Mostrar un pequeño loader inmersivo mientras procesa
+            // Loader inmersivo mientras se sincroniza con el servidor
             Swal.showLoading();
 
             const response = await fetch('/api/usuarios/registrar', {
@@ -78,21 +77,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok) {
-                // Éxito: Registro completado
+                // Éxito: Registro completado en HotelApp
                 customAlert({
                     icon: 'success',
-                    title: '¡A VOLAR!',
-                    text: 'Tu cuenta de viajero está lista. ¡Bienvenido a la aventura!',
-                    confirmButtonText: 'Comenzar ahora'
+                    title: '\u00A1REGISTRO EXITOSO!', // ¡REGISTRO EXITOSO!
+                    text: 'Su perfil en HotelApp ha sido creado. Bienvenido al sistema.',
+                    confirmButtonText: 'Acceder ahora'
                 }).then(() => {
-                    window.location.href = '/';
+                    // Redirección al Home de la aplicación
+                    window.location.href = '/Home/Index';
                 });
             } else {
-                // Error devuelto por el servidor (ej: correo duplicado)
+                // Error devuelto por el servidor
                 customAlert({
                     icon: 'error',
                     title: 'Error en el registro',
-                    text: result.detalle || result.error || 'No pudimos crear tu cuenta.',
+                    text: result.detalle || result.error || 'No pudimos procesar su solicitud en este momento.',
                 });
             }
 
@@ -100,8 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Error de conexión:', error);
             customAlert({
                 icon: 'error',
-                title: 'Sin conexión',
-                text: 'Parece que el servidor está descansando. Inténtalo de nuevo más tarde.',
+                title: 'Sin conexi\u00F3n', // conexión
+                text: 'No logramos conectar con los servidores de HotelApp. Intente m\u00E1s tarde.',
             });
         }
     });
