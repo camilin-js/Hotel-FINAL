@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HotelApp</title>
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-container">
+                <span class="logo-icon">H</span>
+                <span class="logo-text">HotelApp</span>
+            </div>
+            <h1>Bienvenido de nuevo</h1>
+            <p>Ingresa tus credenciales para gestionar tus reservas y servicios</p>
+        </div>
+
+        <form class="login-form">
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox"> Recordarme
+                </label>
+                <a href="@Url.Action("Recuperacion", "Home")" class="forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+
+        <div class="login-footer">
+            <p>¿No tienes una cuenta? <a href="@Url.Action("Registro", "Home")">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/js/login.js"></script>
+</body>
+</html>

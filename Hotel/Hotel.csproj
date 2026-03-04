@@ -142,6 +142,11 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\css\cambio_contrasena.css" />
+    <Content Include="Content\css\design-system.css" />
+    <Content Include="Content\css\login.css" />
+    <Content Include="Content\css\recuperacion.css" />
+    <Content Include="Content\css\registro.css" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -162,6 +167,11 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\js\bienvenido.js" />
+    <Content Include="Scripts\js\cambio_contrasena.js" />
+    <Content Include="Scripts\js\login.js" />
+    <Content Include="Scripts\js\recuperacion.js" />
+    <Content Include="Scripts\js\registro.js" />
+    <Content Include="Scripts\js\sweetalert-config.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -174,9 +184,11 @@
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error404.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Home\About.cshtml" />
-    <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\registro.cshtml" />
+    <Content Include="Views\Home\bienvenido.cshtml" />
+    <Content Include="Views\Home\cambio_contrasena.cshtml" />
+    <Content Include="Views\Home\login.cshtml" />
+    <Content Include="Views\Home\recuperacion.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

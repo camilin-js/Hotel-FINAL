@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelApp - Gestión de Estancias Inmersiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="~/Content/css/bienvenido.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">HotelApp</span>
+            </div>
+            <div class="nav-links">
+                <a href="@Url.Action("Login", "Home")" class="btn-nav-login">Iniciar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <i data-lucide="zap" size="16"></i>
+                Gestión Inteligente de Estancias
+            </div>
+            <h1 class="hero-title">
+                Tu descanso en el <br>
+                <span class="text-gradient">mejor lugar del mundo</span>
+            </h1>
+            <p class="hero-subtitle">
+                Descubre habitaciones exclusivas con nuestra ruleta de experiencias y gestiona tu estancia con la tecnología de HotelApp.
+            </p>
+
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=400" alt="Suite Lujo">
+                        <div class="card-info"><span class="card-tag">Suite</span><p class="card-name">Luxury Suite, CH</p><div class="stars">★★★★★</div></div>
+                    </div>
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=400" alt="Vista Mar">
+                        <div class="card-info"><span class="card-tag">Vista Mar</span><p class="card-name">Ocean View, IT</p><div class="stars">★★★★☆</div></div>
+                    </div>
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=400" alt="Deluxe">
+                        <div class="card-info"><span class="card-tag">Deluxe</span><p class="card-name">Royal Room, MX</p><div class="stars">★★★★★</div></div>
+                    </div>
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=400" alt="Zen">
+                        <div class="card-info"><span class="card-tag">Zen</span><p class="card-name">Kyoto Style, JP</p><div class="stars">★★★★★</div></div>
+                    </div>
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=400" alt="Penthouse">
+                        <div class="card-info"><span class="card-tag">Penthouse</span><p class="card-name">Grand Paris, FR</p><div class="stars">★★★★★</div></div>
+                    </div>
+                    <div class="card-3d">
+                        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=400" alt="Palacio">
+                        <div class="card-info"><span class="card-tag">Palacio</span><p class="card-name">Taj Suite, IN</p><div class="stars">★★★★★</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="@Url.Action("Registro", "Home")" class="btn-main btn-primary">Reservar ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2 style="font-family: 'Poppins'; font-size: 2.2rem; margin-bottom: 1rem; text-align: center;">¿Por qué HotelApp?</h2>
+        <p style="color: var(--muted-foreground); text-align: center; margin-bottom: 3rem;">Transformamos tu experiencia de hospedaje con gestión en tiempo real.</p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon bg-blue">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h3>Check-in Inteligente</h3>
+                <p>Acceso rápido y digital adaptado a tus necesidades y preferencias de confort.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon bg-green">
+                    <i data-lucide="search"></i>
+                </div>
+                <h3>Disponibilidad Real</h3>
+                <p>Consulta el estado de nuestras suites en tiempo real con filtros avanzados.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon bg-purple">
+                    <i data-lucide="layers"></i>
+                </div>
+                <h3>Gestión de Estancia</h3>
+                <p>Tus consumos, servicios adicionales y facturación en un solo lugar 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo-container" style="margin-bottom: 1.5rem;">
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">HotelApp</span>
+                </div>
+                <p style="color: #9CA3AF; font-size: 0.9rem;">
+                    Innovación digital para la hotelería moderna. Gestionando el confort del futuro hoy.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Hotel</h4>
+                <ul>
+                    <li><a href="#">Habitaciones</a></li>
+                    <li><a href="#">Servicios</a></li>
+                    <li><a href="#">Ubicación</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Contacto 24/7</a></li>
+                    <li><a href="#">Políticas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="#">Portal Staff</a></li>
+                    <li><a href="#">Reportes</a></li>
+                    <li><a href="#">Cloud Sync</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <i data-lucide="facebook"></i>
+                <i data-lucide="instagram"></i>
+                <i data-lucide="linkedin"></i>
+                <i data-lucide="twitter"></i>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 HotelApp. Licencia Creative Commons 4.0.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="~/Scripts/js/bienvenido.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
