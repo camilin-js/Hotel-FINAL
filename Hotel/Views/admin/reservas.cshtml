@@ -1,42 +1,42 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HotelApp - Gestión de Reservas</title>
-    <link rel="stylesheet" href="css/reservas.css">
+
+    @* Estilos combinados: Rutas de VS2022 con la estructura de VSC *@
+    <link rel="stylesheet" href="~/Content/css/reservas.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="~/Content/css/design-system.css">
-    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
+    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/reservas.css">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
-
 <body>
     <div class="container-fluid">
-        <aside class="sidebar">
-            <div class="logo-section"
-                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="logo-icon"
-                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <aside class="sidebar" id="sidebar">
+            @* Logo Section con estilos visuales de VS2022 *@
+            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                     <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
-                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
-                        HotelApp
-                    </h2>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
                     <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Administrativa</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; margin-top: 20px;">
                     Módulos
                 </p>
                 <ul>
+                    @* Enlaces con lógica de detección de página activa *@
                     <li>
                         <a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
                             <i class="fas fa-th-large"></i> <span>Dashboard</span>
@@ -73,7 +73,7 @@
                         <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
                     </div>
                 </div>
-                <a href="#" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                <a href="@Url.Action("Logout", "Account")" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
                     <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
                 </a>
             </div>
@@ -85,7 +85,7 @@
                     <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
                     <div class="breadcrumb">
                         <h1 class="page-title">Gestión de Reservas</h1>
-                        <p class="date">martes, 24 de febrero de 2026</p>
+                        <p class="date">@DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy")</p>
                     </div>
                 </div>
                 <div class="navbar-right">
@@ -101,6 +101,7 @@
             </header>
 
             <section class="content">
+                @* Fila de Estadísticas (Valores estáticos como pidió VS2022) *@
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="far fa-calendar-alt"></i></div>
@@ -132,6 +133,15 @@
                     </div>
                 </div>
 
+                @* Gráfico (Elemento de VSC) *@
+                <div class="chart-container-card">
+                    <h3>Tendencia de Reservas</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="reservasChart"></canvas>
+                    </div>
+                </div>
+
+                @* Tabla Detallada de VS2022 *@
                 <div class="table-container">
                     <div class="table-header-info">
                         <h3>Reporte Detallado de Reservas</h3>
@@ -180,9 +190,10 @@
             </section>
         </main>
     </div>
+
+    @* Scripts *@
     <script src="~/Scripts/js/sweetalert-config.js"></script>
     <script src="~/Scripts/adminjs/dashboard.js"></script>
     <script src="~/Scripts/adminjs/reservas.js"></script>
 </body>
-
 </html>

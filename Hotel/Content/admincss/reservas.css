@@ -158,6 +158,7 @@ body {
     flex-direction: column;
 }
 
+/* MODIFICADO: TOP NAVBAR CON CENTRADO */
 .top-navbar {
     padding: 15px 30px;
     background: white;
@@ -168,8 +169,26 @@ body {
 }
 
 .navbar-left {
+    flex: 1; /* Ocupa espacio proporcional a la izquierda */
     display: flex;
     align-items: center;
+    gap: 20px;
+}
+
+/* Nuevo contenedor para centrar título y fecha */
+.breadcrumb {
+    flex: 2; /* Ocupa el centro */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.navbar-right {
+    flex: 1; /* Ocupa espacio proporcional a la derecha */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     gap: 20px;
 }
 
@@ -183,7 +202,9 @@ body {
 
 .page-title {
     font-size: 18px;
+    font-weight: 700;
     color: var(--color-text-main);
+    margin: 0;
 }
 
 .date {
@@ -191,12 +212,7 @@ body {
     color: var(--color-text-muted);
 }
 
-.navbar-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
+/* RESTO DEL ESTILO */
 .search-container {
     position: relative;
 }
@@ -516,6 +532,7 @@ td {
     color: #B91C1C;
     background: #FEE2E2;
 }
+
 /* Estilos específicos para Reservas */
 .chart-container-card {
     background: white;
@@ -532,7 +549,7 @@ td {
     }
 
 .canvas-wrapper {
-    height: 200px; /* Ajuste para que coincida con la imagen */
+    height: 200px;
     width: 100%;
 }
 
