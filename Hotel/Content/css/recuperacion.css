@@ -1,0 +1,494 @@
+﻿/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN CORE
+   ========================================================================== */
+:root {
+    --primary: #0B5FA5;
+    --primary-glow: rgba(11, 95, 165, 0.25);
+    --secondary: #3FB3FF;
+    --background: #E6F9FF;
+    --foreground: #1F2937;
+    --border: #E6EAF0;
+    --muted: #667085;
+    --radius-3d: 1.5rem;
+    --shadow-deep: 0 20px 50px rgba(11, 95, 165, 0.15);
+    --transition-hq: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.login-page {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top right, #E6F9FF 0%, #CFE9FF 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    perspective: 1000px;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL (CARD) - Ajustado para subir contenido
+   ========================================================================== */
+.login-card-vertical {
+    background: #FFFFFF;
+    /* Reducido a 3rem superior para elevar el contenido */
+    padding: 3rem 3rem 2.5rem;
+    border-radius: var(--radius-3d);
+    box-shadow: var(--shadow-deep);
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    animation: entrance3D 0.8s ease-out;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+@keyframes entrance3D {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotateX(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+/* ==========================================================================
+   BRANDING & STEPS - HotelApp más alto y compacto
+   ========================================================================== */
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    /* Margen negativo para pegar el logo al borde superior y reducir espacio inferior */
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.logo-box-app {
+    background: var(--primary);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 10px var(--primary-glow);
+}
+
+.logo-text-app {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.7rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.8px;
+}
+
+.step-container {
+    transition: var(--transition-hq);
+    opacity: 1;
+}
+
+    .step-container.blocked {
+        opacity: 0.3;
+        filter: blur(3px);
+        pointer-events: none;
+        transform: scale(0.98);
+    }
+
+.step-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+    position: relative;
+}
+
+    .step-divider::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        background: var(--secondary);
+        border-radius: 50%;
+        border: 3px solid #FFF;
+    }
+
+/* ==========================================================================
+   SISTEMA DE BOTONES (Consolidado con diseño 3D)
+   ========================================================================== */
+.btn-regresar, .btn-action, .btn-secondary-action {
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition-hq);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botón Regresar Ajustado */
+.btn-regresar {
+    position: absolute;
+    top: 1.2rem; /* Subido para alinear visualmente con el nuevo padding */
+    left: 1.5rem;
+    background: var(--primary);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px var(--primary-glow);
+    z-index: 10;
+}
+
+.btn-action {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 1.1rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.btn-secondary-action {
+    background: #F0F4F8;
+    color: var(--primary);
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    gap: 8px;
+}
+
+    /* Estados Hover Inmersivos */
+    .btn-regresar:hover, .btn-action:hover, .btn-secondary-action:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+        box-shadow: 0 12px 20px var(--primary-glow);
+    }
+
+    .btn-regresar:active, .btn-action:active, .btn-secondary-action:active {
+        transform: translateY(0) scale(0.96);
+    }
+
+/* ==========================================================================
+   INPUTS & TOKENS
+   ========================================================================== */
+.token-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+/* ==========================================================================
+   ESTRUCTURA DE ESPACIADO (Actualizado para dar "aire")
+   ========================================================================== */
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: -0.5rem;
+    /* Aumentamos el margen inferior para separar el logo del título */
+    margin-bottom: 3rem;
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    /* Espacio entre el título y el subtítulo */
+    margin-bottom: 0.8rem;
+    color: #000;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    /* Aumentamos el margen para separar el texto del grupo de input */
+    margin-bottom: 2.5rem;
+}
+
+.input-hud-group {
+    /* Añadimos espacio extra debajo del input antes del botón */
+    margin-bottom: 2rem;
+}
+
+    .input-hud-group label {
+        display: block;
+        margin-bottom: 0.8rem; /* Separar la etiqueta del campo de texto */
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+/* ==========================================================================
+   DIVISOR Y SECCIONES
+   ========================================================================== */
+
+.step-divider {
+    height: 1px;
+    background: var(--border);
+    /* Aumentamos el margen del divisor para separar los dos pasos */
+    margin: 3.5rem 0;
+    position: relative;
+}
+
+.token-wrapper {
+    display: flex;
+    justify-content: space-between;
+    /* Espacio después de los cuadros de código */
+    margin-bottom: 2.5rem;
+}
+
+.token-box {
+    width: 60px;
+    height: 75px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    background: #FAFBFF;
+    transition: var(--transition-hq);
+}
+
+    .token-box:focus {
+        border-color: var(--primary);
+        background: #FFF;
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        outline: none;
+    }
+
+.bottom-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+    .timer-text span {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+.btn-resend {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   PASO 2: VERIFICACIÓN (Diseño de las imágenes)
+   ========================================================================== */
+
+/* Token Boxes con Borde Verde */
+.token-wrapper {
+    display: flex;
+    justify-content: space-between; /* Espaciado uniforme */
+    gap: 10px;
+    margin-bottom: 2.5rem;
+}
+
+.token-box {
+    width: 65px;
+    height: 80px;
+    border: 2px solid var(--success-border); /* Borde verde por defecto */
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--foreground);
+    background: #FFF;
+    transition: var(--transition-smooth);
+}
+
+    /* El cuadro activo o enfocado tiene el borde azul */
+    .token-box:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(11, 95, 165, 0.1);
+        transform: translateY(-2px);
+    }
+
+/* Controles Inferiores */
+.bottom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Botón a la izquierda, link a la derecha */
+    margin-top: 1rem;
+}
+
+/* Botón Editar Correo (Sólido Azul) */
+.btn-edit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2);
+}
+
+    .btn-edit:hover {
+        background: #094a82;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(11, 95, 165, 0.3);
+    }
+
+/* Enlace Reenviar Código */
+.btn-resend {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    .btn-resend:hover {
+        text-decoration: underline;
+    }
+
+/* Badge de Paso */
+.step-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 5px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: #000;
+}
+
+.subtitle {
+    color: var(--muted-foreground);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   INPUTS DE VERIFICACIÓN (Paso 2) - Estilo Verde/Azul
+   ========================================================================== */
+:root {
+    /* Mantenemos el verde de validación de tus diseños anteriores */
+    --success-border: #27AE60;
+}
+
+.token-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+}
+
+.token-box {
+    width: 60px;
+    height: 75px;
+    /* Borde verde por defecto como solicitaste */
+    border: 2px solid var(--success-border);
+    border-radius: 14px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    background: #FFF;
+    color: var(--foreground);
+    transition: var(--transition-hq);
+}
+
+    /* Estado de enfoque (Focus): cambia a azul y resalta */
+    .token-box:focus {
+        border-color: var(--primary); /* Azul corporativo */
+        background: #FFF;
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 10px 20px rgba(11, 95, 165, 0.1);
+        outline: none;
+    }
+
+/* Estilo para los controles inferiores (Botón Editar y Reenviar) */
+.bottom-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.btn-edit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px var(--primary-glow);
+    transition: var(--transition-hq);
+}
+
+    .btn-edit:hover {
+        filter: brightness(1.1);
+        transform: translateY(-2px);
+    }
+
+.btn-resend {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+}

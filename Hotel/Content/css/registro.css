@@ -1,0 +1,259 @@
+﻿/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN (Design System)
+   ========================================================================== */
+:root {
+    --font-size: 16px;
+    --background: #FFFFFF;
+    --foreground: #1F2937;
+    --card: #FFFFFF;
+    --primary: #0B5FA5;
+    --primary-foreground: #FFFFFF;
+    --secondary: #3FB3FF;
+    --border: #E6EAF0;
+    --input-background: #FFFFFF;
+    --radius: 0.5rem;
+    --gradient-hero-start: #E6F9FF;
+    --gradient-hero-mid: #D9F1FF;
+    --gradient-hero-end: #CFE9FF;
+    --muted-foreground: #667085;
+    /* Efectos Interactivos y 3D */
+    --shadow-3d: 0 20px 40px rgba(11, 95, 165, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   ESTILOS BASE
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+}
+
+.main-container {
+    min-height: 100vh;
+    /* Fondo inmersivo con gradiente radial */
+    background: radial-gradient(circle at top right, var(--gradient-hero-start), var(--gradient-hero-end));
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+    /* Elemento decorativo 3D (Brillo inmersivo de fondo) */
+    .main-container::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--secondary);
+        filter: blur(80px);
+        opacity: 0.2;
+        top: -100px;
+        left: -100px;
+        z-index: 0;
+    }
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+.navbar {
+    background: white;
+    padding: 1rem 5%;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background-color: var(--primary);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    background: none; /* Reset para el logo */
+    -webkit-text-fill-color: initial;
+}
+
+/* ==========================================================================
+   TARJETA DE REGISTRO (Diseño 3D e Inmersivo)
+   ========================================================================== */
+.register-section {
+    padding: 3rem 1rem;
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.register-card {
+    background: var(--card);
+    max-width: 700px;
+    width: 100%;
+    padding: 2.5rem;
+    border-radius: 1.5rem; /* Más redondeado para modernidad */
+    box-shadow: var(--shadow-3d);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    animation: floatIn 0.8s ease-out;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Minimalismo Audaz en Títulos */
+h1, h2 {
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    color: var(--muted-foreground);
+}
+
+/* ==========================================================================
+   FORMULARIO Y MICROINTERACCIONES
+   ========================================================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Inputs con Efecto de Elevación */
+input, select {
+    padding: 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--input-background);
+    font-family: inherit;
+    transition: var(--transition-smooth);
+}
+
+    input:focus, select:focus {
+        outline: none;
+        transform: translateY(-2px); /* Elevación 3D */
+        border-color: var(--primary);
+        box-shadow: 0 10px 20px rgba(11, 95, 165, 0.1);
+    }
+
+/* ==========================================================================
+   BOTÓN PRINCIPAL (Gaming UI / Brillo)
+   ========================================================================== */
+.btn-primary {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+    /* Microinteracción de Brillo al pasar el cursor */
+    .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(30deg);
+        transition: 0.5s;
+    }
+
+    .btn-primary:hover {
+        background-color: #084d85;
+        transform: scale(1.02);
+        box-shadow: 0 10px 25px rgba(11, 95, 165, 0.3);
+    }
+
+        .btn-primary:hover::after {
+            left: 120%;
+        }
+
+/* ==========================================================================
+   FOOTER Y RESPONSIVO
+   ========================================================================== */
+.footer-text {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+    .footer-text a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}

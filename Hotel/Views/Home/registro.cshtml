@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - HotelApp</title>
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/css/registro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="main-container">
+        <header class="navbar">
+            <div class="logo">
+                <span class="logo-icon">H</span>
+                <h1>HotelApp</h1>
+            </div>
+        </header>
+
+        <section class="register-section">
+            <div class="register-card">
+                <div class="card-header">
+                    <h2>Crea tu cuenta de Huésped</h2>
+                    <p>Regístrate para gestionar tus reservas y acceder a tu historial</p>
+                </div>
+
+                <form action="@Url.Action("Registro", "Home")" method="POST" enctype="multipart/form-data" class="register-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre_usuario">Nombres</label>
+                            <input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Ej. Juan" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apellido_usuario">Apellidos</label>
+                            <input type="text" id="apellido_usuario" name="apellido_usuario" placeholder="Ej. Pérez" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo_id_usuario">Tipo de ID</label>
+                            <select id="tipo_id_usuario" name="tipo_id_usuario">
+                                <option value="CC">Cédula de Ciudadanía</option>
+                                <option value="CE">Cédula de Extranjería</option>
+                                <option value="PAS">Pasaporte</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numero_id_usuario">Número de ID</label>
+                            <input type="text" id="numero_id_usuario" name="numero_id_usuario" placeholder="12345678" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="correo_usuario">Correo Electrónico</label>
+                            <input type="email" id="correo_usuario" name="correo_usuario" placeholder="juan@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono_usuario">Teléfono</label>
+                            <input type="tel" id="telefono_usuario" name="telefono_usuario" placeholder="+57 300..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contrasena_usuario">Contraseña</label>
+                            <input type="password" id="contrasena_usuario" name="contrasena_usuario" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmar_contrasena">Confirmar Contraseña</label>
+                            <input type="password" id="confirmar_contrasena" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Registrarse ahora</button>
+
+                    <p class="footer-text">¿Ya tienes cuenta? <a href="@Url.Action("Login", "Home")">Inicia sesión</a></p>
+                </form>
+            </div>
+        </section>
+    </div>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/js/registro.js"></script>
+</body>
+</html>

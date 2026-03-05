@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Contraseña - TurismoApp</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="~/Content/css/cambio_contrasena.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="login-page">
+    <div class="login-card-3d">
+        <button class="btn-regresar" onclick="window.location.href='login.html'">Regresar</button>
+
+        <div class="logo-container-full">
+            <div class="logo-icon-box">T</div>
+            <span class="logo-text-brand">TurismoApp</span>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">Actualizar Seguridad</h2>
+
+            <div class="input-hud-group">
+                <label>Ingrese su nueva contraseña</label>
+                <div class="password-wrapper">
+                    <input type="password" id="new-password" placeholder="••••••••••••">
+                    <button class="eye-btn" id="eye-new" type="button">
+                        <div class="eye-iris"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-hud-group">
+                <label>Confirme su contraseña</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirm-password" placeholder="••••••••••••">
+                    <button class="eye-btn" id="eye-confirm" type="button">
+                        <div class="eye-iris"></div>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="main-action" onclick="validatePasswords()">Confirmar</button>
+        </div>
+    </div>
+
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/js/cambio_contrasena.js"></script>
+</body>
+</html>

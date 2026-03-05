@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - HotelApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/css/recuperacion.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="login-page">
+
+    <div class="login-card-vertical">
+        <button class="btn-regresar" onclick="window.location.href='@Url.Action("Login", "Home")'">
+            Regresar
+        </button>
+
+        <div class="brand-header">
+            <div class="logo-box-app">H</div>
+            <span class="logo-text-app">HotelApp</span>
+        </div>
+
+        <div id="step-email" class="step-container active">
+            <span class="step-badge">PASO 1</span>
+            <h2>Recuperar acceso</h2>
+            <p class="subtitle">Introduce tu correo de huésped para recibir el código de verificación.</p>
+
+            <div class="input-hud-group">
+                <label>Correo Electrónico</label>
+                <input type="email" id="recovery-email" placeholder="ejemplo@correo.com">
+            </div>
+
+            <button class="btn-action" onclick="handleSendCode()">ENVIAR CÓDIGO</button>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <div id="step-token" class="step-container blocked">
+            <span class="step-badge">PASO 2</span>
+            <h2>Verifica tu identidad</h2>
+            <p class="subtitle">Ingresa el código de 5 dígitos enviado a tu bandeja.</p>
+
+            <div class="token-wrapper">
+                <input type="text" maxlength="1" class="token-box">
+                <input type="text" maxlength="1" class="token-box">
+                <input type="text" maxlength="1" class="token-box">
+                <input type="text" maxlength="1" class="token-box">
+                <input type="text" maxlength="1" class="token-box">
+            </div>
+
+            <div class="bottom-controls">
+                <button id="btn-edit-email" class="btn-edit" onclick="goBackToEmail()" disabled>
+                    <span>←</span> Editar correo
+                </button>
+
+                <div class="timer-wrapper">
+                    <p id="timer-msg" class="timer-text">Reenviar en: <span id="countdown">30</span>s</p>
+                    <button id="resend-btn" class="btn-resend" onclick="resendToken()">Reenviar código</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/js/recuperacion.js"></script>
+</body>
+</html>
