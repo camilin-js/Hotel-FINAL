@@ -2,29 +2,34 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nueva Contraseña - TurismoApp</title>
-    <link rel="stylesheet" href="css/design-system.css">
+    <title>Nueva Contraseña - HotelApp</title>
+
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
     <link rel="stylesheet" href="~/Content/css/cambio_contrasena.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="login-page">
     <div class="login-card-3d">
-        <button class="btn-regresar" onclick="window.location.href='login.html'">Regresar</button>
+        <button class="btn-regresar" onclick="window.location.href='@Url.Action("Login", "Account")'">Regresar</button>
 
         <div class="logo-container-full">
-            <div class="logo-icon-box">T</div>
-            <span class="logo-text-brand">TurismoApp</span>
+            <div class="logo-icon-box">H</div> <span class="logo-text-brand">HotelApp</span>
         </div>
 
         <div class="form-container">
             <h2 class="form-title">Actualizar Seguridad</h2>
+            <p class="subtitle" style="text-align: center; margin-bottom: 2rem; color: var(--muted); font-size: 0.9rem;">
+                Establezca una nueva clave de acceso para su cuenta.
+            </p>
 
             <div class="input-hud-group">
-                <label>Ingrese su nueva contraseña</label>
+                <label>Nueva contraseña de acceso</label>
                 <div class="password-wrapper">
-                    <input type="password" id="new-password" placeholder="••••••••••••">
+                    <input type="password" id="new-password" placeholder="••••••••••••" autocomplete="new-password">
                     <button class="eye-btn" id="eye-new" type="button">
                         <div class="eye-iris"></div>
                     </button>
@@ -32,16 +37,18 @@
             </div>
 
             <div class="input-hud-group">
-                <label>Confirme su contraseña</label>
+                <label>Confirmar nueva clave</label>
                 <div class="password-wrapper">
-                    <input type="password" id="confirm-password" placeholder="••••••••••••">
+                    <input type="password" id="confirm-password" placeholder="••••••••••••" autocomplete="new-password">
                     <button class="eye-btn" id="eye-confirm" type="button">
                         <div class="eye-iris"></div>
                     </button>
                 </div>
             </div>
 
-            <button type="button" class="main-action" onclick="validatePasswords()">Confirmar</button>
+            <button type="button" class="main-action" onclick="validatePasswords()">
+                Actualizar Contraseña
+            </button>
         </div>
     </div>
 

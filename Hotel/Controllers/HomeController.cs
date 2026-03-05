@@ -15,10 +15,10 @@ namespace Hotel.Controllers
             return View(); // Esto buscará Views/Home/login.cshtml
         }
 
-        // Acción para la página de Bienvenida
         public ActionResult Bienvenido()
         {
-            return View(); // Esto buscará Views/Home/bienvenido.cshtml
+            // Retorna la vista principal de la Landing Page
+            return View();
         }
 
         // Acción para Registro de usuarios

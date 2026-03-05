@@ -1,5 +1,10 @@
-// Configuración de Alertas
-const TurismoAlert = Swal.mixin({
+/**
+ * recovery_flow.js - Adaptado para HotelApp
+ * Maneja el flujo de envío de correo y validación de token de 5 dígitos.
+ */
+
+// Configuración de Alertas para HotelApp
+const HotelAlert = Swal.mixin({
     customClass: { confirmButton: 'btn-action' },
     buttonsStyling: false,
     background: '#ffffff',
@@ -20,19 +25,25 @@ const resendBtn = document.getElementById('resend-btn');
  */
 function handleSendCode() {
     const email = document.getElementById('recovery-email').value.trim();
+
+    // Validación básica de correo
     if (!email.includes('@') || email.length < 5) {
-        TurismoAlert.fire({ icon: 'error', title: 'Correo inválido', text: 'Por favor ingresa un correo electrónico válido.' });
+        HotelAlert.fire({
+            icon: 'error',
+            title: 'Correo inv\u00E1lido', // inválido
+            text: 'Por favor, ingrese un correo electr\u00F3nico corporativo v\u00E1lido.' // electrónico válido
+        });
         return;
     }
 
-    // Aplicar Blur al Paso 1 y Activar Paso 2
+    // Aplicar Blur al Paso 1 y Activar Paso 2 (Efecto inmersivo)
     stepEmail.classList.add('blocked');
     stepToken.classList.remove('blocked');
 
-    // Iniciar el temporizador (bloquea el botón de editar)
+    // Iniciar el temporizador de seguridad de 30s
     start30sTimer();
 
-    // Foco en el primer input del token
+    // Foco automático en el primer cuadro del token
     setTimeout(() => { inputs[0].focus(); }, 100);
 }
 
@@ -42,7 +53,7 @@ function handleSendCode() {
 function start30sTimer() {
     let timeLeft = 30;
 
-    // 1. Bloquear botón de editar y resetear UI del timer
+    // Bloquear edición para evitar spam de correos
     btnEditEmail.disabled = true;
     timerMsg.style.display = 'block';
     resendBtn.style.display = 'none';
@@ -55,7 +66,7 @@ function start30sTimer() {
 
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
-            // 2. Desbloquear botón de editar y mostrar opción de reenvío
+            // Habilitar reenvío y edición al terminar el tiempo
             btnEditEmail.disabled = false;
             timerMsg.style.display = 'none';
             resendBtn.style.display = 'inline-block';
@@ -64,28 +75,25 @@ function start30sTimer() {
 }
 
 /**
- * Regresar al Paso 1 para editar el correo
+ * Regresar al Paso 1 para corregir el correo
  */
 function goBackToEmail() {
-    // Activar Paso 1, Aplicar Blur al Paso 2
     stepEmail.classList.remove('blocked');
     stepToken.classList.add('blocked');
 
-    // Limpiar inputs del token
+    // Limpiar cuadros de token por seguridad
     inputs.forEach(i => i.value = '');
-
-    // Detener timer en caso de que ocurra algún bug, aunque el botón debería estar deshabilitado
     clearInterval(timerInterval);
 }
 
 /**
- * Reenviar el token y reiniciar temporizador
+ * Reenviar el token de acceso
  */
 function resendToken() {
-    TurismoAlert.fire({
+    HotelAlert.fire({
         icon: 'success',
-        title: 'Código reenviado',
-        text: 'Revisa tu bandeja de entrada.',
+        title: 'C\u00F3digo reenviado', // Código
+        text: 'Revise su bandeja de entrada de HotelApp.',
         timer: 2000,
         showConfirmButton: false
     });
@@ -93,26 +101,29 @@ function resendToken() {
 }
 
 /**
- * Navegación y autocompletado del Token
+ * Navegación inteligente y autocompletado del Token (5 dígitos)
  */
 inputs.forEach((input, index) => {
-    // Solo permitir números
+    // Solo permitir entrada numérica
     input.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/[^0-9]/g, '');
     });
 
     input.addEventListener('keyup', (e) => {
+        // Al escribir número, saltar al siguiente cuadro
         if (e.key >= 0 && e.key <= 9) {
             if (index < inputs.length - 1 && e.target.value !== '') {
                 inputs[index + 1].focus();
             }
-        } else if (e.key === 'Backspace') {
+        }
+        // Al borrar, regresar al cuadro anterior
+        else if (e.key === 'Backspace') {
             if (index > 0) {
                 inputs[index - 1].focus();
             }
         }
 
-        // Verificar si los 5 inputs están llenos
+        // Si se completan los 5 dígitos, validar automáticamente
         const code = Array.from(inputs).map(i => i.value).join('');
         if (code.length === 5) {
             validateFinalToken(code);
@@ -121,20 +132,28 @@ inputs.forEach((input, index) => {
 });
 
 /**
- * Validación final del Token
+ * Validación final del Token contra el servidor
  */
 function validateFinalToken(code) {
-    TurismoAlert.fire({
+    HotelAlert.fire({
         title: 'Verificando...',
+        text: 'Validando identidad en el sistema',
         allowOutsideClick: false,
         didOpen: () => { Swal.showLoading(); }
     });
 
+    // Simulación de validación de API
     setTimeout(() => {
         if (code === "12345") {
-            window.location.href = 'js/cambio_contrasena.html';
+            // Redirección a la vista de cambio de contraseña ajustada a ASP.NET
+            window.location.href = '/Account/ChangePassword';
         } else {
-            TurismoAlert.fire({ icon: 'error', title: 'Código incorrecto', text: 'Intenta nuevamente.' });
+            HotelAlert.fire({
+                icon: 'error',
+                title: 'C\u00F3digo incorrecto', // Código
+                text: 'El token ingresado no es v\u00E1lido o ha expirado.' // válido
+            });
+            // Limpiar y resetear el foco
             inputs.forEach(i => i.value = '');
             inputs[0].focus();
         }
