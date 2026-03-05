@@ -85,8 +85,8 @@ function validatePasswords() {
             timer: 2000
         })
             .then(() => {
-                // Redirección al login del sistema ASP.NET
-                window.location.href = '/Account/Login';
+                // No uses @Url.Action aquí si es un archivo .js externo
+                window.location.href = '/Home/Login';
             });
     }, 2000);
 }

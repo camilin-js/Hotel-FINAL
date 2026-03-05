@@ -185,13 +185,8 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
     <Content Include="Views\Web.config" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\Home\About.cshtml" />
-    <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\registro.cshtml" />
     <Content Include="Views\Home\bienvenido.cshtml" />
     <Content Include="Views\Home\login.cshtml" />
-    <Content Include="Views\Home\registro.cshtml" />
     <Content Include="Views\Home\recuperacion.cshtml" />
     <Content Include="Views\Home\cambio_contrasena.cshtml" />
     <Content Include="Views\cliente\habitaciones.cshtml" />
@@ -201,16 +196,15 @@
     <Content Include="Views\cliente\chatbot.cshtml" />
     <Content Include="Views\cliente\verdetalle.cshtml" />
     <Content Include="Content\clientecss\cliente.css" />
+    <Content Include="Views\Shared\Error404.cshtml" />
+    <Content Include="Views\Home\registro.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\admincss\" />
-    <Folder Include="Content\clientecss\" />
     <Folder Include="Models\" />
     <Folder Include="Scripts\adminjs\" />
-    <Folder Include="Scripts\clientejs\" />
     <Folder Include="Views\admin\" />
-    <Folder Include="Views\cliente\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
