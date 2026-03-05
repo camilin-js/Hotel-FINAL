@@ -1,7 +1,155 @@
-﻿
 @{
-    ViewBag.Title = "chatbot";
+    Response.Charset = "utf-8";
+    ViewBag.Title = "Asistente Virtual";
 }
 
-<h2>chatbot</h2>
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Virtual - Hotelapp</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <style>
+        .chatbot-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .chatbot-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .chatbot-header h1 {
+            color: var(--primary);
+        }
+        .chatbot-messages {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 400px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .chatbot-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .chatbot-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .chatbot-btn {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <a href="@Url.Action("habitaciones", "Home")" class="nav-link" id="nav-inicio">
+                <i data-lucide="home"></i> Inicio
+            </a>
+            <a href="@Url.Action("habitaciones", "Home")#rooms-section" class="nav-link" id="nav-rooms">
+                <i data-lucide="door-open"></i> Habitaciones
+            </a>
+            <a href="@Url.Action("reservas", "Home")" class="nav-link">
+                <i data-lucide="calendar"></i> Mis Reservas
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-icon-wrapper" id="btn-perfil">
+                <button class="icon-btn avatar-btn" aria-label="Perfil">
+                    <span class="avatar-initials">RG</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="chatbot-container">
+        <div class="chatbot-header">
+            <h1><i data-lucide="bot"></i> Asistente Virtual</h1>
+            <p>Nuestro asistente IA esta aqui para ayudarte con tu reserva</p>
+        </div>
+
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="chat-message bot">
+                <div class="msg-text">
+                    Hola! Soy el asistente virtual de Hotelapp. Como puedo ayudarte hoy?
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-input-area">
+            <input type="text" id="chat-input" class="chatbot-input" placeholder="Escribe tu pregunta...">
+            <button id="chat-send" class="chatbot-btn">Enviar</button>
+        </div>
+    </main>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            var chatInput = document.getElementById('chat-input');
+            var chatSend = document.getElementById('chat-send');
+            var chatMessages = document.getElementById('chat-messages');
+
+            function sendMessage() {
+                var message = chatInput.value.trim();
+                if (!message) return;
+
+                var userMsg = document.createElement('div');
+                userMsg.className = 'chat-message user';
+                userMsg.innerHTML = '<div class="msg-text">' + message + '</div>';
+                chatMessages.appendChild(userMsg);
+                chatInput.value = '';
+
+                setTimeout(function() {
+                    var botMsg = document.createElement('div');
+                    botMsg.className = 'chat-message bot';
+                    botMsg.innerHTML = '<div class="msg-text">Gracias por tu mensaje. Un agente te atendera en breve.</div>';
+                    chatMessages.appendChild(botMsg);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+
+            chatSend.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+        });
+    </script>
+</body>
+
+</html>

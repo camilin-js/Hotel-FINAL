@@ -1,0 +1,440 @@
+@{
+    ViewBag.Title = "Proceso de Pago";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de Pago - Hotelapp</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="~/Content/clientecss/pago.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="pago-body">
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <!-- Stepper de progreso -->
+            <div class="payment-stepper">
+                <div class="step completed">
+                    <div class="step-icon"><i data-lucide="check"></i></div>
+                    <span class="step-label">Selecci&oacute;n</span>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step active">
+                    <div class="step-icon"><i data-lucide="credit-card"></i></div>
+                    <span class="step-label">Pago</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-icon"><i data-lucide="file-text"></i></div>
+                    <span class="step-label">Factura</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="@Url.Action("habitaciones", "Home")" class="back-to-home-btn" id="btn-volver-inicio">
+                <i data-lucide="arrow-left"></i>
+                Volver al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════ CONTENIDO PAGO ═══════════════════════════ -->
+    <main class="pago-main" id="pago-main">
+
+        <div class="pago-layout">
+
+            <!-- ────────── COLUMNA: FORMULARIO DE PAGO ────────── -->
+            <div class="pago-form-col">
+
+                <!-- Encabezado -->
+                <div class="pago-form-header">
+                    <h1 class="pago-title">
+                        <i data-lucide="lock"></i>
+                        Pago Seguro
+                    </h1>
+                    <p class="pago-subtitle">Completa los datos para confirmar tu reserva</p>
+                </div>
+
+                <!-- ─── SECCIÓN: Datos del Huésped ─── -->
+                <div class="pago-section-card" id="section-huesped">
+                    <div class="pago-section-header">
+                        <div class="section-num">1</div>
+                        <h2 class="pago-section-title">Datos del Hu&eacute;sped</h2>
+                    </div>
+                    <div class="pago-form-grid">
+                        <div class="form-field">
+                            <label for="pago-nombre" class="field-label">
+                                <i data-lucide="user"></i> Nombre completo
+                            </label>
+                            <input type="text" id="pago-nombre" class="field-input" placeholder="Ej: Ronald Garc&iacute;a" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="pago-email" class="field-label">
+                                <i data-lucide="mail"></i> Correo electr&oacute;nico
+                            </label>
+                            <input type="email" id="pago-email" class="field-input" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="pago-telefono" class="field-label">
+                                <i data-lucide="phone"></i> Tel&eacute;fono
+                            </label>
+                            <input type="tel" id="pago-telefono" class="field-input" placeholder="+57 300 000 0000">
+                        </div>
+                        <div class="form-field">
+                            <label for="pago-documento" class="field-label">
+                                <i data-lucide="id-card"></i> Documento de identidad
+                            </label>
+                            <input type="text" id="pago-documento" class="field-input" placeholder="C&eacute;dula o pasaporte">
+                        </div>
+                    </div>
+                    <div class="form-field form-field-full">
+                        <label for="pago-solicitudes" class="field-label">
+                            <i data-lucide="message-square"></i> Solicitudes especiales (opcional)
+                        </label>
+                        <textarea id="pago-solicitudes" class="field-textarea" rows="3" placeholder="Cama extra, llegada tard&iacute;a, alergias alimentarias..."></textarea>
+                    </div>
+                </div>
+
+                <!-- ─── SECCIÓN: Método de Pago ─── -->
+                <div class="pago-section-card" id="section-metodo-pago">
+                    <div class="pago-section-header">
+                        <div class="section-num">2</div>
+                        <h2 class="pago-section-title">M&eacute;todo de Pago</h2>
+                    </div>
+
+                    <!-- Tabs de método -->
+                    <div class="payment-method-tabs" id="payment-tabs">
+                        <button class="method-tab active" data-method="tarjeta" id="tab-tarjeta">
+                            <i data-lucide="credit-card"></i>
+                            Tarjeta de Cr&eacute;dito/D&eacute;bito
+                        </button>
+                        <button class="method-tab" data-method="transferencia" id="tab-transferencia">
+                            <i data-lucide="building-2"></i>
+                            Transferencia Bancaria
+                        </button>
+                        <button class="method-tab" data-method="efectivo" id="tab-efectivo">
+                            <i data-lucide="banknote"></i>
+                            Efectivo en Hotel
+                        </button>
+                    </div>
+
+                    <!-- Panel: Tarjeta -->
+                    <div class="method-panel active" id="panel-tarjeta">
+                        <!-- Preview de tarjeta -->
+                        <div class="card-preview" id="card-preview">
+                            <div class="card-front" id="card-front">
+                                <div class="card-logo-row">
+                                    <div class="card-chip">
+                                        <i data-lucide="cpu"></i>
+                                    </div>
+                                    <div class="card-brand" id="card-brand-icon">VISA</div>
+                                </div>
+                                <div class="card-number-display" id="card-number-display">•••• •••• •••• ••••</div>
+                                <div class="card-info-row">
+                                    <div>
+                                        <div class="card-label">Titular</div>
+                                        <div class="card-value" id="card-name-display">NOMBRE APELLIDO</div>
+                                    </div>
+                                    <div>
+                                        <div class="card-label">Vence</div>
+                                        <div class="card-value" id="card-expiry-display">MM/AA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campos de tarjeta -->
+                        <div class="pago-form-grid">
+                            <div class="form-field form-field-full">
+                                <label for="card-number" class="field-label">
+                                    <i data-lucide="credit-card"></i> N&uacute;mero de tarjeta
+                                </label>
+                                <div class="card-input-wrapper">
+                                    <input type="text" id="card-number" class="field-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    <span class="card-type-badge" id="card-type-badge"></span>
+                                </div>
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label for="card-name" class="field-label">
+                                    <i data-lucide="user"></i> Nombre en la tarjeta
+                                </label>
+                                <input type="text" id="card-name" class="field-input" placeholder="Ej: RONALD GARCIA">
+                            </div>
+                            <div class="form-field">
+                                <label for="card-expiry" class="field-label">
+                                    <i data-lucide="calendar"></i> Fecha de vencimiento
+                                </label>
+                                <input type="text" id="card-expiry" class="field-input" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-field">
+                                <label for="card-cvv" class="field-label">
+                                    <i data-lucide="lock"></i> CVV / CVC
+                                </label>
+                                <div class="card-input-wrapper">
+                                    <input type="text" id="card-cvv" class="field-input" placeholder="123" maxlength="4">
+                                    <span class="cvv-hint" title="C&oacute;digo de 3-4 d&iacute;gitos al dorso de tu tarjeta">
+                                        <i data-lucide="help-circle"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Transferencia -->
+                    <div class="method-panel" id="panel-transferencia">
+                        <div class="bank-info-card">
+                            <div class="bank-info-header">
+                                <i data-lucide="building-2"></i>
+                                <span>Datos Bancarios</span>
+                            </div>
+                            <div class="bank-info-grid">
+                                <div class="bank-info-row">
+                                    <span class="bank-label">Banco</span>
+                                    <span class="bank-value">Bancolombia</span>
+                                </div>
+                                <div class="bank-info-row">
+                                    <span class="bank-label">Tipo de cuenta</span>
+                                    <span class="bank-value">Ahorros</span>
+                                </div>
+                                <div class="bank-info-row">
+                                    <span class="bank-label">N&uacute;mero de cuenta</span>
+                                    <span class="bank-value">456-789-0123</span>
+                                </div>
+                                <div class="bank-info-row">
+                                    <span class="bank-label">NIT</span>
+                                    <span class="bank-value">900.123.456-7</span>
+                                </div>
+                                <div class="bank-info-row">
+                                    <span class="bank-label">Titular</span>
+                                    <span class="bank-value">Hotelapp S.A.S</span>
+                                </div>
+                            </div>
+                            <p class="bank-note">
+                                <i data-lucide="info"></i>
+                                Sube el comprobante de transferencia al confirmar y env&iacute;alo a <strong>pagos@hotelapp.com</strong>
+                            </p>
+                            <div class="form-field form-field-full" style="margin-top:1rem">
+                                <label for="comprobante-upload" class="field-label">
+                                    <i data-lucide="upload"></i> Subir comprobante (PDF/Imagen)
+                                </label>
+                                <div class="upload-zone" id="upload-zone">
+                                    <i data-lucide="upload-cloud"></i>
+                                    <p>Arrastra aqu&iacute; o <span>haz clic para seleccionar</span></p>
+                                    <input type="file" id="comprobante-upload" accept=".pdf,.jpg,.png" hidden>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Efectivo -->
+                    <div class="method-panel" id="panel-efectivo">
+                        <div class="efectivo-info-card">
+                            <div class="efectivo-icon">
+                                <i data-lucide="store"></i>
+                            </div>
+                            <h3>Pago en Recepci&oacute;n</h3>
+                            <p>Tu reserva quedar&aacute; <strong>pendiente de confirmaci&oacute;n</strong> hasta que realices el pago en la recepci&oacute;n del hotel al momento del check-in.</p>
+                            <div class="efectivo-steps">
+                                <div class="efectivo-step">
+                                    <div class="efectivo-step-num">1</div>
+                                    <span>Confirma tu reserva sin pago previo</span>
+                                </div>
+                                <div class="efectivo-step">
+                                    <div class="efectivo-step-num">2</div>
+                                    <span>Recibir&aacute;s un c&oacute;digo de reserva por email</span>
+                                </div>
+                                <div class="efectivo-step">
+                                    <div class="efectivo-step-num">3</div>
+                                    <span>Presenta el c&oacute;digo al hacer check-in y paga</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── Términos y condiciones ─── -->
+                <div class="pago-terms">
+                    <label class="terms-label" for="acepto-terminos">
+                        <input type="checkbox" id="acepto-terminos" class="terms-checkbox">
+                        <span class="terms-custom-check"><i data-lucide="check"></i></span>
+                        <span>Acepto los <a href="#" class="terms-link">T&eacute;rminos y Condiciones</a> y la <a href="#" class="terms-link">Pol&iacute;tica de Privacidad</a> de Hotelapp</span>
+                    </label>
+                </div>
+
+                <!-- ─── Botón confirmar pago ─── -->
+                <button class="btn-confirmar-pago" id="btn-confirmar-pago" disabled>
+                    <span class="btn-confirm-inner">
+                        <i data-lucide="shield-check"></i>
+                        <span id="btn-confirmar-texto">Confirmar Pago Seguro</span>
+                    </span>
+                    <div class="btn-loading" id="btn-loading" style="display:none">
+                        <div class="spinner"></div>
+                        Procesando pago...
+                    </div>
+                </button>
+
+                <div class="pago-seguridad">
+                    <i data-lucide="lock"></i>
+                    <span>Pago encriptado con SSL 256 bits. Tus datos est&aacute;n seguros.</span>
+                    <i data-lucide="shield"></i>
+                </div>
+
+            </div>
+
+            <!-- ────────── COLUMNA: RESUMEN DE RESERVA ────────── -->
+            <aside class="pago-summary-col" id="pago-summary">
+
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h3 class="summary-title">
+                            <i data-lucide="clipboard-list"></i>
+                            Resumen de tu Reserva
+                        </h3>
+                    </div>
+
+                    <!-- Imagen y nombre habitación -->
+                    <div class="summary-room">
+                        <div class="summary-room-img">
+                            <img id="summary-room-img" src="/hotel_presidential_suite_1772641850467.png" alt="Habitación">
+                        </div>
+                        <div class="summary-room-info">
+                            <span class="summary-room-badge" id="summary-room-cat">Suite</span>
+                            <h4 class="summary-room-name" id="summary-room-name">Suite Presidencial Delux</h4>
+                            <div class="summary-room-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span id="summary-room-rating">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="summary-divider">
+
+                    <!-- Detalles de la estancia -->
+                    <div class="summary-detail-list">
+                        <div class="summary-detail-row">
+                            <span class="summary-detail-label">
+                                <i data-lucide="calendar-check"></i> Check-in
+                            </span>
+                            <span class="summary-detail-value" id="summary-checkin">—</span>
+                        </div>
+                        <div class="summary-detail-row">
+                            <span class="summary-detail-label">
+                                <i data-lucide="calendar-x"></i> Check-out
+                            </span>
+                            <span class="summary-detail-value" id="summary-checkout">—</span>
+                        </div>
+                        <div class="summary-detail-row">
+                            <span class="summary-detail-label">
+                                <i data-lucide="moon"></i> Noches
+                            </span>
+                            <span class="summary-detail-value" id="summary-noches">—</span>
+                        </div>
+                        <div class="summary-detail-row">
+                            <span class="summary-detail-label">
+                                <i data-lucide="users"></i> Hu&eacute;spedes
+                            </span>
+                            <span class="summary-detail-value" id="summary-huespedes">—</span>
+                        </div>
+                    </div>
+
+                    <hr class="summary-divider">
+
+                    <!-- Servicios adicionales -->
+                    <div id="summary-extra-services-container" style="display:none">
+                        <p class="summary-extras-title">
+                            <i data-lucide="concierge-bell"></i>
+                            Servicios adicionales
+                        </p>
+                        <div id="summary-extra-services-list"></div>
+                        <hr class="summary-divider">
+                    </div>
+
+                    <!-- Desglose de precios -->
+                    <div class="summary-price-breakdown">
+                        <div class="price-row">
+                            <span class="price-row-label" id="price-noche-label">$0 × 0 noches</span>
+                            <span class="price-row-value" id="price-base">$0</span>
+                        </div>
+                        <div class="price-row" id="price-extras-row" style="display:none">
+                            <span class="price-row-label">Servicios adicionales</span>
+                            <span class="price-row-value" id="price-extras">$0</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-row-label">Subtotal</span>
+                            <span class="price-row-value" id="price-subtotal">$0</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-row-label">Impuesto (19%)</span>
+                            <span class="price-row-value" id="price-tax">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-total-row">
+                        <span class="summary-total-label">Total a Pagar</span>
+                        <span class="summary-total-value" id="summary-total">$0</span>
+                    </div>
+
+                    <div class="summary-badge-row">
+                        <span class="summary-badge">
+                            <i data-lucide="shield-check"></i> Reserva garantizada
+                        </span>
+                        <span class="summary-badge">
+                            <i data-lucide="refresh-ccw"></i> Cancelaci&oacute;n flexible
+                        </span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ═════════ OVERLAY DE PROCESANDO PAGO ═════════ -->
+    <div class="processing-overlay" id="processing-overlay" style="display:none">
+        <div class="processing-card">
+            <div class="processing-animation">
+                <div class="processing-ring"></div>
+                <div class="processing-icon">
+                    <i data-lucide="credit-card"></i>
+                </div>
+            </div>
+            <h3>Procesando tu pago</h3>
+            <p>Por favor espera, estamos verificando tu transacci&oacute;n...</p>
+            <div class="processing-steps-mini">
+                <div class="mini-step active" id="mini-step-1">
+                    <i data-lucide="check-circle"></i> Validando datos
+                </div>
+                <div class="mini-step" id="mini-step-2">
+                    <i data-lucide="loader"></i> Procesando transacci&oacute;n
+                </div>
+                <div class="mini-step" id="mini-step-3">
+                    <i data-lucide="file-text"></i> Generando factura
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
+    <script src="~/Scripts/clientejs/pago.js"></script>
+
+</body>
+</html>

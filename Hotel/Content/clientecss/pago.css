@@ -1,0 +1,1759 @@
+/* ═══════════════════════════════════════════════════════════════
+   pago.css  –  Estilos para el flujo: Pago → Factura
+   Hotelapp | 2026
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── BODY ─── */
+.pago-body,
+.factura-body {
+    background: var(--gray-100);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* ─── NAVBAR: Stepper ─── */
+.payment-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    transition: all 0.3s ease;
+}
+
+.step-icon i {
+    width: 16px;
+    height: 16px;
+}
+
+.step.active .step-icon {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(11, 95, 165, 0.15);
+}
+
+.step.completed .step-icon {
+    background: var(--success);
+    color: white;
+}
+
+.step-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.step.active .step-label {
+    color: var(--primary);
+}
+
+.step.completed .step-label {
+    color: var(--success);
+}
+
+.step-line {
+    width: 60px;
+    height: 2px;
+    background: var(--gray-200);
+    margin: 0 0.5rem;
+    margin-bottom: 1rem;
+    transition: background 0.3s;
+}
+
+.step-line.completed {
+    background: var(--success);
+}
+
+/* ─── Botón volver ─── */
+.back-to-home-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-lg);
+    color: var(--gray-600);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: var(--transition);
+}
+
+.back-to-home-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(11, 95, 165, 0.05);
+}
+
+.back-to-home-btn i {
+    width: 16px;
+    height: 16px;
+}
+
+/* ═══════════════════════════════════
+   PÁGINA DE PAGO
+   ═══════════════════════════════════ */
+
+.pago-main {
+    padding-top: 80px;
+    padding-bottom: 3rem;
+    min-height: 100vh;
+}
+
+.pago-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ─── Encabezado formulario ─── */
+.pago-form-header {
+    margin-bottom: 1.5rem;
+}
+
+.pago-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0 0.375rem;
+}
+
+.pago-title i {
+    width: 24px;
+    height: 24px;
+    color: var(--primary);
+}
+
+.pago-subtitle {
+    color: var(--gray-500);
+    font-size: 0.9375rem;
+    margin: 0;
+}
+
+/* ─── Tarjeta de sección ─── */
+.pago-section-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--gray-200);
+    transition: box-shadow 0.2s;
+}
+
+.pago-section-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.pago-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pago-section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 0;
+}
+
+/* ─── Grid de formulario ─── */
+.pago-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+.field-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.field-label i {
+    width: 14px;
+    height: 14px;
+    color: var(--primary);
+}
+
+.field-input {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: var(--transition);
+    outline: none;
+}
+
+.field-input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
+}
+
+.field-input::placeholder {
+    color: var(--gray-400);
+}
+
+.field-textarea {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    transition: var(--transition);
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.field-textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
+}
+
+/* ─── Tabs de método de pago ─── */
+.payment-method-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--gray-100);
+    padding: 0.375rem;
+    border-radius: var(--radius-lg);
+}
+
+.method-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.method-tab i {
+    width: 16px;
+    height: 16px;
+}
+
+.method-tab:hover {
+    color: var(--gray-700);
+    background: white;
+}
+
+.method-tab.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+/* ─── Paneles de método ─── */
+.method-panel {
+    display: none;
+}
+
+.method-panel.active {
+    display: block;
+    animation: fadeInPanel 0.25s ease;
+}
+
+@keyframes fadeInPanel {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── Preview de tarjeta ─── */
+.card-preview {
+    margin-bottom: 1.5rem;
+    perspective: 1000px;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.card-front::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.card-front:hover {
+    transform: rotateY(-5deg) rotateX(3deg);
+}
+
+.card-logo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-chip {
+    width: 44px;
+    height: 34px;
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.card-chip i {
+    width: 20px;
+    height: 20px;
+}
+
+.card-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+}
+
+.card-number-display {
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    font-family: 'Courier New', monospace;
+}
+
+.card-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.card-label {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.25rem;
+}
+
+.card-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Wrapper de inputs con iconos */
+.card-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.card-input-wrapper .field-input {
+    padding-right: 2.5rem;
+    width: 100%;
+}
+
+.card-type-badge,
+.cvv-hint {
+    position: absolute;
+    right: 0.75rem;
+    color: var(--gray-400);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: help;
+}
+
+.cvv-hint i {
+    width: 18px;
+    height: 18px;
+}
+
+/* ─── Info bancaria ─── */
+.bank-info-card {
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+.bank-info-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+}
+
+.bank-info-header i {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.bank-info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+}
+
+.bank-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.bank-label {
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.bank-value {
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    font-weight: 600;
+}
+
+.bank-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+    background: rgba(11, 95, 165, 0.06);
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--primary);
+    margin: 0;
+}
+
+.bank-note i {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Upload zone */
+.upload-zone {
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--gray-400);
+}
+
+.upload-zone:hover {
+    border-color: var(--primary);
+    background: rgba(11, 95, 165, 0.03);
+    color: var(--primary);
+}
+
+.upload-zone i {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0.5rem;
+}
+
+.upload-zone p {
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.upload-zone span {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ─── Efectivo ─── */
+.efectivo-info-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.efectivo-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+}
+
+.efectivo-icon i {
+    width: 28px;
+    height: 28px;
+}
+
+.efectivo-info-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.125rem;
+    color: var(--gray-800);
+    margin: 0 0 0.75rem;
+}
+
+.efectivo-info-card p {
+    color: var(--gray-500);
+    font-size: 0.9375rem;
+    margin: 0 0 1.5rem;
+}
+
+.efectivo-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: left;
+}
+
+.efectivo-step {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+}
+
+.efectivo-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.efectivo-step span {
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+/* ─── Términos ─── */
+.pago-terms {
+    margin-bottom: 1.25rem;
+}
+
+.terms-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.terms-checkbox {
+    display: none;
+}
+
+.terms-custom-check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-300);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: var(--transition);
+    background: white;
+}
+
+.terms-custom-check i {
+    width: 12px;
+    height: 12px;
+    color: white;
+    display: none;
+}
+
+.terms-checkbox:checked+.terms-custom-check {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.terms-checkbox:checked+.terms-custom-check i {
+    display: block;
+}
+
+.terms-link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* ─── Botón confirmar pago ─── */
+.btn-confirmar-pago {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), #1a7fd4);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: white;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.btn-confirmar-pago:disabled {
+    background: var(--gray-300);
+    cursor: not-allowed;
+}
+
+.btn-confirmar-pago:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(11, 95, 165, 0.35);
+}
+
+.btn-confirmar-pago:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.btn-confirm-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+}
+
+.btn-confirm-inner i {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pago-seguridad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gray-400);
+}
+
+.pago-seguridad i {
+    width: 14px;
+    height: 14px;
+    color: var(--success);
+}
+
+/* ═══════════════════════════════════
+   COLUMNA RESUMEN
+   ═══════════════════════════════════ */
+
+.pago-summary-col {
+    position: sticky;
+    top: 90px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    border: 1px solid var(--gray-200);
+}
+
+.summary-header {
+    margin-bottom: 1.25rem;
+}
+
+.summary-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.summary-title i {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.summary-room {
+    display: flex;
+    gap: 0.875rem;
+    margin-bottom: 1.25rem;
+}
+
+.summary-room-img {
+    width: 80px;
+    height: 70px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.summary-room-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.summary-room-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.summary-room-badge {
+    display: inline-block;
+    padding: 0.2rem 0.625rem;
+    background: rgba(11, 95, 165, 0.1);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.375rem;
+}
+
+.summary-room-name {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--gray-800);
+    margin: 0 0 0.375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.summary-room-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+}
+
+.summary-room-rating .star-icon {
+    width: 13px;
+    height: 13px;
+    color: #f59e0b;
+    fill: #f59e0b;
+}
+
+.summary-divider {
+    border: none;
+    border-top: 1px solid var(--gray-100);
+    margin: 1rem 0;
+}
+
+.summary-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.summary-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.summary-detail-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.summary-detail-label i {
+    width: 14px;
+    height: 14px;
+}
+
+.summary-detail-value {
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+/* Extras en resumen */
+.summary-extras-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin: 0 0 0.625rem;
+}
+
+.summary-extras-title i {
+    width: 14px;
+    height: 14px;
+    color: var(--primary);
+}
+
+.summary-extra-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    padding: 0.25rem 0;
+}
+
+/* Desglose de precios */
+.summary-price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+}
+
+.price-row-label {
+    color: var(--gray-500);
+}
+
+.price-row-value {
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.summary-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(11, 95, 165, 0.06), rgba(63, 179, 255, 0.06));
+    border-radius: var(--radius-lg);
+    border: 1.5px solid rgba(11, 95, 165, 0.15);
+    margin-bottom: 1rem;
+}
+
+.summary-total-label {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--gray-700);
+}
+
+.summary-total-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.summary-badge-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.summary-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.summary-badge i {
+    width: 13px;
+    height: 13px;
+    color: var(--success);
+}
+
+/* ═══════════════════════════════════
+   OVERLAY DE PROCESAMIENTO
+   ═══════════════════════════════════ */
+
+.processing-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.processing-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: var(--shadow-xl);
+}
+
+.processing-animation {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+}
+
+.processing-ring {
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--gray-100);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.processing-icon {
+    position: absolute;
+    inset: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.processing-icon i {
+    width: 24px;
+    height: 24px;
+}
+
+.processing-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 0 0 0.5rem;
+}
+
+.processing-card p {
+    color: var(--gray-500);
+    font-size: 0.9375rem;
+    margin: 0 0 1.5rem;
+}
+
+.processing-steps-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mini-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-400);
+    background: var(--gray-50);
+    transition: all 0.4s ease;
+}
+
+.mini-step i {
+    width: 16px;
+    height: 16px;
+}
+
+.mini-step.active {
+    color: var(--primary);
+    background: rgba(11, 95, 165, 0.08);
+    font-weight: 600;
+}
+
+.mini-step.done {
+    color: var(--success);
+    background: rgba(34, 197, 94, 0.08);
+}
+
+/* ═══════════════════════════════════
+   PÁGINA DE FACTURA
+   ═══════════════════════════════════ */
+
+.factura-main {
+    padding-top: 80px;
+    padding-bottom: 3rem;
+    min-height: 100vh;
+}
+
+/* ─── Banner de éxito ─── */
+.success-banner {
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    color: white;
+    padding: 1.25rem 2rem;
+}
+
+.success-banner-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.success-icon-big {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.success-icon-big i {
+    width: 28px;
+    height: 28px;
+    color: #6ee7b7;
+}
+
+.success-text h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+.success-text p {
+    font-size: 0.9375rem;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* ─── Contenedor factura ─── */
+.factura-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+@media print {
+    .factura-container {
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .navbar,
+    .success-banner,
+    .factura-actions {
+        display: none !important;
+    }
+
+    .factura-main {
+        padding-top: 0;
+    }
+}
+
+/* ─── Encabezado de factura ─── */
+.factura-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+.factura-brand {
+    flex: 1;
+}
+
+.factura-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.factura-slogan {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    margin: 0;
+}
+
+.factura-empresa-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.factura-empresa-info p {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.factura-empresa-info i {
+    width: 13px;
+    height: 13px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.factura-meta {
+    min-width: 280px;
+}
+
+.factura-num-box {
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    text-align: right;
+}
+
+.factura-num-label {
+    display: block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    margin-bottom: 0.25rem;
+}
+
+.factura-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.factura-meta-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.factura-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8125rem;
+}
+
+.factura-meta-label {
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.factura-meta-value {
+    color: var(--gray-800);
+    font-weight: 600;
+    text-align: right;
+}
+
+.factura-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.factura-status-badge i {
+    width: 12px;
+    height: 12px;
+}
+
+.codigo-reserva {
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    background: var(--gray-100);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ─── HR ─── */
+.factura-hr {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 0;
+}
+
+/* ─── Partes (emisor / cliente) ─── */
+.factura-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+}
+
+.factura-party {
+    padding: 1.25rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+}
+
+.party-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    font-weight: 700;
+    margin: 0 0 0.875rem;
+}
+
+.party-title i {
+    width: 14px;
+    height: 14px;
+}
+
+.party-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.party-info p {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    margin: 0;
+}
+
+.party-name {
+    font-weight: 700;
+    font-size: 1rem !important;
+    color: var(--gray-800) !important;
+    margin-bottom: 0.375rem !important;
+}
+
+/* ─── Tabla de servicios ─── */
+.factura-table-section {
+    padding: 1.75rem 2rem;
+}
+
+.factura-table-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 0 0 1rem;
+}
+
+.factura-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.factura-table thead tr {
+    background: var(--gray-800);
+    color: white;
+}
+
+.factura-table thead th {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.factura-table thead th:last-child {
+    text-align: right;
+}
+
+.factura-table tbody tr {
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s;
+}
+
+.factura-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.factura-table td {
+    padding: 0.875rem 1rem;
+    color: var(--gray-700);
+    vertical-align: top;
+}
+
+.factura-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.factura-table td .td-desc {
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 0.25rem;
+}
+
+.factura-table td .td-sub {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+/* ─── Totales ─── */
+.factura-totales {
+    padding: 0 2rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.totales-grid {
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+}
+
+.total-row-label {
+    color: var(--gray-500);
+}
+
+.total-row-value {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.total-row-final {
+    background: var(--primary);
+    border-radius: var(--radius-lg);
+    margin-top: 0.5rem;
+}
+
+.total-row-final .total-row-label {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.total-final-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: white !important;
+}
+
+/* ─── Notas ─── */
+.factura-notas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 0 2rem 1.75rem;
+}
+
+.factura-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+}
+
+.factura-nota>i {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.nota-title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    margin: 0 0 0.25rem;
+}
+
+.nota-text {
+    font-size: 0.8125rem;
+    color: var(--gray-500);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ─── Pie de factura ─── */
+.factura-footer {
+    text-align: center;
+    padding: 1.5rem 2rem 2rem;
+    border-top: 1px solid var(--gray-100);
+    background: var(--gray-50);
+}
+
+.factura-footer p {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    margin: 0 0 0.375rem;
+}
+
+.factura-legal {
+    font-size: 0.75rem !important;
+    color: var(--gray-400) !important;
+}
+
+/* ─── Acciones post-factura ─── */
+.factura-actions {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+}
+
+.factura-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    border: none;
+}
+
+.factura-action-btn i {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-imprimir {
+    background: var(--gray-800);
+    color: white;
+}
+
+.btn-imprimir:hover {
+    background: var(--gray-900);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-descargar {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-descargar:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-mis-reservas {
+    background: white;
+    color: var(--gray-700);
+    border: 1.5px solid var(--gray-200);
+}
+
+.btn-mis-reservas:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(11, 95, 165, 0.05);
+}
+
+.btn-volver-inicio {
+    background: linear-gradient(135deg, var(--success), #16a34a);
+    color: white;
+}
+
+.btn-volver-inicio:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ═══════════════════════════════════
+   TOAST NOTIFICATION
+   ═══════════════════════════════════ */
+.toast-pago {
+    position: fixed;
+    top: 90px;
+    right: 1.5rem;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 99999;
+    border-left: 4px solid var(--primary);
+    animation: slideInRight 0.35s ease;
+    max-width: 320px;
+}
+
+.toast-pago.toast-error {
+    border-left-color: var(--danger);
+}
+
+.toast-pago.toast-success {
+    border-left-color: var(--success);
+}
+
+.toast-pago i {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.toast-pago.toast-error i {
+    color: var(--danger);
+}
+
+.toast-pago.toast-success i {
+    color: var(--success);
+}
+
+.toast-pago span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(calc(100% + 1.5rem));
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════ */
+@media (max-width: 900px) {
+    .pago-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pago-summary-col {
+        position: static;
+        order: -1;
+    }
+
+    .payment-stepper {
+        display: none;
+    }
+
+    .factura-header {
+        flex-direction: column;
+    }
+
+    .factura-parties {
+        grid-template-columns: 1fr;
+    }
+
+    .factura-notas {
+        grid-template-columns: 1fr;
+    }
+
+    .factura-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .pago-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-method-tabs {
+        flex-direction: column;
+    }
+
+    .factura-table thead {
+        display: none;
+    }
+
+    .factura-table td {
+        display: block;
+        padding: 0.375rem 1rem;
+    }
+
+    .factura-table tr td:first-child {
+        padding-top: 0.875rem;
+    }
+
+    .factura-table tr td:last-child {
+        padding-bottom: 0.875rem;
+        text-align: left;
+    }
+
+    .totales-grid {
+        min-width: auto;
+        width: 100%;
+    }
+}

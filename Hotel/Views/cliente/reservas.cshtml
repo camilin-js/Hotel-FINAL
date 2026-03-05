@@ -1,7 +1,183 @@
-﻿
 @{
-    ViewBag.Title = "reservas";
+    Response.Charset = "utf-8";
+    ViewBag.Title = "Mis Reservas";
 }
 
-<h2>reservas</h2>
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reservas - Hotelapp</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <a href="@Url.Action("habitaciones", "Home")" class="nav-link" id="nav-inicio">
+                <i data-lucide="home"></i> Inicio
+            </a>
+            <a href="@Url.Action("habitaciones", "Home")#rooms-section" class="nav-link" id="nav-rooms">
+                <i data-lucide="door-open"></i> Habitaciones
+            </a>
+            <a href="#" class="nav-link active">
+                <i data-lucide="calendar"></i> Mis Reservas
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <!-- Perfil -->
+            <div class="nav-icon-wrapper" id="btn-perfil">
+                <button class="icon-btn avatar-btn" aria-label="Perfil">
+                    <span class="avatar-initials">RG</span>
+                </button>
+                <div class="dropdown perfil-dropdown" id="perfil-dropdown">
+                    <div class="perfil-header">
+                        <div class="avatar-lg">RG</div>
+                        <div>
+                            <p class="perfil-name">Ronald Garcia</p>
+                            <p class="perfil-email">ronald@email.com</p>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuracion</a>
+                    <hr class="dropdown-divider">
+                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                        <i data-lucide="log-out"></i> Cerrar Sesion
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="reservas-container">
+        <div class="reservas-header">
+            <h1><i data-lucide="calendar-check"></i> Mis Reservas</h1>
+            <p>Historial de tus reservas en Hotelapp</p>
+        </div>
+
+        <!-- Reservas Activas -->
+        <section class="reservas-section">
+            <h2>Reservas Activas</h2>
+            <div class="reserva-card active">
+                <div class="reserva-image">
+                    <img src="/hotel_presidential_suite_1772641850467.png" alt="Suite Presidencial">
+                </div>
+                <div class="reserva-info">
+                    <span class="reserva-badge active">Confirmada</span>
+                    <h3>Suite Presidencial</h3>
+                    <p class="reserva-codigo">Codigo: #RES-2026-001</p>
+                    <div class="reserva-detalles">
+                        <span><i data-lucide="calendar"></i> Check-in: 15 Mar 2026</span>
+                        <span><i data-lucide="calendar"></i> Check-out: 18 Mar 2026</span>
+                        <span><i data-lucide="users"></i> 2 huespedes</span>
+                        <span><i data-lucide="bed"></i> 3 noches</span>
+                    </div>
+                    <p class="reserva-total">Total: $2,550 USD</p>
+                </div>
+                <div class="reserva-acciones">
+                    <a href="@Url.Action("detalle", "Home")" class="btn-reserva">Ver Detalle</a>
+                    <a href="@Url.Action("factura", "Home")" class="btn-reserva secondary">Ver Factura</a>
+                </div>
+            </div>
+
+            <div class="reserva-card active">
+                <div class="reserva-image">
+                    <img src="/hotel_junior_suite_1772641868771.png" alt="Junior Suite">
+                </div>
+                <div class="reserva-info">
+                    <span class="reserva-badge active">Confirmada</span>
+                    <h3>Junior Suite Deluxe</h3>
+                    <p class="reserva-codigo">Codigo: #RES-2026-002</p>
+                    <div class="reserva-detalles">
+                        <span><i data-lucide="calendar"></i> Check-in: 22 Mar 2026</span>
+                        <span><i data-lucide="calendar"></i> Check-out: 25 Mar 2026</span>
+                        <span><i data-lucide="users"></i> 2 huespedes</span>
+                        <span><i data-lucide="bed"></i> 3 noches</span>
+                    </div>
+                    <p class="reserva-total">Total: $1,260 USD</p>
+                </div>
+                <div class="reserva-acciones">
+                    <a href="@Url.Action("detalle", "Home")" class="btn-reserva">Ver Detalle</a>
+                    <button class="btn-reserva secondary">Cancelar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservas Pasadas -->
+        <section class="reservas-section">
+            <h2>Reservas Pasadas</h2>
+            <div class="reserva-card past">
+                <div class="reserva-image">
+                    <img src="/hotel_standard_double_1772641887020.png" alt="Doble Estandar">
+                </div>
+                <div class="reserva-info">
+                    <span class="reserva-badge past">Completada</span>
+                    <h3>Doble Estandar</h3>
+                    <p class="reserva-codigo">Codigo: #RES-2026-000</p>
+                    <div class="reserva-detalles">
+                        <span><i data-lucide="calendar"></i> 10 Feb 2026</span>
+                        <span><i data-lucide="bed"></i> 2 noches</span>
+                    </div>
+                    <p class="reserva-total">Total: $360 USD</p>
+                </div>
+                <div class="reserva-acciones">
+                    <button class="btn-reserva secondary">Reservar de Nuevo</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">Hotelapp</span>
+                </div>
+                <p class="footer-desc">
+                    Hospitalidad de lujo con tecnologia de vanguardia.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hotelapp. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>
