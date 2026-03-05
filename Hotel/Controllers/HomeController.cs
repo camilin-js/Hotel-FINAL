@@ -39,17 +39,6 @@ namespace Hotel.Controllers
             return View(); // Esto buscará Views/Home/cambio_contrasena.cshtml
         }
 
-        public ActionResult habitaciones()
-        {
-            return View("~/Views/cliente/habitaciones.cshtml");
-        }
-
-        public ActionResult detalle()
-        {
-            
-            return View("~/Views/cliente/detalle.cshtml");
-        }
-
         public ActionResult PageNotFound()
         {
             return View("Error404");

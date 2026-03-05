@@ -4,34 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - TurismoAdmin</title>
+    <title>Dashboard - HotelApp</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/design-system.css">
-    <link rel="stylesheet" href="css/sidebar-hamburger.css">
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
+    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
     <div class="container-fluid">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo-section"
                  style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                 <div class="logo-icon"
                      style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-                    <i class="fas fa-compass"></i>
+                    <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
                     <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
-                        TurismoAdmin
+                        HotelApp
                     </h2>
-                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Panel Administrativo</p>
+                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Administrativa</p>
                 </div>
             </div>
 
@@ -46,12 +46,12 @@
                             <span>Dashboard</span>
                         </a>
                     </li>
-                    <li><a href="destinos.html"><i class="fas fa-map-marked-alt"></i> <span>Destinos Turísticos</span></a></li>
-                    <li><a href="clientes.html"><i class="fas fa-users"></i> <span>Clientes</span></a></li>
-                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
-                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
-                    <li><a href="actividades.html"><i class="fas fa-skating"></i> <span>Actividades</span></a></li>
-                    <li><a href="servicios.html"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
+                    <li><a href="habitaciones.html"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
+                    <li><a href="clientes.html"><i class="fas fa-user-friends"></i> <span>Huéspedes</span></a></li>
+                    <li><a href="reservas.html"><i class="fas fa-concierge-bell"></i> <span>Reservas</span></a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurante</span></a></li>
+                    <li><a href="actividades.html"><i class="fas fa-swimmer"></i> <span>Servicios Adicionales</span></a></li>
+                    <li><a href="reportes.html"><i class="fas fa-file-invoice-dollar"></i> <span>Facturación y Reportes</span></a></li>
                 </ul>
             </nav>
 
@@ -64,7 +64,7 @@
                     </div>
                     <div class="user-text">
                         <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
-                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Super Admin</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador General</p>
                     </div>
                     <i class="fas fa-cog" style="margin-left: auto; color: rgba(255,255,255,0.4); cursor: pointer;"></i>
                 </div>
@@ -75,13 +75,12 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
             <div class="top-navbar">
                 <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
                 <div class="navbar-left">
                     <span class="page-title">Dashboard</span>
-                    <span class="date">martes, 25 de febrero de 2026</span>
+                    <span class="date">jueves, 5 de marzo de 2026</span>
                 </div>
                 <div class="navbar-right">
                     <div class="user-profile">
@@ -91,47 +90,44 @@
                 </div>
             </div>
 
-            <!-- Content Area -->
             <div class="content">
-                <!-- Welcome Card -->
                 <div class="welcome-card">
                     <div class="welcome-content">
-                        <h1>¡Bienvenido de vuelta, Admin! 👋</h1>
-                        <p>Aquí tienes un resumen de la actividad de hoy en la plataforma.</p>
+                        <h1>¡Bienvenido al Control de HotelApp! 👋</h1>
+                        <p>Resumen operativo de hoy: Habitaciones, huéspedes y facturación.</p>
                     </div>
                     <div class="welcome-stats">
                         <div class="stat-item">
-                            <span class="stat-number">95</span>
-                            <span class="stat-label">Nuevos Activistas</span>
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Check-ins Hoy</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">$19K</span>
-                            <span class="stat-label">Ingresos Hoy</span>
+                            <span class="stat-number">$4.2K</span>
+                            <span class="stat-label">Ingresos del Día</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Statistics Cards -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon">
-                            <i class="fas fa-map-pin"></i>
+                            <i class="fas fa-door-open"></i>
                         </div>
                         <div class="stat-content">
                             <span class="stat-value">48</span>
-                            <span class="stat-name">Total Destinos</span>
-                            <span class="stat-change">↑ 5% vs mes anterior</span>
+                            <span class="stat-name">Total Habitaciones</span>
+                            <span class="stat-change">95% Ocupación actual</span>
                         </div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon">
-                            <i class="fas fa-users"></i>
+                            <i class="fas fa-user-check"></i>
                         </div>
                         <div class="stat-content">
-                            <span class="stat-value">1,284</span>
-                            <span class="stat-name">Clientes Activos</span>
-                            <span class="stat-change">↑ 8.2% vs mes anterior</span>
+                            <span class="stat-value">154</span>
+                            <span class="stat-name">Huéspedes Activos</span>
+                            <span class="stat-change">↑ 4.2% vs semana pasada</span>
                         </div>
                     </div>
 
@@ -140,30 +136,29 @@
                             <i class="fas fa-calendar-check"></i>
                         </div>
                         <div class="stat-content">
-                            <span class="stat-value">95</span>
+                            <span class="stat-value">82</span>
                             <span class="stat-name">Reservas del Mes</span>
-                            <span class="stat-change">↓ 3.0% vs mes anterior</span>
+                            <span class="stat-change">↑ 12.0% vs mes anterior</span>
                         </div>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon">
-                            <i class="fas fa-utensils"></i>
+                            <i class="fas fa-broom"></i>
                         </div>
                         <div class="stat-content">
-                            <span class="stat-value">36</span>
-                            <span class="stat-name">Restaurantes</span>
-                            <span class="stat-change">↓ 2.3% vs mes anterior</span>
+                            <span class="stat-value">5</span>
+                            <span class="stat-name">En Mantenimiento</span>
+                            <span class="stat-change">Requieren limpieza</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Charts Section -->
                 <div class="charts-container">
                     <div class="chart-card">
                         <div class="chart-header">
-                            <h3>Reservas Mensuales</h3>
-                            <span class="chart-period">2025-2026</span>
+                            <h3>Ocupación Mensual</h3>
+                            <span class="chart-period">Temporada 2026</span>
                         </div>
                         <div class="chart-content">
                             <canvas id="monthlyReservesChart"></canvas>
@@ -172,8 +167,8 @@
 
                     <div class="chart-card">
                         <div class="chart-header">
-                            <h3>Destinos por Tipo</h3>
-                            <span class="chart-period">Distribución porcentual</span>
+                            <h3>Habitaciones por Tipo</h3>
+                            <span class="chart-period">Distribución de inventario</span>
                         </div>
                         <div class="chart-content chart-pie">
                             <canvas id="destinosTipoChart"></canvas>
@@ -181,65 +176,64 @@
                     </div>
                 </div>
 
-                <!-- Tables Section -->
                 <div class="tables-container">
                     <div class="table-card">
                         <div class="table-header">
-                            <h3>Reservas Recientes</h3>
-                            <a href="#" class="ver-todas">Ver todas →</a>
+                            <h3>Últimas Reservas</h3>
+                            <a href="#" class="ver-todas">Ver bitácora completa →</a>
                         </div>
                         <div class="table-content">
                             <table>
                                 <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>CLIENTE</th>
-                                        <th>DESTINO</th>
-                                        <th>FECHA</th>
-                                        <th>MONTO</th>
+                                        <th>HUÉSPED</th>
+                                        <th>HABITACIÓN</th>
+                                        <th>CHECK-OUT</th>
+                                        <th>TOTAL</th>
                                         <th>ESTADO</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>RES-001</td>
+                                        <td>RES-901</td>
                                         <td>María García</td>
-                                        <td>Isla del Rosario</td>
-                                        <td>2026-02-20</td>
+                                        <td>Suite 402</td>
+                                        <td>2026-03-07</td>
                                         <td>$320</td>
-                                        <td><span class="badge confirmada">Confirmada</span></td>
+                                        <td><span class="badge confirmada">Ocupada</span></td>
                                     </tr>
                                     <tr>
-                                        <td>RES-002</td>
+                                        <td>RES-902</td>
                                         <td>Carlos Martínez</td>
-                                        <td>Sierra Nevada</td>
-                                        <td>2026-02-21</td>
+                                        <td>Doble 205</td>
+                                        <td>2026-03-06</td>
                                         <td>$540</td>
-                                        <td><span class="badge confirmada">Confirmada</span></td>
+                                        <td><span class="badge confirmada">Ocupada</span></td>
                                     </tr>
                                     <tr>
-                                        <td>RES-003</td>
+                                        <td>RES-903</td>
                                         <td>Ana López</td>
-                                        <td>Cartagena Colonial</td>
-                                        <td>2026-02-22</td>
+                                        <td>Sencilla 101</td>
+                                        <td>2026-03-05</td>
                                         <td>$180</td>
-                                        <td><span class="badge confirmada">Confirmada</span></td>
+                                        <td><span class="badge pendiente">Check-out</span></td>
                                     </tr>
                                     <tr>
-                                        <td>RES-004</td>
+                                        <td>RES-904</td>
                                         <td>Jorge Pérez</td>
-                                        <td>Cascada Tesquendama</td>
-                                        <td>2026-02-23</td>
+                                        <td>Suite 405</td>
+                                        <td>2026-03-10</td>
                                         <td>$95</td>
                                         <td><span class="badge cancelada">Cancelada</span></td>
                                     </tr>
                                     <tr>
-                                        <td>RES-005</td>
+                                        <td>RES-905</td>
                                         <td>Laura Rodríguez</td>
-                                        <td>Valle del Cocora</td>
-                                        <td>2026-02-24</td>
+                                        <td>Doble 303</td>
+                                        <td>2026-03-08</td>
                                         <td>$210</td>
-                                        <td><span class="badge pendiente">Pendiente</span></td>
+                                        <td><span class="badge confirmada">Ocupada</span></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -248,32 +242,18 @@
 
                     <div class="table-card top-destinos">
                         <div class="table-header">
-                            <h3>Top Destinos</h3>
-                            <a href="#" class="ver-todas">Ver todos →</a>
+                            <h3>Habitaciones Más Solicitadas</h3>
+                            <a href="#" class="ver-todas">Ver ranking →</a>
                         </div>
                         <div class="destinos-list">
                             <div class="destino-item">
                                 <div class="destino-rank">1</div>
                                 <div class="destino-imagen">
-                                    <img src="https://via.placeholder.com/60x60" alt="Isla del Rosario">
+                                    <i class="fas fa-crown" style="font-size: 1.5rem; color: gold;"></i>
                                 </div>
                                 <div class="destino-info">
-                                    <h4>Isla del Rosario</h4>
-                                    <span class="destino-visitas">234 visitas</span>
-                                </div>
-                                <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.8
-                                </div>
-                            </div>
-
-                            <div class="destino-item">
-                                <div class="destino-rank">2</div>
-                                <div class="destino-imagen">
-                                    <img src="https://via.placeholder.com/60x60" alt="Sierra Nevada">
-                                </div>
-                                <div class="destino-info">
-                                    <h4>Sierra Nevada</h4>
-                                    <span class="destino-visitas">158 visitas</span>
+                                    <h4>Suite Presidencial</h4>
+                                    <span class="destino-visitas">28 reservas/mes</span>
                                 </div>
                                 <div class="destino-rating">
                                     <i class="fas fa-star"></i> 4.9
@@ -281,30 +261,44 @@
                             </div>
 
                             <div class="destino-item">
-                                <div class="destino-rank">3</div>
+                                <div class="destino-rank">2</div>
                                 <div class="destino-imagen">
-                                    <img src="https://via.placeholder.com/60x60" alt="Cartagena Colonial">
+                                    <i class="fas fa-gem" style="font-size: 1.5rem; color: silver;"></i>
                                 </div>
                                 <div class="destino-info">
-                                    <h4>Cartagena Colonial</h4>
-                                    <span class="destino-visitas">187 visitas</span>
+                                    <h4>Doble Ejecutiva</h4>
+                                    <span class="destino-visitas">24 reservas/mes</span>
                                 </div>
                                 <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.7
+                                    <i class="fas fa-star"></i> 4.8
+                                </div>
+                            </div>
+
+                            <div class="destino-item">
+                                <div class="destino-rank">3</div>
+                                <div class="destino-imagen">
+                                    <i class="fas fa-bed" style="font-size: 1.5rem; color: #cd7f32;"></i>
+                                </div>
+                                <div class="destino-info">
+                                    <h4>Estándar Twin</h4>
+                                    <span class="destino-visitas">19 reservas/mes</span>
+                                </div>
+                                <div class="destino-rating">
+                                    <i class="fas fa-star"></i> 4.5
                                 </div>
                             </div>
 
                             <div class="destino-item">
                                 <div class="destino-rank">4</div>
                                 <div class="destino-imagen">
-                                    <img src="https://via.placeholder.com/60x60" alt="Valle del Cocora">
+                                    <i class="fas fa-leaf" style="font-size: 1.5rem; color: green;"></i>
                                 </div>
                                 <div class="destino-info">
-                                    <h4>Valle del Cocora</h4>
-                                    <span class="destino-visitas">142 visitas</span>
+                                    <h4>Eco-Habitación</h4>
+                                    <span class="destino-visitas">15 reservas/mes</span>
                                 </div>
                                 <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.6
+                                    <i class="fas fa-star"></i> 4.7
                                 </div>
                             </div>
                         </div>
@@ -315,10 +309,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <script src="js/sweetalert-config.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
 </body>
 </html>
-
-</html>
-

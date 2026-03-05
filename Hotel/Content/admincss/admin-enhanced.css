@@ -1,0 +1,486 @@
+﻿/* ═════════════════════════════════════════════════════════════════════════════════
+   EXTENSIÓN DE ESTILOS ADMIN - Minimalismo Audaz + 3D + Microinteracciones
+   Complementa dashboard.css con tendencias modernas 2026
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   SIDEBAR MEJORADO - Diseño 3D + Microinteracciones
+   ───────────────────────────────────────────────────────────────────────────────── */
+.sidebar {
+    background: linear-gradient(135deg, #0B192E 0%, #0B5FA5 50%, #1e40af 100%) !important;
+    box-shadow: 8px 0 30px rgba(11, 95, 165, 0.2), inset -1px 0 1px rgba(255, 255, 255, 0.1) !important;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+.logo-section {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(63, 179, 255, 0.2) !important;
+    gap: 15px !important;
+    transition: var(--transition-smooth);
+}
+
+    .logo-section:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+.logo-icon {
+    width: 45px !important;
+    height: 45px !important;
+    background: linear-gradient(135deg, #3FB3FF 0%, #00D9FF 100%) !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #fff !important;
+    font-size: 1.3rem !important;
+    box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3) !important;
+    font-weight: 700 !important;
+}
+
+.logo-text h2 {
+    font-family: var(--font-family-display);
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    margin: 0 !important;
+}
+
+.logo-text p {
+    font-size: 11px !important;
+    opacity: 0.7 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin: 2px 0 0 0 !important;
+}
+
+/* Menu Items con Microinteracciones */
+.menu a {
+    padding: 12px 20px !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+    .menu a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--color-secondary);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.3s ease;
+    }
+
+    .menu a:hover {
+        background: rgba(63, 179, 255, 0.15) !important;
+        color: #fff !important;
+        padding-left: 25px !important;
+    }
+
+        .menu a:hover::before {
+            transform: scaleY(1);
+        }
+
+    .menu a.active {
+        background: rgba(63, 179, 255, 0.25) !important;
+        color: #00D9FF !important;
+        border-left: none !important;
+        font-weight: 600 !important;
+    }
+
+.menu i {
+    transition: var(--transition-spring);
+}
+
+.menu a:hover i {
+    transform: scale(1.15);
+    color: #00D9FF;
+}
+
+/* Sidebar Footer Mejorado */
+.sidebar-footer {
+    background: rgba(0, 0, 0, 0.1);
+    border-top: 1px solid rgba(63, 179, 255, 0.2) !important;
+    padding: 20px !important;
+}
+
+.logout-btn {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: #ff6b6b !important;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+    .logout-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(239, 68, 68, 0.15);
+        transition: left 0.4s ease;
+        z-index: -1;
+    }
+
+    .logout-btn:hover {
+        background: transparent !important;
+        border-color: #ff6b6b !important;
+        color: #ff6b6b !important;
+    }
+
+        .logout-btn:hover::before {
+            left: 0;
+        }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   NAVBAR SUPERIOR - Glassmorphism + Sombra 3D
+   ───────────────────────────────────────────────────────────────────────────────── */
+.top-navbar {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(230, 249, 255, 0.6) 100%) !important;
+    backdrop-filter: blur(15px) !important;
+    box-shadow: 0 4px 20px rgba(11, 95, 165, 0.1), 0 0 1px rgba(0, 217, 255, 0.3) !important;
+}
+
+.page-title {
+    font-family: var(--font-family-display);
+    color: var(--color-primary) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.date {
+    color: var(--color-text-light) !important;
+    font-size: 12px !important;
+    opacity: 0.8;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   ELEMENTOS DE LA PÁGINA - Cards, Tablas, Formularios
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+/* Cards y Paneles */
+.card, .panel, .content-card, section {
+    border-radius: var(--radius-2xl) !important;
+    border: 1px solid rgba(63, 179, 255, 0.1) !important;
+    box-shadow: var(--shadow-md) !important;
+    transition: var(--transition-smooth);
+}
+
+    .card:hover, .panel:hover, .content-card:hover {
+        box-shadow: var(--shadow-lg) !important;
+        border-color: rgba(63, 179, 255, 0.3) !important;
+        transform: translateY(-2px);
+    }
+
+/* Tabla Mejorada */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+tbody tr {
+    transition: var(--transition-smooth);
+    border-bottom: 1px solid var(--color-border);
+}
+
+    tbody tr:hover {
+        background: rgba(63, 179, 255, 0.05) !important;
+        box-shadow: inset 0 0 10px rgba(63, 179, 255, 0.05);
+    }
+
+th {
+    background: rgba(11, 95, 165, 0.05);
+    font-weight: 700 !important;
+    color: var(--color-primary) !important;
+    padding: 15px !important;
+    text-transform: uppercase;
+    font-size: 11px !important;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 15px !important;
+    vertical-align: middle;
+}
+
+/* Botones de Acción en Tabla */
+.action-btn {
+    padding: 6px 12px !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 4px;
+}
+
+    .action-btn.view {
+        background: var(--color-info-light);
+        color: var(--color-info);
+    }
+
+        .action-btn.view:hover {
+            background: var(--color-info);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+    .action-btn.edit {
+        background: var(--color-warning-light);
+        color: var(--color-warning);
+    }
+
+        .action-btn.edit:hover {
+            background: var(--color-warning);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+    .action-btn.delete {
+        background: var(--color-danger-light);
+        color: var(--color-danger);
+    }
+
+        .action-btn.delete:hover {
+            background: var(--color-danger);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+/* Formularios Mejorados */
+.form-group {
+    margin-bottom: var(--space-lg) !important;
+}
+
+    .form-group label {
+        font-weight: 600 !important;
+        font-size: var(--font-size-sm) !important;
+        color: var(--color-text) !important;
+        display: block;
+        margin-bottom: var(--space-sm) !important;
+    }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 14px !important;
+    border: 2px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm) !important;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.1), 0 0 0 4px rgba(63, 179, 255, 0.2) !important;
+        background: white !important;
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   BADGES Y ESTADOS
+   ───────────────────────────────────────────────────────────────────────────────── */
+.badge, .status-badge, .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px !important;
+    border-radius: var(--radius-full) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: var(--color-success-light) !important;
+    color: var(--color-success) !important;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge-warning {
+    background: var(--color-warning-light) !important;
+    color: var(--color-warning) !important;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badge-danger {
+    background: var(--color-danger-light) !important;
+    color: var(--color-danger) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.badge-primary {
+    background: rgba(63, 179, 255, 0.1) !important;
+    color: var(--color-primary) !important;
+    border: 1px solid rgba(63, 179, 255, 0.2);
+}
+
+.badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   ANIMACIONES Y EFECTOS
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: var(--radius-md);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   RESPONSIVE Y ESTADOS
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+/* Estado hover global */
+button:not(.action-btn) {
+    transition: var(--transition-smooth);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Loading state */
+button.is-loading,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+
+        .sidebar:not(.collapsed) {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            z-index: 999;
+        }
+
+    .logo-text,
+    .menu span,
+    .sidebar-footer span {
+        display: none !important;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .logo-section {
+        justify-content: center;
+    }
+
+    .action-btn {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    td {
+        padding: 10px !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   INTEGRACIÓN CON EL DESIGN SYSTEM
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+/* Usar variables del design-system.css */
+:root {
+    --color-info: #06b6d4;
+    --color-info-light: #cffafe;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-display) !important;
+}
+
+.main-content {
+    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+}
+
+/* Smooth transitions en toda la aplicación */
+* {
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
