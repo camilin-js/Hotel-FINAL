@@ -131,9 +131,6 @@ inputs.forEach((input, index) => {
     });
 });
 
-/**
- * Validación final del Token contra el servidor
- */
 function validateFinalToken(code) {
     HotelAlert.fire({
         title: 'Verificando...',
@@ -144,14 +141,23 @@ function validateFinalToken(code) {
 
     // Simulación de validación de API
     setTimeout(() => {
+        // CÓDIGO DE PRUEBA: 12345
         if (code === "12345") {
-            // Redirección a la vista de cambio de contraseña ajustada a ASP.NET
-            window.location.href = '/Account/ChangePassword';
+            HotelAlert.fire({
+                icon: 'success',
+                title: 'IDENTIDAD CONFIRMADA',
+                text: 'Acceso concedido. Redirigiendo al cambio de clave...',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                // USAMOS LA RUTA INYECTADA DESDE EL SERVIDOR
+                window.location.href = window.HotelRoutes.cambioPass;
+            });
         } else {
             HotelAlert.fire({
                 icon: 'error',
-                title: 'C\u00F3digo incorrecto', // Código
-                text: 'El token ingresado no es v\u00E1lido o ha expirado.' // válido
+                title: 'C\u00F3digo incorrecto',
+                text: 'El token ingresado no es v\u00E1lido o ha expirado.'
             });
             // Limpiar y resetear el foco
             inputs.forEach(i => i.value = '');
