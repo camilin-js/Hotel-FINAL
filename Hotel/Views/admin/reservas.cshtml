@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TurismoAdmin - Gestión de Reservas</title>
+    <title>HotelApp - Gestión de Reservas</title>
     <link rel="stylesheet" href="css/reservas.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/design-system.css">
-    <link rel="stylesheet" href="css/sidebar-hamburger.css">
-    <link rel="stylesheet" href="css/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -18,62 +18,37 @@
 <body>
     <div class="container-fluid">
         <aside class="sidebar">
-            <div class="logo-section"
-                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="logo-icon"
-                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-                    <i class="fas fa-compass"></i>
+            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
-                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
-                        TurismoAdmin
-                    </h2>
+                    <h2 style="font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
                     <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Panel Administrativo</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
-                    Módulos
-                </p>
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Módulos</p>
                 <ul>
                     <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
-                    <li>
-                        <a href="destinos.html">
-                            <i class="fas fa-map-marked-alt"></i> <span>
-                                Destinos
-                                Turísticos
-                            </span>
-                        </a>
-                    </li>
+                    <li><a href="habitaciones.html"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
                     <li><a href="clientes.html"><i class="fas fa-users"></i> <span>Clientes</span></a></li>
-                    <li>
-                        <a href="reservas.html" class="active">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>Reservas</span>
-                        </a>
-                    </li>
-                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
-                    <li><a href="actividades.html"><i class="fas fa-skating"></i> <span>Actividades</span></a></li>
-                    <li><a href="servicios.html"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
+                    <li><a href="reservas.html" class="active"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
+                    <li><a href="servicios.html"><i class="fas fa-concierge-bell"></i> <span>Servicios Adic.</span></a></li>
+                    <li><a href="facturacion.html"><i class="fas fa-file-invoice-dollar"></i> <span>Facturación</span></a></li>
                 </ul>
             </nav>
 
-            <div class="sidebar-footer"
-                 style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
+            <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
                 <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
-                    <div class="avatar"
-                         style="width: 40px; height: 40px; background: var(--color-secondary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer;">
-                        A
-                    </div>
+                    <div class="avatar" style="width: 40px; height: 40px; background: var(--color-primary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;">A</div>
                     <div class="user-text">
                         <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
-                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Super Admin</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
                     </div>
-                    <i class="fas fa-cog" style="margin-left: auto; color: rgba(255,255,255,0.4); cursor: pointer;"></i>
                 </div>
-                <a href="#" class="logout-btn"
-                   style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                <a href="#" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
                     <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
                 </a>
             </div>
@@ -91,7 +66,7 @@
                 <div class="navbar-right">
                     <div class="search-container">
                         <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Buscar..." class="search-input">
+                        <input type="text" placeholder="Buscar por cliente o ID..." class="search-input">
                     </div>
                     <div class="icon-actions">
                         <i class="far fa-bell"></i>
@@ -105,82 +80,84 @@
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="far fa-calendar-alt"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">7</span>
+                            <span class="stat-number">20</span>
                             <span class="stat-label">Total Reservas</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon green"><i class="far fa-check-circle"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">4</span>
+                            <span class="stat-number">12</span>
                             <span class="stat-label">Confirmadas</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon yellow"><i class="far fa-clock"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">2</span>
+                            <span class="stat-number">4</span>
                             <span class="stat-label">Pendientes</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon purple"><i class="fas fa-hand-holding-usd"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">$4.665</span>
-                            <span class="stat-label">Ingresos</span>
+                            <span class="stat-number">$15.4M</span>
+                            <span class="stat-label">Total Facturado</span>
                         </div>
-                    </div>
-                </div>
-
-                <div class="chart-container-card">
-                    <h3>Tendencia de Reservas</h3>
-                    <div class="canvas-wrapper">
-                        <canvas id="reservasChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="table-actions-row">
-                    <div class="search-filter">
-                        <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Buscar por ID, cliente o destino...">
-                    </div>
-                    <div class="filter-tabs">
-                        <button class="tab-btn active" data-filter="todas">Todas</button>
-                        <button class="tab-btn" data-filter="confirmada">Confirmadas</button>
-                        <button class="tab-btn" data-filter="pendiente">Pendientes</button>
-                        <button class="tab-btn" data-filter="cancelada">Canceladas</button>
                     </div>
                 </div>
 
                 <div class="table-container">
                     <div class="table-header-info">
-                        <h3>Gestión de Reservas</h3>
-                        <span id="reserva-count">7 reservas</span>
+                        <h3>Reporte Detallado de Reservas</h3>
+                        <span id="reserva-count">Mostrando registros de BD</span>
                     </div>
                     <table>
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>ID RESERVA</th>
                                 <th>CLIENTE</th>
-                                <th>DESTINO</th>
-                                <th>SERVICIO</th>
-                                <th>FECHA VIAJE</th>
-                                <th>PERSONAS</th>
-                                <th>MONTO</th>
-                                <th>ESTADO</th>
+                                <th>HABITACIÓN</th>
+                                <th>ADM. RESPONSABLE</th>
+                                <th>MONTO FACTURA</th>
+                                <th>ESTADO PAGO</th>
                                 <th>ACCIONES</th>
                             </tr>
                         </thead>
                         <tbody id="reservas-body">
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Juan Castro</strong></td>
+                                <td>Sencilla</td>
+                                <td>Carlos Gomez</td>
+                                <td>$790,000.00</td>
+                                <td><span class="badge status-paid">Pagada</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><strong>Mateo Rivas</strong></td>
+                                <td>Presidencial</td>
+                                <td>Elena Rodriguez</td>
+                                <td>$6,320,000.00</td>
+                                <td><span class="badge status-pending">Pendiente</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </section>
         </main>
     </div>
-    <script src="js/sweetalert-config.js"></script>
-    <script src="js/reservas.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <script src="~/Scripts/adminjs/reservas.js"></script>
 </body>
 
 </html>
