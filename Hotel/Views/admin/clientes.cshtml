@@ -48,15 +48,24 @@
                         </a>
                     </li>
                     <li>
-                        <a href="destinos.html">
-                            <i class="fas fa-map-marked-alt"></i> <span>
-                                Destinos
-                                Turísticos
-                            </span>
+                        <a href="@Url.Action("Habitaciones", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Habitaciones" ? "active" : "")">
+                            <i class="fas fa-bed"></i> <span>Habitaciones</span>
                         </a>
                     </li>
                     <li>
-                        <a href="clientes.html" class="active"><i class="fas fa-users"></i> <span>Clientes</span></a>
+                        <a href="@Url.Action("Clientes", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Clientes" ? "active" : "")">
+                            <i class="fas fa-user-friends"></i> <span>Huéspedes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Reservas", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reservas" ? "active" : "")">
+                            <i class="fas fa-calendar-alt"></i> <span>Reservas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Servicios", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Servicios" ? "active" : "")">
+                            <i class="fas fa-tools"></i> <span>Servicios</span>
+                        </a>
                     </li>
                 </ul>
             </nav>
