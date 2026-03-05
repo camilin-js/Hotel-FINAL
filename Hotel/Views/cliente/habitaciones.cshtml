@@ -3,10 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-          content="Reserva las mejores habitaciones en GrandStay Hotel. Suites de lujo, habitaciones dobles y servicios premium para una estancia inolvidable.">
-    <title>GrandStay Hotel – Reserva de Habitaciones</title>
+          content="Reserva las mejores habitaciones en Hotelapp. Suites de lujo, habitaciones dobles y servicios premium para una estancia inolvidable.">
+    <title>Hotelapp – Reserva de Habitaciones</title>
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
     <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
@@ -23,8 +24,8 @@
     <nav class="navbar" id="main-navbar">
         <div class="nav-left">
             <div class="logo">
-                <div class="logo-icon">G</div>
-                <span class="logo-text">GrandStay Hotel</span>
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
             </div>
         </div>
 
@@ -38,7 +39,7 @@
             <a href="#" class="nav-link" id="nav-servicios">
                 <i data-lucide="utensils"></i> Servicios
             </a>
-            <a href="mis-reservas.html" class="nav-link" id="nav-mis-reservas">
+            <a href="@Url.Action("reservas", "Home")" class="nav-link" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
         </div>
@@ -61,9 +62,9 @@
                 <div class="dropdown notif-dropdown" id="notif-dropdown">
                     <p class="dropdown-title">Notificaciones</p>
                     <div class="notif-item unread">
-                        <i data-lucide="map-pin"></i>
+                        <i data-lucide="tag"></i>
                         <div>
-                            <p>¡Nueva oferta en Playa Paraíso!</p>
+                            <p>Nueva oferta en Suite Presidencial!</p>
                             <span>Hace 5 min</span>
                         </div>
                     </div>
@@ -125,11 +126,11 @@
                             <p class="perfil-email">ronald@email.com</p>
                         </div>
                     </div>
-                    <a href="cliente_perfil.html" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
                     <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
-                    <a href="/login.html" class="dropdown-item danger">
+                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión
                     </a>
                 </div>
@@ -150,7 +151,7 @@
         <a href="#" class="mobile-link">Mis Viajes</a>
         <hr>
         <a href="#" class="mobile-link">Mi Perfil</a>
-        <a href="../../public/inicio.html" class="mobile-link danger">Cerrar Sesión</a>
+        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 
     <!-- ═══════════════════════════ HERO / CARRUSEL ═══════════════════════════ -->
@@ -245,9 +246,9 @@
                         <label class="filter-label"><i data-lucide="dollar-sign"></i> Rango de Precio</label>
                         <div class="filter-chips" id="filter-presupuesto">
                             <button class="chip active" data-value="todos">Todos</button>
-                            <button class="chip" data-value="economico">� Económica</button>
-                            <button class="chip" data-value="premium">⭐ Premium</button>
-                            <button class="chip" data-value="lujo">💎 Gran Lujo</button>
+                            <button class="chip" data-value="economico">Economica</button>
+                            <button class="chip" data-value="premium">Premium</button>
+                            <button class="chip" data-value="lujo">Gran Lujo</button>
                         </div>
                     </div>
 
@@ -256,10 +257,10 @@
                         <label class="filter-label"><i data-lucide="building"></i> Vista / Ubicación</label>
                         <div class="filter-chips" id="filter-clima">
                             <button class="chip active" data-value="todos">Todas</button>
-                            <button class="chip" data-value="mar">🌊 Vista al Mar</button>
-                            <button class="chip" data-value="ciudad">�️ Ciudad</button>
-                            <button class="chip" data-value="jardin">� Jardín Interior</button>
-                            <button class="chip" data-value="terraza">☀️ Terraza Privada</button>
+                            <button class="chip" data-value="mar">Vista al Mar</button>
+                            <button class="chip" data-value="ciudad">Ciudad</button>
+                            <button class="chip" data-value="jardin">Jardin Interior</button>
+                            <button class="chip" data-value="terraza">Terraza Privada</button>
                         </div>
                     </div>
 
@@ -344,7 +345,7 @@
                     </p>
                     <div class="card-tags">
                         <span class="tag">🛁 Jacuzzi</span>
-                        <span class="tag">� WiFi 6</span>
+                        <span class="tag">WiFi 6</span>
                         <span class="tag">🥂 Minibar</span>
                     </div>
                     <div class="card-footer">
@@ -422,36 +423,172 @@
                 </div>
             </article>
 
-            <!-- Card 4 -->
-            <article class="card" data-categoria="selva" data-presupuesto="economico" data-clima="tropical"
-                     data-actividad="ecoturismo" data-price="650" data-rating="4.6">
+            <!-- Card 4: Familiar Deluxe -->
+            <article class="card" data-categoria="familiar" data-presupuesto="premium" data-clima="jardin"
+                     data-actividad="wifi" data-price="320" data-rating="4.8">
                 <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
-                         alt="Amazonas Profundo" loading="lazy">
-                    <span class="badge category">🌿 Selva</span>
-                    <span class="badge status available">Disponible</span>
+                    <img src="/hotel_family_suite_1772641900000.png"
+                         alt="Familiar Deluxe" loading="lazy">
+                    <span class="badge category">👨‍👩‍👧‍👦 Familiar</span>
+                    <span class="badge status available">Perfecta para Familia</span>
                     <button class="favorite-btn" data-id="4" aria-label="Agregar a favoritos">
                         <i data-lucide="heart"></i>
                     </button>
                 </div>
                 <div class="card-body">
                     <div class="card-title-row">
-                        <h3>Amazonas Profundo</h3>
-                        <span class="rating">★ 4.6</span>
+                        <h3>Familiar Deluxe</h3>
+                        <span class="rating">★ 4.8</span>
                     </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Loreto, Perú</p>
+                    <p class="location"><i data-lucide="map-pin"></i> Ala Sur - Vista Jardin</p>
                     <p class="description">
-                        Sumérgete en la biodiversidad del Amazonas, hogar de miles de especies únicas
-                        y comunidades indígenas.
+                        Espacio amplio para toda la familia. Dos habitaciones interconectadas, 
+                        sala de estar y cocina pequena.
                     </p>
                     <div class="card-tags">
-                        <span class="tag">☀️ Tropical</span>
-                        <span class="tag">🌱 Ecoturismo</span>
-                        <span class="tag">🦜 Fauna</span>
+                        <span class="tag">🛏️ 2 Hab</span>
+                        <span class="tag">📺 Smart TV</span>
+                        <span class="tag">🍳 Cocina</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$320</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/4" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5: Suite Ejecutiva -->
+            <article class="card" data-categoria="junior" data-presupuesto="premium" data-clima="ciudad"
+                     data-actividad="office" data-price="380" data-rating="4.7">
+                <div class="card-image">
+                    <img src="/hotel_executive_suite_1772641910000.png"
+                         alt="Suite Ejecutiva" loading="lazy">
+                    <span class="badge category">💼 Ejecutiva</span>
+                    <span class="badge status available">Negocios</span>
+                    <button class="favorite-btn" data-id="5" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Suite Ejecutiva</h3>
+                        <span class="rating">★ 4.7</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Piso 8 - Vista Ciudad</p>
+                    <p class="description">
+                        Disenada para viajeros de negocios. Oficina privada, internet de alta velocidad 
+                        y acceso al lounge ejecutivo.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">💼 Office</span>
+                        <span class="tag">📶 WiFi 6</span>
+                        <span class="tag">☕ Cafetera</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$380</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/5" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 6: Doble Premium -->
+            <article class="card" data-categoria="doble" data-presupuesto="premium" data-clima="mar"
+                     data-actividad="spa" data-price="280" data-rating="4.6">
+                <div class="card-image">
+                    <img src="/hotel_double_premium_1772641920000.png"
+                         alt="Doble Premium" loading="lazy">
+                    <span class="badge category">🛌 Doble Premium</span>
+                    <span class="badge status available">Vista al Mar</span>
+                    <button class="favorite-btn" data-id="6" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Doble Premium</h3>
+                        <span class="rating">★ 4.6</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Piso 12 - Vista al Mar</p>
+                    <p class="description">
+                        Habitacion espaciosa con vista al mar. Dos camas queen, balcon privado 
+                        y acceso al spa del hotel.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🌊 Balcon</span>
+                        <span class="tag">🛁 Banno Spa</span>
+                        <span class="tag">🥂 Minibar</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$280</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/6" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 7: Habitacion Accesible -->
+            <article class="card" data-categoria="individual" data-presupuesto="economico" data-clima="ciudad"
+                     data-actividad="wifi" data-price="140" data-rating="4.4">
+                <div class="card-image">
+                    <img src="/hotel_accessible_1772641930000.png"
+                         alt="Habitacion Accesible" loading="lazy">
+                    <span class="badge category">♿ Accesible</span>
+                    <span class="badge status available">Adaptada</span>
+                    <button class="favorite-btn" data-id="7" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Habitacion Accesible</h3>
+                        <span class="rating">★ 4.4</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Planta 1 - Acceso directo</p>
+                    <p class="description">
+                        Habitacion adaptada para huespedes con movilidad reducida. 
+                        bano especial, puertas anchas y alertas visuales.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">♿ Accesible</span>
+                        <span class="tag">📶 WiFi</span>
+                        <span class="tag">📞 Alerta</span>
+                    </div>
+                    <div class="card-footer">
+                        <p class="price"><strong>$140</strong> <span>/ noche</span></p>
+                        <a href="~/habitaciones/detalle/7" class="btn-details">Ver disponibilidad</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 8: Suite Luna de Miel -->
+            <article class="card" data-categoria="presidencial" data-presupuesto="lujo" data-clima="mar"
+                     data-actividad="spa" data-price="650" data-rating="4.9">
+                <div class="card-image">
+                    <img src="/hotel_honeymoon_suite_1772641940000.png"
+                         alt="Suite Luna de Miel" loading="lazy">
+                    <span class="badge category">💑 Honeymoon</span>
+                    <span class="badge status premium">Romantica</span>
+                    <button class="favorite-btn" data-id="8" aria-label="Agregar a favoritos">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <h3>Suite Luna de Miel</h3>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+                    <p class="location"><i data-lucide="map-pin"></i> Piso 14 - Vista Panoramica</p>
+                    <p class="description">
+                        La suite mas romantica del hotel. Jacuzzi con vista al mar, 
+                        decoracion especial y servicios exclusivos para parejas.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">🛁 Jacuzzi</span>
+                        <span class="tag">🥂 Vino incluido</span>
+                        <span class="tag">🌹 Decoracion</span>
                     </div>
                     <div class="card-footer">
                         <p class="price"><strong>$650</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/4" class="btn-details">Ver detalle</a>
+                        <a href="~/habitaciones/detalle/8" class="btn-details">Ver disponibilidad</a>
                     </div>
                 </div>
             </article>
@@ -806,8 +943,8 @@
             <!-- Columna: Marca -->
             <div class="footer-col brand-col">
                 <div class="footer-logo">
-                    <div class="logo-icon">G</div>
-                    <span class="logo-text">GrandStay Hotel</span>
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">Hotelapp</span>
                 </div>
                 <p class="footer-desc">
                     Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
@@ -868,7 +1005,7 @@
         </div><!-- /footer-container -->
 
         <div class="footer-bottom">
-            <p>© 2026 GrandStay Hotel. Excelencia en hospitalidad. Todos los derechos reservados.</p>
+            <p>© 2026 Hotelapp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
             <div class="footer-bottom-links">
                 <a href="#">Privacidad</a>
                 <a href="#">Cookies</a>
@@ -878,6 +1015,7 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/busqueda.js"></script>
 </body>
 

@@ -136,7 +136,10 @@
     <Content Include="Content\admincss\servicios.css" />
     <Content Include="Content\admincss\sidebar-hamburger.css" />
     <Content Include="Content\clientecss\busqueda.css" />
+    <Content Include="Content\clientecss\cliente.css" />
     <Content Include="Content\clientecss\detalle.css" />
+    <Content Include="Content\clientecss\detalle_hotel.css" />
+    <Content Include="Content\clientecss\pago.css" />
     <Content Include="Content\css\bienvenido.css" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -176,7 +179,9 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\clientejs\busqueda.js" />
+    <Content Include="Scripts\clientejs\cliente.js" />
     <Content Include="Scripts\clientejs\detalle.js" />
+    <Content Include="Scripts\clientejs\pago.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -207,10 +212,10 @@
     <Content Include="Views\Home\cambio_contrasena.cshtml" />
     <Content Include="Views\cliente\habitaciones.cshtml" />
     <Content Include="Views\cliente\detalle.cshtml" />
+    <Content Include="Views\cliente\pago.cshtml" />
     <Content Include="Views\cliente\factura.cshtml" />
     <Content Include="Views\cliente\reservas.cshtml" />
     <Content Include="Views\cliente\chatbot.cshtml" />
-    <Content Include="Views\cliente\verdetalle.cshtml" />
     <Content Include="Content\clientecss\cliente.css" />
     <Content Include="Views\Shared\Error404.cshtml" />
     <Content Include="Views\Home\registro.cshtml" />

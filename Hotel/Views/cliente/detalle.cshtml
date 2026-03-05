@@ -1,5 +1,5 @@
 @{
-    ViewBag.Title = "Detalle de Habitación";
+    ViewBag.Title = "Detalle de Habitaci&oacute;n";
 }
 
 <!DOCTYPE html>
@@ -7,8 +7,9 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle de Habitación - GrandStay Hotel</title>
+    <title>Detalle de Habitaci&oacute;n - Hotelapp</title>
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
     <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
@@ -27,8 +28,8 @@
     <nav class="navbar" id="main-navbar">
         <div class="nav-left">
             <div class="logo">
-                <div class="logo-icon">G</div>
-                <span class="logo-text">GrandStay Hotel</span>
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
             </div>
         </div>
 
@@ -42,7 +43,7 @@
             <a href="#" class="nav-link" id="nav-ofertas">
                 <i data-lucide="tag"></i> Ofertas
             </a>
-            <a href="mis-reservas.html" class="nav-link" id="nav-mis-reservas">
+            <a href="@Url.Action("reservas", "Home")" class="nav-link" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
         </div>
@@ -59,7 +60,7 @@
                     <div class="notif-item unread">
                         <i data-lucide="map-pin"></i>
                         <div>
-                            <p>¡Nueva oferta en Playa Paraíso!</p>
+                            <p>&iexcl;Nueva oferta en Suite Deluxe!</p>
                             <span>Hace 5 min</span>
                         </div>
                     </div>
@@ -83,37 +84,36 @@
                     <div class="perfil-header">
                         <div class="avatar-lg">RG</div>
                         <div>
-                            <p class="perfil-name">Ronald García</p>
+                            <p class="perfil-name">Ronald Garc&iacute;a</p>
                             <p class="perfil-email">ronald@email.com</p>
                         </div>
                     </div>
                     <a href="#" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuraci&oacute;n</a>
                     <hr class="dropdown-divider">
-                    <a href="../../public/inicio.html" class="dropdown-item danger">
-                        <i data-lucide="log-out"></i> Cerrar
-                        Sesión
+                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                        <i data-lucide="log-out"></i> Cerrar Sesi&oacute;n
                     </a>
                 </div>
             </div>
         </div>
 
         <!-- Hamburger mobile -->
-        <button class="hamburger" id="hamburger" aria-label="Menú">
+        <button class="hamburger" id="hamburger" aria-label="Men&uacute;">
             <i data-lucide="menu"></i>
         </button>
     </nav>
 
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu">
-        <a href="busqueda.html" class="mobile-link">Inicio</a>
-        <a href="busqueda.html#destinations-section" class="mobile-link">Destinos</a>
+        <a href="@Url.Action("habitaciones", "Home")" class="mobile-link">Inicio</a>
+        <a href="@Url.Action("habitaciones", "Home")#rooms-section" class="mobile-link">Habitaciones</a>
         <a href="#" class="mobile-link">Recomendaciones</a>
-        <a href="#" class="mobile-link">Mis Viajes</a>
+        <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis Reservas</a>
         <hr>
         <a href="#" class="mobile-link">Mi Perfil</a>
-        <a href="../../public/inicio.html" class="mobile-link danger">Cerrar Sesión</a>
+        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 
     <!-- ═══════════════════════════ HERO – IMAGEN ═══════════════════════════ -->
@@ -128,17 +128,17 @@
                 <h1 class="hero-title" id="hero-title">Suite Presidencial Deluxe</h1>
                 <p class="hero-meta">
                     <i data-lucide="map-pin"></i>
-                    <span id="hero-location">Última planta - Ala Norte</span>
-                    &nbsp;·&nbsp;
+                    <span id="hero-location">&Uacute;ltima planta - Ala Norte</span>
+                    &nbsp;&middot;&nbsp;
                     <span class="hero-stars">
                         <i data-lucide="star" class="star-icon"></i>
                         <span id="hero-rating">5.0</span>
-                        <span id="hero-reviews">(<span>128</span> opiniones de huéspedes)</span>
+                        <span id="hero-reviews">(<span>128</span> opiniones de hu&eacute;spedes)</span>
                     </span>
                 </p>
             </div>
         </div>
-        <!-- Botón volver -->
+        <!-- Bot&oacute;n volver -->
         <a href="habitaciones" class="back-btn" id="back-btn" aria-label="Volver">
             <i data-lucide="arrow-left"></i>
         </a>
@@ -150,15 +150,15 @@
         <!-- ────────── COLUMNA IZQUIERDA ────────── -->
         <div class="dest-main">
 
-            <!-- Descripción -->
+            <!-- Descripci&oacute;n -->
             <section class="dest-section" id="section-descripcion">
-                <h2 class="dest-section-title">Sobre esta habitación</h2>
+                <h2 class="dest-section-title">Sobre esta habitaci&oacute;n</h2>
                 <p class="dest-description" id="dest-desc">
-                    Experimente la cumbre de la sofisticación en nuestra Suite Presidencial. Diseñada para los huéspedes más exigentes, 
-                    cada rincón refleja elegancia y confort absoluto.
+                    Experimente la cumbre de la sofisticaci&oacute;n en nuestra Suite Presidencial. Dise&ntilde;ada para los hu&eacute;spedes m&aacute;s exigentes,
+                    cada rinc&oacute;n refleja elegancia y confort absoluto.
                 </p>
                 <div class="dest-tags-row" id="dest-tags">
-                    <span class="tag">120 m²</span>
+                    <span class="tag">120 m&sup2;</span>
                     <span class="tag">Cama King Extra</span>
                     <span class="tag">Smart Home System</span>
                     <span class="tag">Vista al Mar</span>
@@ -170,25 +170,31 @@
                 <h2 class="dest-section-title">Amenidades y Comodidades</h2>
                 <div class="services-grid" id="services-grid">
                     <div class="service-item"><i data-lucide="wifi"></i> WiFi Premium 1Gbps</div>
-                    <div class="service-item"><i data-lucide="tv"></i> Smart TV 75" 4K</div>
-                    <div class="service-item"><i data-lucide="coffee"></i> Nespresso de cortesía</div>
+                    <div class="service-item"><i data-lucide="tv"></i> Smart TV 75&quot; 4K</div>
+                    <div class="service-item"><i data-lucide="coffee"></i> Nespresso de cortes&iacute;a</div>
                     <div class="service-item"><i data-lucide="thermometer"></i> Aire Acond. Inteligente</div>
+                    <div class="service-item"><i data-lucide="bath"></i> Ba&ntilde;era de hidromasaje</div>
+                    <div class="service-item"><i data-lucide="shirt"></i> Servicio de lavander&iacute;a</div>
+                    <div class="service-item"><i data-lucide="utensils"></i> Minibar premium</div>
+                    <div class="service-item"><i data-lucide="shield-check"></i> Caja fuerte digital</div>
                 </div>
             </section>
 
             <!-- Servicios Extra (Checkboxes) -->
             <section class="dest-section" id="section-servicios-extra">
-                <h2 class="dest-section-title">Servicios Adicionales (Personaliza tu Estancia)</h2>
+                <h2 class="dest-section-title">Servicios Adicionales <small style="font-weight:400;font-size:0.875rem;color:var(--gray-400)">(Personaliza tu Estancia)</small></h2>
                 <div class="extra-services-list" id="extra-services-list">
+
                     <div class="extra-service-item">
                         <label class="service-checkbox-label">
-                            <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa & Sauna">
+                            <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa &amp; Sauna">
                             <div class="service-info">
-                                <span class="service-name">Acceso al Spa & Sauna</span>
+                                <span class="service-name">Acceso al Spa &amp; Sauna</span>
                                 <span class="service-price">+$50 USD</span>
                             </div>
                         </label>
                     </div>
+
                     <div class="extra-service-item">
                         <label class="service-checkbox-label">
                             <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
@@ -198,15 +204,17 @@
                             </div>
                         </label>
                     </div>
+
                     <div class="extra-service-item">
                         <label class="service-checkbox-label">
-                            <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitación">
+                            <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
                             <div class="service-info">
-                                <span class="service-name">Cena Gourmet en Habitación</span>
+                                <span class="service-name">Cena Gourmet en Habitaci&oacute;n</span>
                                 <span class="service-price">+$80 USD</span>
                             </div>
                         </label>
                     </div>
+
                     <div class="extra-service-item">
                         <label class="service-checkbox-label">
                             <input type="checkbox" class="service-checkbox" data-price="25" data-name="Late Check-out (hasta 16:00)">
@@ -216,22 +224,18 @@
                             </div>
                         </label>
                     </div>
+
                     <div class="extra-service-item">
                         <label class="service-checkbox-label">
-                            <input type="checkbox" class="service-checkbox" data-price="40" data-name="Transporte Privado (Aeropuerto)">
+                            <input type="checkbox" class="service-checkbox" data-price="40" data-name="Traslado al Aeropuerto">
                             <div class="service-info">
                                 <span class="service-name">Traslado al Aeropuerto</span>
                                 <span class="service-price">+$40 USD</span>
                             </div>
                         </label>
                     </div>
-                </div>
-            </section>
 
-            <!-- Restaurantes Cercanos -->
-            <section class="dest-section" id="section-restaurantes">
-                <h2 class="dest-section-title">Restauración y Gastronomía</h2>
-                <div class="restaurants-list" id="restaurants-list"></div>
+                </div>
             </section>
 
         </div>
@@ -242,13 +246,13 @@
             <!-- TARJETA DE RESERVA -->
             <div class="reserve-card" id="reserve-card">
                 <div class="reserve-price-row">
-                    <span class="reserve-price" id="reserve-price">$1,200</span>
+                    <span class="reserve-price" id="reserve-price" data-base-price="1200">$1,200</span>
                     <span class="reserve-per">/ noche</span>
                 </div>
                 <div class="reserve-rating-row">
                     <i data-lucide="star" class="star-icon"></i>
                     <span id="reserve-rating">4.8</span>
-                    <span class="reserve-reviews-count" id="reserve-reviews">· 324 reseñas</span>
+                    <span class="reserve-reviews-count" id="reserve-reviews">&middot; 324 rese&ntilde;as</span>
                 </div>
                 <hr class="reserve-divider">
                 <button class="reserve-btn" id="reserve-btn">
@@ -257,17 +261,17 @@
                 </button>
                 <p class="reserve-note">
                     <i data-lucide="shield-check"></i>
-                    No se procesarán pagos en línea. La confirmación se hará directamente.
+                    No se procesar&aacute;n pagos en l&iacute;nea. La confirmaci&oacute;n se har&aacute; directamente.
                 </p>
             </div>
 
-            <!-- TARJETA DE ITINERARIO -->
+            <!-- TARJETA DE ITINERARIO / SERVICIOS -->
             <div class="itinerary-card" id="itinerary-card">
                 <div class="itinerary-header">
                     <div class="itinerary-title-row">
                         <h3 class="itinerary-title">
                             <i data-lucide="concierge-bell"></i>
-                            Servicios Añadidos
+                            Servicios A&ntilde;adidos
                         </h3>
                     </div>
                     <p class="itinerary-summary" id="itinerary-summary">0 servicios</p>
@@ -277,7 +281,7 @@
                 <div class="itinerary-content" id="itinerary-content">
                     <p class="itinerary-empty">
                         <i data-lucide="inbox"></i>
-                        Aún no hay actividades. ¡Agrega algunas actividades desde arriba!
+                        A&uacute;n no has seleccionado servicios adicionales.
                     </p>
                 </div>
             </div>
@@ -292,12 +296,12 @@
             <!-- Columna: Marca -->
             <div class="footer-col brand-col">
                 <div class="footer-logo">
-                    <div class="logo-icon">T</div>
-                    <span class="logo-text">TurismoApp</span>
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">Hotelapp</span>
                 </div>
                 <p class="footer-desc">
-                    Tu plataforma de confianza para descubrir destinos únicos con recomendaciones
-                    personalizadas impulsadas por inteligencia artificial.
+                    Tu plataforma de confianza para vivir experiencias &uacute;nicas con el m&aacute;ximo confort
+                    y recomendaciones personalizadas.
                 </p>
                 <div class="social-links">
                     <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
@@ -307,16 +311,16 @@
                 </div>
             </div>
 
-            <!-- Columna: Destinos -->
+            <!-- Columna: Habitaciones -->
             <div class="footer-col">
-                <h4>Destinos</h4>
+                <h4>Habitaciones</h4>
                 <ul class="footer-links">
-                    <li><a href="#">🌴 Playas del Caribe</a></li>
-                    <li><a href="#">⛰️ Andes y Montañas</a></li>
-                    <li><a href="#">🌿 Amazonia</a></li>
-                    <li><a href="#">🏛️ Ciudades Coloniales</a></li>
-                    <li><a href="#">❄️ Patagonia</a></li>
-                    <li><a href="#">🏜️ Desiertos</a></li>
+                    <li><a href="#">&#127968; Suite Presidencial</a></li>
+                    <li><a href="#">&#127745; Habitaci&oacute;n Deluxe</a></li>
+                    <li><a href="#">&#129332; Junior Suite</a></li>
+                    <li><a href="#">&#127968; Habitaci&oacute;n Doble</a></li>
+                    <li><a href="#">&#127968; Habitaci&oacute;n Individual</a></li>
+                    <li><a href="#">&#127970; Penthouse</a></li>
                 </ul>
             </div>
 
@@ -325,9 +329,9 @@
                 <h4>Plataforma</h4>
                 <ul class="footer-links">
                     <li><a href="#"><i data-lucide="info"></i> Sobre Nosotros</a></li>
-                    <li><a href="#"><i data-lucide="star"></i> Cómo funciona</a></li>
-                    <li><a href="#"><i data-lucide="shield"></i> Política de privacidad</a></li>
-                    <li><a href="#"><i data-lucide="file-text"></i> Términos y condiciones</a></li>
+                    <li><a href="#"><i data-lucide="star"></i> C&oacute;mo funciona</a></li>
+                    <li><a href="#"><i data-lucide="shield"></i> Pol&iacute;tica de privacidad</a></li>
+                    <li><a href="#"><i data-lucide="file-text"></i> T&eacute;rminos y condiciones</a></li>
                     <li><a href="#"><i data-lucide="help-circle"></i> Centro de ayuda</a></li>
                     <li><a href="#"><i data-lucide="briefcase"></i> Trabaja con nosotros</a></li>
                 </ul>
@@ -337,13 +341,13 @@
             <div class="footer-col contact-col">
                 <h4>Contacto</h4>
                 <ul class="footer-contact">
-                    <li><i data-lucide="mail"></i><span>soporte@turismoapp.com</span></li>
-                    <li><i data-lucide="phone"></i><span>+51 900 000 123</span></li>
-                    <li><i data-lucide="map-pin"></i><span>Lima, Perú</span></li>
-                    <li><i data-lucide="clock"></i><span>Lun–Vie: 9am – 6pm</span></li>
+                    <li><i data-lucide="mail"></i><span>soporte@hotelapp.com</span></li>
+                    <li><i data-lucide="phone"></i><span>+57 (1) 234-5678</span></li>
+                    <li><i data-lucide="map-pin"></i><span>Bogot&aacute;, Colombia</span></li>
+                    <li><i data-lucide="clock"></i><span>Lun&ndash;Vie: 9am &ndash; 6pm</span></li>
                 </ul>
                 <div class="newsletter">
-                    <p>Suscríbete a nuestras ofertas:</p>
+                    <p>Suscr&iacute;bete a nuestras ofertas:</p>
                     <div class="newsletter-form">
                         <input type="email" placeholder="tu@email.com" id="newsletter-email">
                         <button id="newsletter-btn"><i data-lucide="send"></i></button>
@@ -354,7 +358,7 @@
         </div><!-- /footer-container -->
 
         <div class="footer-bottom">
-            <p>© 2026 TurismoApp. Todos los derechos reservados. Hecho con ❤️ para exploradores del mundo.</p>
+            <p>&copy; 2026 Hotelapp. Todos los derechos reservados. Hecho con &#10084;&#65039; para viajeros del mundo.</p>
             <div class="footer-bottom-links">
                 <a href="#">Privacidad</a>
                 <a href="#">Cookies</a>
@@ -387,34 +391,34 @@
 
         <!-- Info de la actividad -->
         <div class="ap-body">
-            <h2 class="ap-title" id="ap-title">Snorkel en el Arrecife</h2>
+            <h2 class="ap-title" id="ap-title">Servicio Adicional</h2>
 
             <div class="ap-chips-row">
                 <span class="ap-chip">
                     <i data-lucide="tag"></i>
-                    <span id="ap-category">Aventura</span>
+                    <span id="ap-category">Servicio</span>
                 </span>
                 <span class="ap-chip">
                     <i data-lucide="clock"></i>
-                    <span id="ap-duration">3 horas</span>
+                    <span id="ap-duration">Disponible todo el d&iacute;a</span>
                 </span>
             </div>
 
-            <p class="ap-desc" id="ap-desc">Descripción de la actividad.</p>
+            <p class="ap-desc" id="ap-desc">Descripci&oacute;n del servicio adicional.</p>
 
             <div class="ap-divider"></div>
 
             <!-- Precio por persona -->
             <div class="ap-price-row">
                 <span class="ap-price-label">Precio por persona</span>
-                <span class="ap-price-value" id="ap-price-unit">$45</span>
+                <span class="ap-price-value" id="ap-price-unit">$0</span>
             </div>
 
             <!-- Selector de personas -->
             <div class="ap-persons-section">
                 <p class="ap-persons-label">
                     <i data-lucide="users"></i>
-                    Número de personas
+                    N&uacute;mero de personas
                 </p>
                 <div class="ap-persons-control">
                     <button class="ap-qty-btn" id="ap-minus" aria-label="Reducir personas">
@@ -444,23 +448,23 @@
             <!-- Total -->
             <div class="ap-total-row">
                 <span class="ap-total-label">Total estimado</span>
-                <span class="ap-total-value" id="ap-total">$45</span>
+                <span class="ap-total-value" id="ap-total">$0</span>
             </div>
 
-            <!-- Botón confirmar -->
+            <!-- Bot&oacute;n confirmar -->
             <button class="ap-confirm-btn" id="ap-confirm-btn">
                 <i data-lucide="plus-circle"></i>
-                Añadir a la reserva
+                A&ntilde;adir a la reserva
             </button>
 
             <p class="ap-note">
                 <i data-lucide="info"></i>
-                La coordinación final se realizará con el guía en destino.
+                La coordinaci&oacute;n final se realizar&aacute; con el equipo del hotel.
             </p>
         </div>
     </aside>
 
-    <!-- Modal de Reserva DESTINO (botón sidebar) -->
+    <!-- Modal de Reserva (bot&oacute;n sidebar) -->
     <div class="reserve-modal-overlay" id="reserve-modal-overlay" role="dialog" aria-modal="true">
         <div class="reserve-modal-card">
             <button class="modal-close" id="reserve-modal-close" aria-label="Cerrar">
@@ -469,13 +473,15 @@
             <div class="reserve-modal-icon">
                 <i data-lucide="calendar-check"></i>
             </div>
-            <h3>¡Reserva en camino!</h3>
+            <h3>&iexcl;Reserva en camino!</h3>
             <p>
-                Tu solicitud para la habitación <strong id="modal-dest-name"></strong> ha sido recibida. Te enviaremos un email de confirmación en unos minutos.
+                Tu solicitud para la habitaci&oacute;n <strong id="modal-dest-name"></strong> ha sido recibida.
+                Te enviaremos un email de confirmaci&oacute;n en unos minutos.
             </p>
             <button class="reserve-modal-btn" id="reserve-modal-ok">Entendido</button>
         </div>
     </div>
+
 </body>
 
 </html>

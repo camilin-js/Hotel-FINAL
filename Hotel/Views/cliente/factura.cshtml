@@ -1,7 +1,247 @@
-﻿
-@{
-    ViewBag.Title = "factura";
+﻿@{
+    ViewBag.Title = "Factura de Reserva";
 }
 
-<h2>factura</h2>
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura - Hotelapp</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="~/Content/clientecss/pago.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="factura-body">
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <!-- Stepper de progreso -->
+            <div class="payment-stepper">
+                <div class="step completed">
+                    <div class="step-icon"><i data-lucide="check"></i></div>
+                    <span class="step-label">Selecci&oacute;n</span>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step completed">
+                    <div class="step-icon"><i data-lucide="check"></i></div>
+                    <span class="step-label">Pago</span>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step active">
+                    <div class="step-icon"><i data-lucide="file-text"></i></div>
+                    <span class="step-label">Factura</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="@Url.Action("habitaciones", "Home")" class="back-to-home-btn" id="btn-ir-inicio">
+                <i data-lucide="home"></i>
+                Ir al inicio
+            </a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════ CONTENIDO FACTURA ═══════════════════════════ -->
+    <main class="factura-main" id="factura-main">
+
+        <!-- Banner de éxito -->
+        <div class="success-banner" id="success-banner">
+            <div class="success-banner-inner">
+                <div class="success-icon-big">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <div class="success-text">
+                    <h2>&iexcl;Pago Confirmado con &Eacute;xito!</h2>
+                    <p>Tu reserva ha sido confirmada. Recibir&aacute;s un correo con los detalles.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── FACTURA PRINCIPAL ─── -->
+        <div class="factura-container" id="factura-container">
+
+            <!-- Encabezado de la factura -->
+            <div class="factura-header">
+                <div class="factura-brand">
+                    <div class="factura-logo">
+                        <div class="logo-icon">H</div>
+                        <div>
+                            <span class="logo-text">Hotelapp</span>
+                            <p class="factura-slogan">Tu estancia, nuestra prioridad</p>
+                        </div>
+                    </div>
+                    <div class="factura-empresa-info">
+                        <p><i data-lucide="map-pin"></i> Calle 123 #45-67, Bogot&aacute;, Colombia</p>
+                        <p><i data-lucide="phone"></i> +57 (1) 234-5678</p>
+                        <p><i data-lucide="mail"></i> contacto@hotelapp.com</p>
+                        <p><i data-lucide="globe"></i> www.hotelapp.com</p>
+                    </div>
+                </div>
+
+                <div class="factura-meta">
+                    <div class="factura-num-box">
+                        <span class="factura-num-label">FACTURA N°</span>
+                        <span class="factura-num" id="factura-numero">FAC-2026-00001</span>
+                    </div>
+                    <div class="factura-meta-grid">
+                        <div class="factura-meta-row">
+                            <span class="factura-meta-label">Fecha de emisi&oacute;n</span>
+                            <span class="factura-meta-value" id="factura-fecha-emision">—</span>
+                        </div>
+                        <div class="factura-meta-row">
+                            <span class="factura-meta-label">Estado</span>
+                            <span class="factura-status-badge">
+                                <i data-lucide="check-circle"></i> Pagada
+                            </span>
+                        </div>
+                        <div class="factura-meta-row">
+                            <span class="factura-meta-label">M&eacute;todo de pago</span>
+                            <span class="factura-meta-value" id="factura-metodo">Tarjeta de Cr&eacute;dito</span>
+                        </div>
+                        <div class="factura-meta-row">
+                            <span class="factura-meta-label">C&oacute;digo de reserva</span>
+                            <span class="factura-meta-value codigo-reserva" id="factura-codigo">RES-000000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="factura-hr">
+
+            <!-- Datos del cliente -->
+            <div class="factura-parties">
+                <div class="factura-party">
+                    <h4 class="party-title">
+                        <i data-lucide="building-2"></i>
+                        Emisor (Hotel)
+                    </h4>
+                    <div class="party-info">
+                        <p class="party-name">Hotelapp S.A.S</p>
+                        <p>NIT: 900.123.456-7</p>
+                        <p>R&eacute;gimen: Responsable de IVA</p>
+                        <p>Calle 123 #45-67, Bogot&aacute;</p>
+                        <p>Colombia</p>
+                    </div>
+                </div>
+                <div class="factura-party">
+                    <h4 class="party-title">
+                        <i data-lucide="user"></i>
+                        Hu&eacute;sped (Cliente)
+                    </h4>
+                    <div class="party-info">
+                        <p class="party-name" id="fact-huesped-nombre">—</p>
+                        <p id="fact-huesped-doc">Doc: —</p>
+                        <p id="fact-huesped-email">—</p>
+                        <p id="fact-huesped-tel">—</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="factura-hr">
+
+            <!-- Tabla de servicios -->
+            <div class="factura-table-section">
+                <h4 class="factura-table-title">Descripci&oacute;n del Servicio</h4>
+                <table class="factura-table">
+                    <thead>
+                        <tr>
+                            <th>Descripci&oacute;n</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="factura-table-body">
+                        <!-- Se llena desde JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Totales -->
+            <div class="factura-totales">
+                <div class="totales-grid">
+                    <div class="total-row">
+                        <span class="total-row-label">Subtotal (antes de impuestos)</span>
+                        <span class="total-row-value" id="fact-subtotal">$0</span>
+                    </div>
+                    <div class="total-row">
+                        <span class="total-row-label">IVA (19%)</span>
+                        <span class="total-row-value" id="fact-iva">$0</span>
+                    </div>
+                    <div class="total-row total-row-final">
+                        <span class="total-row-label">TOTAL FINAL</span>
+                        <span class="total-row-value total-final-value" id="fact-total">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="factura-hr">
+
+            <!-- Notas y condiciones -->
+            <div class="factura-notas">
+                <div class="factura-nota">
+                    <i data-lucide="info"></i>
+                    <div>
+                        <p class="nota-title">Condiciones de la Reserva</p>
+                        <p class="nota-text">Cancelaci&oacute;n gratuita hasta 48 horas antes del check-in. Pasado este plazo se aplicar&aacute; un cargo del 50% del valor de la primera noche.</p>
+                    </div>
+                </div>
+                <div class="factura-nota">
+                    <i data-lucide="clock"></i>
+                    <div>
+                        <p class="nota-title">Horarios</p>
+                        <p class="nota-text">Check-in: 15:00 hrs. Check-out: 12:00 hrs. Early check-in y late check-out sujetos a disponibilidad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie de factura -->
+            <div class="factura-footer">
+                <p>Gracias por elegir <strong>Hotelapp</strong>. &iexcl;Esperamos brindarte una estancia memorable!</p>
+                <p class="factura-legal">Esta factura es un documento oficial. &copy; 2026 Hotelapp S.A.S. Todos los derechos reservados.</p>
+            </div>
+
+        </div>
+
+        <!-- ─── ACCIONES POST-FACTURA ─── -->
+        <div class="factura-actions" id="factura-actions">
+            <button class="factura-action-btn btn-imprimir" id="btn-imprimir" onclick="window.print()">
+                <i data-lucide="printer"></i>
+                Imprimir Factura
+            </button>
+            <button class="factura-action-btn btn-descargar" id="btn-descargar">
+                <i data-lucide="download"></i>
+                Descargar PDF
+            </button>
+            <a href="@Url.Action("reservas", "Home")" class="factura-action-btn btn-mis-reservas" id="btn-mis-reservas">
+                <i data-lucide="calendar"></i>
+                Mis Reservas
+            </a>
+            <a href="@Url.Action("habitaciones", "Home")" class="factura-action-btn btn-volver-inicio" id="btn-volver-inicio-factura">
+                <i data-lucide="home"></i>
+                Volver al Inicio
+            </a>
+        </div>
+
+    </main>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
+    <script src="~/Scripts/clientejs/pago.js"></script>
+
+</body>
+</html>
