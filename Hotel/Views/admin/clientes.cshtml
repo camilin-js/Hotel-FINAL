@@ -9,17 +9,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/design-system">
-    <link rel="stylesheet" href="css/sidebar-hamburger.css">
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/clientes.css">
-    <link rel="stylesheet" href="css/admin-enhanced.css">
+
+    <link rel="stylesheet" href="~/Content/css/design-system.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
+    <link rel="stylesheet" href="~/Content/admincss/cliente.css">
+    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
+    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
     <div class="container-fluid">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo-section"
                  style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
@@ -47,20 +49,35 @@
                         </a>
                     </li>
                     <li>
-                        <a href="destinos.html">
-                            <i class="fas fa-map-marked-alt"></i> <span>
-                                Destinos
-                                Turísticos
-                            </span>
+                        <a href="habitaciones.html">
+                            <i class="fas fa-bed"></i> <span>Habitaciones</span>
                         </a>
                     </li>
                     <li>
-                        <a href="clientes.html" class="active"><i class="fas fa-users"></i> <span>Clientes</span></a>
+                        <a href="clientes.html" class="active">
+                            <i class="fas fa-users"></i> <span>Clientes</span>
+                        </a>
                     </li>
-                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
-                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
-                    <li><a href="actividades.html"><i class="fas fa-skating"></i> <span>Actividades</span></a></li>
-                    <li><a href="servicios.html"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
+                    <li>
+                        <a href="reservas.html">
+                            <i class="fas fa-calendar-alt"></i> <span>Reservas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="servicios.html">
+                            <i class="fas fa-tools"></i> <span>Servicios</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pagos.html">
+                            <i class="fas fa-credit-card"></i> <span>Pagos y Facturas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="reportes.html">
+                            <i class="fas fa-file-chart-line"></i> <span>Reportes</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
@@ -84,15 +101,13 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Top Navigation -->
             <div class="top-navbar">
                 <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
                 <div class="navbar-left">
                     <div class="header-titles">
                         <span class="page-title">Gestión de Clientes</span>
-                        <span class="date" id="current-date">lunes, 2 de marzo de 2026</span>
+                        <span class="date" id="current-date">jueves, 5 de marzo de 2026</span>
                     </div>
                 </div>
                 <div class="navbar-right">
@@ -106,9 +121,7 @@
                 </div>
             </div>
 
-            <!-- Content Area -->
             <div class="content">
-                <!-- Summary Cards -->
                 <div class="summary-grid">
                     <div class="summary-card">
                         <div class="summary-icon icon-blue">
@@ -151,7 +164,6 @@
                     </div>
                 </div>
 
-                <!-- Filter and Search Section -->
                 <div class="action-bar-card">
                     <div class="search-filters">
                         <div class="search-input-wrapper">
@@ -166,7 +178,6 @@
                     </div>
                 </div>
 
-                <!-- Clients Table Section -->
                 <div class="table-container-card">
                     <div class="table-header-info">
                         <h3>Directorio de Clientes</h3>
@@ -228,9 +239,9 @@
         </main>
     </div>
 
-    <script src="js/sweetalert-config.js"></script>
-    <script src="js/dashboard.js"></script>
-    <script src="js/clientes.js"></script>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <script src="~/Scripts/adminjs/clientes.js"></script>
 </body>
 
 </html>

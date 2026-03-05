@@ -3,112 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Habitaciones - HotelApp</title>
+    <title>@ViewBag.Title</title>
+
+    @* Fuentes y Iconos *@
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/design-system.css">
-    <link rel="stylesheet" href="css/hotel-admin.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @* Estilos integrados con rutas de VS 2022 *@
     <link rel="stylesheet" href="~/Content/css/design-system.css">
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
     <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
+    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/habitaciones.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <div class="container-fluid">
         <aside class="sidebar">
-            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px;">
-                <div class="logo-icon" style="background: var(--color-primary); border-radius: 12px; padding: 10px; color: #fff;">
-                    <i class="fas fa-hotel"></i>
+            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fas fa-compass"></i>
                 </div>
                 <div class="logo-text">
                     <h2 style="font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
-                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Integral</p>
+                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Panel Administrativo</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p class="menu-label">Módulos Administrativos</p>
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; margin-top: 20px;">Módulos</p>
                 <ul>
-                    <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> <span>Dashboard</span></a></li>
-                    <li><a href="habitaciones.html" class="active"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
-                    <li><a href="clientes.html"><i class="fas fa-user-check"></i> <span>Clientes</span></a></li>
-                    <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> <span>Reservas</span></a></li>
-                    <li><a href="facturacion.html"><i class="fas fa-file-invoice-dollar"></i> <span>Facturación</span></a></li>
-                    <li><a href="reportes.html"><i class="fas fa-clipboard-list"></i> <span>Reportes</span></a></li>
+                    <li><a href="@Url.Action("Dashboard", "Admin")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="@Url.Action("Habitaciones", "Admin")"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
+                    <li><a href="#" class="active"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
+                    <li><a href="@Url.Action("Reservas", "Admin")"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
                 </ul>
             </nav>
-            <div class="sidebar-footer">
-                <div class="user-info">
-                    <div class="avatar">R</div>
+
+            <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1); margin-top: auto;">
+                <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                    <div class="avatar" style="width: 40px; height: 40px; background: var(--color-primary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;">A</div>
                     <div class="user-text">
-                        <p class="username">Recepcionista</p>
-                        <p class="role">Front Desk</p>
+                        <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Super Admin</p>
                     </div>
                 </div>
+                <a href="@Url.Action("Logout", "Account")" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
+                </a>
             </div>
         </aside>
 
         <main class="main-content">
+            <div class="top-navbar">
+                <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                <div class="navbar-left">
+                    <div class="header-titles">
+                        <span class="page-title">Gestión de Restaurantes</span>
+                        <span class="date">@DateTime.Now.ToString("dddd, d 'de' MMMM 'de' yyyy")</span>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-count">3</span>
+                        </div>
+                        <div class="avatar">A</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="content">
                 <div class="summary-grid">
                     <div class="summary-card">
-                        <div class="summary-icon icon-blue"><i class="fas fa-door-open"></i></div>
+                        <div class="summary-icon icon-blue"><i class="fas fa-utensils"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">45</span>
-                            <span class="summary-label">Total Habitaciones</span>
+                            <span class="summary-value">6</span>
+                            <span class="summary-label">Total Restaurantes</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-green"><i class="fas fa-check-circle"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">12</span>
-                            <span class="summary-label">Disponibles</span>
+                            <span class="summary-value">5</span>
+                            <span class="summary-label">Activos</span>
                         </div>
                     </div>
                     <div class="summary-card">
-                        <div class="summary-icon icon-yellow"><i class="fas fa-concierge-bell"></i></div>
+                        <div class="summary-icon icon-yellow"><i class="fas fa-star"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">33</span>
-                            <span class="summary-label">Ocupadas</span>
+                            <span class="summary-value">4.9</span>
+                            <span class="summary-label">Mejor Rating</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon icon-purple"><i class="fas fa-globe"></i></div>
+                        <div class="summary-info">
+                            <span class="summary-value">4</span>
+                            <span class="summary-label">Tipos de Cocina</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="action-bar-card">
                     <div class="management-header">
-                        <div class="search-box">
-                            <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Buscar habitación por número o tipo...">
+                        <div class="search-filters">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Buscar restaurante por nombre o ubicación...">
+                            </div>
+                            <div class="filter-chips">
+                                <button class="chip active">Todos</button>
+                                <button class="chip">Mariscos</button>
+                                <button class="chip">Comida Típica</button>
+                                <button class="chip">Fusión</button>
+                            </div>
                         </div>
-                        <button class="btn-register">
-                            <i class="fas fa-plus"></i> Nueva Habitación
+                        <button class="btn-register" onclick="location.href='@Url.Action("Crear", "Restaurantes")'">
+                            <i class="fas fa-plus"></i> Registrar Restaurante
                         </button>
                     </div>
                 </div>
 
-                <div class="hotels-grid">
-                    <div class="room-card">
-                        <div class="card-header">
-                            <span class="room-number">Hab. 302</span>
-                            <span class="category-label text-purple">Suite Presidencial</span>
+                <div class="restaurants-grid">
+                    <div class="restaurant-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+                                 onerror="this.src='https://via.placeholder.com/600x400?text=Restaurante';">
                         </div>
                         <div class="card-body">
-                            <p class="price">$250.000 / noche</p>
-                            <span class="status-badge available">Disponible</span>
+                            <div class="card-header">
+                                <h3 class="restaurant-title">La Pescadería de Cartagena</h3>
+                                <span class="category-label text-blue">Mariscos</span>
+                            </div>
+                            <div class="location">
+                                <i class="fas fa-location-dot"></i> <span>Cartagena</span>
+                            </div>
+                            <p class="description">Especialistas en mariscos frescos del Caribe colombiano.</p>
+                            <div class="card-footer-stats">
+                                <div class="rating">
+                                    <i class="fas fa-star text-yellow"></i> <span>4.8</span>
+                                </div>
+                                <div class="hours">
+                                    <i class="far fa-clock"></i> <span>12:00 - 22:00</span>
+                                </div>
+                                <span class="status-badge active">Activo</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-action view" title="Ver"><i class="far fa-eye"></i> Ver</button>
+                                <button class="btn-action edit" title="Editar"><i class="far fa-edit"></i> Editar</button>
+                                <button class="btn-action disable" title="Dar de baja"><i class="far fa-trash-can"></i> Baja</button>
+                            </div>
                         </div>
-                        <div class="card-actions">
-                            <button class="btn-action view"><i class="fas fa-eye"></i> Detalles</button>
-                            <button class="btn-action edit"><i class="fas fa-edit"></i> Editar</button>
-                            <button class="btn-action reserve"><i class="fas fa-book"></i> Reservar</button>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
+                                 onerror="this.src='https://via.placeholder.com/600x400?text=Restaurante';">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-header">
+                                <h3 class="restaurant-title">Fogón Paisa</h3>
+                                <span class="category-label text-orange">Comida Típica</span>
+                            </div>
+                            <div class="location">
+                                <i class="fas fa-location-dot"></i> <span>Medellín</span>
+                            </div>
+                            <p class="description">Auténtica cocina paisa en el corazón de El Poblado.</p>
+                            <div class="card-footer-stats">
+                                <div class="rating">
+                                    <i class="fas fa-star text-yellow"></i> <span>4.6</span>
+                                </div>
+                                <div class="hours">
+                                    <i class="far fa-clock"></i> <span>11:00 - 21:00</span>
+                                </div>
+                                <span class="status-badge active">Activo</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-action view" title="Ver"><i class="far fa-eye"></i> Ver</button>
+                                <button class="btn-action edit" title="Editar"><i class="far fa-edit"></i> Editar</button>
+                                <button class="btn-action disable" title="Dar de baja"><i class="far fa-trash-can"></i> Baja</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
+
+    @* Scripts con rutas de Visual Studio 2022 *@
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <script src="~/Scripts/adminjs/habitaciones.js"></script>
 </body>
 </html>
