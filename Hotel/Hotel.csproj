@@ -118,6 +118,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Content Include="Content\admincss\cliente.css" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -125,6 +126,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\admincss\cliente-enhanced.css" />
+    <Content Include="Content\admincss\dashboard.css" />
+    <Content Include="Content\admincss\habitaciones.css" />
+    <Content Include="Content\admincss\reservas.css" />
+    <Content Include="Content\admincss\servicios.css" />
+    <Content Include="Content\admincss\sidebar-hamburger.css" />
     <Content Include="Content\clientecss\busqueda.css" />
     <Content Include="Content\clientecss\detalle.css" />
     <Content Include="Content\css\bienvenido.css" />
@@ -152,6 +159,12 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Scripts\adminjs\clientes.js" />
+    <Content Include="Scripts\adminjs\dashboard.js" />
+    <Content Include="Scripts\adminjs\habitaciones.js" />
+    <Content Include="Scripts\adminjs\reservas.js" />
+    <Content Include="Scripts\adminjs\servicios.js" />
+    <Content Include="Scripts\adminjs\sidebar-toggle.js" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -198,13 +211,15 @@
     <Content Include="Content\clientecss\cliente.css" />
     <Content Include="Views\Shared\Error404.cshtml" />
     <Content Include="Views\Home\registro.cshtml" />
+    <Content Include="Views\admin\dashboard.cshtml" />
+    <Content Include="Views\admin\habitaciones.cshtml" />
+    <Content Include="Views\admin\servicios.cshtml" />
+    <Content Include="Views\admin\clientes.cshtml" />
+    <Content Include="Views\admin\reservas.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Content\admincss\" />
     <Folder Include="Models\" />
-    <Folder Include="Scripts\adminjs\" />
-    <Folder Include="Views\admin\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

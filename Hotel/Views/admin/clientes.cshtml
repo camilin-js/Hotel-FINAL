@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes - TurismoAdmin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/sidebar-hamburger.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/clientes.css">
+    <link rel="stylesheet" href="css/admin-enhanced.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section"
+                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon"
+                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <div class="logo-text">
+                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
+                        TurismoAdmin
+                    </h2>
+                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Panel Administrativo</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                    Módulos
+                </p>
+                <ul>
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="fas fa-th-large"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="destinos.html">
+                            <i class="fas fa-map-marked-alt"></i> <span>
+                                Destinos
+                                Turísticos
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="clientes.html" class="active"><i class="fas fa-users"></i> <span>Clientes</span></a>
+                    </li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
+                    <li><a href="actividades.html"><i class="fas fa-skating"></i> <span>Actividades</span></a></li>
+                    <li><a href="servicios.html"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer"
+                 style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
+                <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                    <div class="avatar"
+                         style="width: 40px; height: 40px; background: var(--color-secondary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer;">
+                        A
+                    </div>
+                    <div class="user-text">
+                        <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Super Admin</p>
+                    </div>
+                    <i class="fas fa-cog" style="margin-left: auto; color: rgba(255,255,255,0.4); cursor: pointer;"></i>
+                </div>
+                <a href="#" class="logout-btn"
+                   style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-navbar">
+                <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                <div class="navbar-left">
+                    <div class="header-titles">
+                        <span class="page-title">Gestión de Clientes</span>
+                        <span class="date" id="current-date">lunes, 2 de marzo de 2026</span>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-count"></span>
+                        </div>
+                        <div class="avatar">A</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon icon-blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-value">8</span>
+                            <span class="summary-label">Total Clientes</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon icon-green">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-value">6</span>
+                            <span class="summary-label">Clientes Activos</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon icon-red">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-value">2</span>
+                            <span class="summary-label">Inactivos</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon icon-orange">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-value">$14,710</span>
+                            <span class="summary-label">Ingresos Totales</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter and Search Section -->
+                <div class="action-bar-card">
+                    <div class="search-filters">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="clientSearch" placeholder="Buscar por nombre, email o ciudad...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="todos">Todos</button>
+                            <button class="filter-btn" data-filter="activo">Activos</button>
+                            <button class="filter-btn" data-filter="inactivo">Inactivos</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clients Table Section -->
+                <div class="table-container-card">
+                    <div class="table-header-info">
+                        <h3>Directorio de Clientes</h3>
+                        <span class="results-count">8 clientes</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="clients-table">
+                            <thead>
+                                <tr>
+                                    <th>CLIENTE</th>
+                                    <th>CONTACTO</th>
+                                    <th>CIUDAD</th>
+                                    <th>RESERVAS</th>
+                                    <th>GASTO TOTAL</th>
+                                    <th>REGISTRO</th>
+                                    <th>ESTADO</th>
+                                    <th>ACCIONES</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clients-body">
+                                <tr>
+                                    <td>
+                                        <div class="client-cell">
+                                            <div class="client-avatar bg-green">MG</div>
+                                            <div class="client-info">
+                                                <span class="client-name">María García</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="contact-info">
+                                            <span class="email">maria.garcia@email.com</span>
+                                            <span class="phone">+57 300 123 4567</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="location-cell">
+                                            <i class="fas fa-location-dot"></i>
+                                            <span>Bogotá</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="bookings-count">8</span></td>
+                                    <td><span class="total-spent">$2,340</span></td>
+                                    <td><span class="reg-date">14/3/2024</span></td>
+                                    <td><span class="status-badge active">Activo</span></td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <button class="btn-view"><i class="far fa-eye"></i></button>
+                                            <button class="btn-toggle"><i class="fas fa-toggle-on"></i></button>
+                                            <button class="btn-delete"><i class="far fa-trash-can"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/sweetalert-config.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+
+</html>

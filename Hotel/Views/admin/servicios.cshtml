@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurismoAdmin - Gestión de Servicios</title>
+    <link rel="stylesheet" href="css/servicios.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/sidebar-hamburger.css">
+    <link rel="stylesheet" href="css/admin-enhanced.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <aside class="sidebar">
+            <div class="logo-section"
+                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon"
+                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <div class="logo-text">
+                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
+                        TurismoAdmin
+                    </h2>
+                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Panel Administrativo</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                    Módulos
+                </p>
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li>
+                        <a href="destinos.html">
+                            <i class="fas fa-map-marked-alt"></i> <span>
+                                Destinos
+                                Turísticos
+                            </span>
+                        </a>
+                    </li>
+                    <li><a href="clientes.html"><i class="fas fa-users"></i> <span>Clientes</span></a></li>
+                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
+                    <li><a href="restaurantes.html"><i class="fas fa-utensils"></i> <span>Restaurantes</span></a></li>
+                    <li><a href="actividades.html"><i class="fas fa-skating"></i> <span>Actividades</span></a></li>
+                    <li>
+                        <a href="servicios.html" class="active"><i class="fas fa-tools"></i> <span>Servicios</span></a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer"
+                 style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
+                <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                    <div class="avatar"
+                         style="width: 40px; height: 40px; background: var(--color-secondary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer;">
+                        A
+                    </div>
+                    <div class="user-text">
+                        <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Super Admin</p>
+                    </div>
+                    <i class="fas fa-cog" style="margin-left: auto; color: rgba(255,255,255,0.4); cursor: pointer;"></i>
+                </div>
+                <a href="#" class="logout-btn"
+                   style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <div class="breadcrumb">
+                        <h1 class="page-title">Gestión de Servicios</h1>
+                        <p class="date">martes, 24 de febrero de 2026</p>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar..." class="search-input">
+                    </div>
+                    <div class="icon-actions">
+                        <i class="far fa-bell"></i>
+                        <div class="avatar-small">A</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-box"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Total Servicios</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="far fa-check-circle"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Activos</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><i class="fas fa-tags"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-number">931</span>
+                            <span class="stat-label">Total Reservas</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-number">$65.4K</span>
+                            <span class="stat-label">Ingresos Estimados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-row">
+                    <div class="cat-card">
+                        <i class="fas fa-water text-blue"></i>
+                        <div class="cat-info">
+                            <span class="cat-num">1</span>
+                            <span class="cat-name">Acuático</span>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-mountain text-red"></i>
+                        <div class="cat-info">
+                            <span class="cat-num">3</span>
+                            <span class="cat-name">Aventura</span>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-camera text-yellow"></i>
+                        <div class="cat-info">
+                            <span class="cat-num">2</span>
+                            <span class="cat-name">Cultural</span>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <i class="fas fa-tree text-green"></i>
+                        <div class="cat-info">
+                            <span class="cat-num">2</span>
+                            <span class="cat-name">Naturaleza</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-actions">
+                    <div class="search-service">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar servicio...">
+                    </div>
+                    <div class="action-buttons">
+                        <div class="view-toggle">
+                            <button class="active">Tabla</button>
+                            <button>Tarjetas</button>
+                        </div>
+                        <button class="btn-primary"><i class="fas fa-plus"></i> Registrar Servicio</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header-info">
+                        <h3>Catálogo de Servicios</h3>
+                        <span>8 servicios</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SERVICIO</th>
+                                <th>CATEGORÍA</th>
+                                <th>PRECIO/PERSONA</th>
+                                <th>DURACIÓN</th>
+                                <th>CAPACIDAD</th>
+                                <th>RESERVAS</th>
+                                <th>RATING</th>
+                                <th>ESTADO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/sweetalert-config.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/servicios.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,604 @@
+﻿/* ═════════════════════════════════════════════════════════════════════════════════
+   EXTENSIÓN DE ESTILOS CLIENTE - Minimalismo Audaz + 3D + Microinteracciones
+   Complementa los CSS de cliente con tendencias modernas 2026
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   NAVBAR CLIENTE - Glassmorphism mejorado
+   ───────────────────────────────────────────────────────────────────────────────── */
+.navbar, nav {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 249, 255, 0.7) 100%) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid rgba(63, 179, 255, 0.15) !important;
+    box-shadow: 0 4px 20px rgba(11, 95, 165, 0.1), 0 0 1px rgba(0, 217, 255, 0.2) !important;
+    transition: var(--transition-smooth);
+}
+
+    .navbar:hover {
+        box-shadow: 0 8px 30px rgba(11, 95, 165, 0.15) !important;
+    }
+
+/* Logo styling */
+.logo, .logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-decoration: none !important;
+}
+
+.logo-icon {
+    width: 40px !important;
+    height: 40px !important;
+    background: linear-gradient(135deg, #0B5FA5 0%, #3FB3FF 100%) !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2) !important;
+    transition: var(--transition-smooth);
+}
+
+    .logo-icon:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(11, 95, 165, 0.3);
+    }
+
+.logo-text {
+    font-family: var(--font-family-display) !important;
+    font-weight: 700 !important;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 18px !important;
+}
+
+/* Nav links */
+.nav-link, nav a {
+    color: var(--color-text-light) !important;
+    text-decoration: none !important;
+    transition: var(--transition-smooth);
+    font-weight: 500 !important;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: var(--gradient-primary);
+        transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        color: var(--color-primary) !important;
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   CARDS Y DESTINOS - Diseño 3D + Efectos
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.destination-card, .card, .travel-card {
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid rgba(63, 179, 255, 0.1) !important;
+    box-shadow: var(--shadow-md) !important;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(5px);
+}
+
+    .destination-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(0, 217, 255, 0) 0%, rgba(0, 217, 255, 0.1) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .destination-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(11, 95, 165, 0.2), 0 0 20px rgba(0, 217, 255, 0.1) !important;
+        border-color: rgba(63, 179, 255, 0.3) !important;
+    }
+
+        .destination-card:hover::before {
+            opacity: 1;
+        }
+
+.destination-image, .card-image {
+    width: 100% !important;
+    height: 200px !important;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+    .destination-image img, .card-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        transition: var(--transition-smooth);
+    }
+
+.destination-card:hover .destination-image img,
+.card:hover .card-image img {
+    transform: scale(1.08) rotate(0.5deg);
+    filter: brightness(1.1);
+}
+
+/* Cards content */
+.card-title, .destination-title {
+    font-family: var(--font-family-display) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    margin-bottom: 8px !important;
+    color: var(--color-text) !important;
+}
+
+.card-description, .destination-description {
+    color: var(--color-text-light) !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 12px !important;
+}
+
+.card-meta {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(63, 179, 255, 0.1) !important;
+    margin-top: 12px !important;
+}
+
+.rating, .price, .meta-info {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--color-primary) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   BOTONES Y CONTROLES
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+button.btn-primary,
+button.btn-secondary,
+.btn-action,
+input[type=\"submit\"] {
+    padding: 12px 24px !important;
+    border-radius: var(--radius-lg) !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+button.btn-primary {
+    background: var(--gradient-primary) !important;
+    color: white !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+    button.btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.5s, height 0.5s;
+    }
+
+    button.btn-primary:hover {
+        background: var(--gradient-primary-hover) !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg) !important;
+    }
+
+        button.btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+button.btn-secondary {
+    background: rgba(63, 179, 255, 0.1) !important;
+    color: var(--color-primary) !important;
+    border: 2px solid var(--color-secondary) !important;
+}
+
+    button.btn-secondary:hover {
+        background: var(--color-secondary) !important;
+        color: white !important;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(63, 179, 255, 0.3) !important;
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   MODALES Y OVERLAYS
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.modal, .overlay, .dialog {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content, .dialog-content {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 249, 255, 0.8) 100%) !important;
+    border-radius: var(--radius-2xl) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+    animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   FORMULARIOS
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.form-group {
+    margin-bottom: var(--space-lg) !important;
+}
+
+    .form-group label {
+        display: block !important;
+        font-weight: 600 !important;
+        margin-bottom: 8px !important;
+        color: var(--color-text) !important;
+        font-size: 14px !important;
+    }
+
+input[type=\"text\"],
+input[type=\"email\"],
+input[type=\"password\"],
+input[type=\"number\"],
+input[type=\"date\"],
+textarea,
+select {
+    width: 100% !important;
+    padding: 12px 14px !important;
+    border: 2px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    font-family: var(--font-family-base);
+    font-size: 14px !important;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.1), 0 0 0 4px rgba(63, 179, 255, 0.2) !important;
+        background: white !important;
+        transform: translateY(-1px);
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   CHIPS / TAGS / BADGES
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.chip, .tag, .badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 8px 16px !important;
+    border-radius: var(--radius-full) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid;
+}
+
+.chip {
+    background: rgba(63, 179, 255, 0.1) !important;
+    border-color: rgba(63, 179, 255, 0.3) !important;
+    color: var(--color-primary) !important;
+}
+
+    .chip:hover,
+    .chip.active {
+        background: var(--gradient-primary) !important;
+        color: white !important;
+        border-color: transparent !important;
+        box-shadow: 0 4px 12px rgba(11, 95, 165, 0.3) !important;
+        transform: scale(1.05);
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   HERO Y SECCIONES PRINCIPALES
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.hero, .banner, .header-section {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+    .hero::before,
+    .banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+        opacity: 0;
+        animation: fadeIn 0.6s ease-out 0.3s forwards;
+    }
+
+.hero-content, .banner-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.hero h1, .hero h2 {
+    font-family: var(--font-family-display) !important;
+    font-weight: 800 !important;
+    font-size: 36px !important;
+    margin-bottom: 16px !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero p, .banner p {
+    font-size: 16px !important;
+    opacity: 0.95 !important;
+    margin-bottom: 20px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   SEARCH Y FILTROS
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.search-box, .filter-panel {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid rgba(63, 179, 255, 0.2) !important;
+    padding: 20px !important;
+    box-shadow: var(--shadow-md) !important;
+    transition: var(--transition-smooth);
+}
+
+    .search-box:hover,
+    .search-box:focus-within {
+        box-shadow: var(--shadow-lg) !important;
+        border-color: rgba(63, 179, 255, 0.4) !important;
+    }
+
+.search-input, .filter-input {
+    border: 2px solid var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 12px 16px !important;
+    transition: var(--transition-smooth);
+}
+
+    .search-input:focus,
+    .filter-input:focus {
+        border-color: var(--color-secondary) !important;
+        box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.1) !important;
+        background: white !important;
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   ANIMACIONES
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(63, 179, 255, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+    .animate-on-scroll:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .animate-on-scroll:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .animate-on-scroll:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .animate-on-scroll:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .animate-on-scroll:nth-child(n+5) {
+        animation-delay: 0.5s;
+    }
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   PERFIL DE USUARIO
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.profile-card, .user-card {
+    border-radius: var(--radius-2xl) !important;
+    overflow: hidden;
+    animation: floatIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.profile-header, .user-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+    color: white;
+    padding: 30px;
+    position: relative;
+}
+
+.avatar {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    background: white;
+    border: 4px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 14px !important;
+    }
+
+    .destination-card,
+    .card {
+        margin-bottom: 16px !important;
+    }
+
+    .hero h1 {
+        font-size: 24px !important;
+    }
+
+    button {
+        padding: 10px 16px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   UTILIDADES GLOBALES
+   ───────────────────────────────────────────────────────────────────────────────── */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.section {
+    padding: 60px var(--space-lg);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-xs {
+    margin-top: var(--space-xs);
+}
+
+.mt-sm {
+    margin-top: var(--space-sm);
+}
+
+.mt-md {
+    margin-top: var(--space-md);
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.mb-xs {
+    margin-bottom: var(--space-xs);
+}
+
+.mb-sm {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+    margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+/* Smooth scrolling behavior */
+html {
+    scroll-behavior: smooth;
+}
