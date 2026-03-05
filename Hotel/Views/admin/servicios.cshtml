@@ -28,28 +28,49 @@
             </div>
 
             <nav class="menu">
-                <p class="menu-label">Módulos</p>
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
+                    Módulos
+                </p>
                 <ul>
-                    <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
-                    <li><a href="habitaciones.html"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
-                    <li><a href="clientes.html"><i class="fas fa-users"></i> <span>Clientes</span></a></li>
-                    <li><a href="reservas.html"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
                     <li>
-                        <a href="servicios.html" class="active"><i class="fas fa-concierge-bell"></i> <span>Servicios Adic.</span></a>
+                        <a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
+                            <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                        </a>
                     </li>
-                    <li><a href="facturacion.html"><i class="fas fa-file-invoice-dollar"></i> <span>Facturación</span></a></li>
+                    <li>
+                        <a href="@Url.Action("Habitaciones", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Habitaciones" ? "active" : "")">
+                            <i class="fas fa-bed"></i> <span>Habitaciones</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Clientes", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Clientes" ? "active" : "")">
+                            <i class="fas fa-user-friends"></i> <span>Huéspedes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Reservas", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reservas" ? "active" : "")">
+                            <i class="fas fa-calendar-alt"></i> <span>Reservas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Servicios", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Servicios" ? "active" : "")">
+                            <i class="fas fa-tools"></i> <span>Servicios</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
-            <div class="sidebar-footer">
-                <div class="user-info">
-                    <div class="avatar">A</div>
+            <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
+                <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                    <div class="avatar" style="width: 40px; height: 40px; background: var(--color-primary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;">A</div>
                     <div class="user-text">
-                        <p class="username">Admin Usuario</p>
-                        <p class="role">Administrador</p>
+                        <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
                     </div>
                 </div>
-                <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></a>
+                <a href="#" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
+                </a>
             </div>
         </aside>
 
