@@ -80,17 +80,21 @@
         </aside>
 
         <main class="main-content">
-            <header class="top-navbar">
+            <header class="top-navbar" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;">
                 <div class="navbar-left">
                     <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                </div>
+
+                <div class="navbar-center" style="text-align: center;">
                     <div class="breadcrumb">
-                        <h1 class="page-title">Catálogo de Servicios Adicionales</h1>
-                        <p class="date" id="current-date">martes, 24 de febrero de 2026</p>
+                        <h1 class="page-title" style="margin: 0; font-size: 1.25rem; font-weight: 700;">Catálogo de Servicios Adicionales</h1>
+                        <p class="date" id="current-date" style="margin: 0; font-size: 0.85rem; opacity: 0.7;">viernes, 6 de marzo de 2026</p>
                     </div>
                 </div>
-                <div class="navbar-right">
+
+                <div class="navbar-right" style="display: flex; justify-content: flex-end;">
                     <div class="icon-actions">
-                        <i class="far fa-bell"></i>
+                        <i class="far fa-bell" style="margin-right: 15px; cursor: pointer;"></i>
                         <div class="avatar-small">A</div>
                     </div>
                 </div>
@@ -181,5 +185,4 @@
     <script src="~/Scripts/adminjs/dashboard.js"></script>
     <script src="~/Scripts/adminjs/servicios.js"></script>
 </body>
-
 </html>
