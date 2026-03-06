@@ -1,4 +1,3 @@
-
 /* ══════════════════════════════════════════════════════════════════
    ESTILOS DE SERVICIOS EXTRA - GRANDSTAY HOTEL
    ══════════════════════════════════════════════════════════════════ */
@@ -40,7 +39,7 @@
 .service-checkbox {
     width: 20px;
     height: 20px;
-    accent-color: #c5a059;
+    accent-color: #10b981;
     cursor: pointer;
 }
 
@@ -58,7 +57,7 @@
 
 .service-price {
     font-size: 0.875rem;
-    color: #c5a059;
+    color: #10b981;
     font-weight: 600;
 }
 
@@ -81,7 +80,7 @@
 
 .itinerary-item-price {
     font-size: 0.75rem;
-    color: #c5a059;
+    color: #10b981;
     margin: 0;
     font-weight: 600;
 }

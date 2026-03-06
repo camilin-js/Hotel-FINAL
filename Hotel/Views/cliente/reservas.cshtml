@@ -14,15 +14,432 @@
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
     <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --dashboard-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --accent-gold: #fbbf24;
+        }
+
+        body {
+            background-color: #f8fafc;
+        }
+
+        /* Dashboard Header */
+        .dashboard-banner {
+            background: linear-gradient(to bottom, #dbeafe 0%, #f8fafc 100%);
+            padding: 5rem 2rem 6rem 2rem;
+            color: var(--gray-900);
+            position: relative;
+            margin-top: 70px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .account-label {
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .dashboard-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-900);
+            letter-spacing: -0.02em;
+        }
+
+        /* Summary Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: -5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .metric-icon-box {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            flex-shrink: 0;
+        }
+
+        .metric-icon-box i {
+            width: 28px;
+            height: 28px;
+        }
+
+        .metric-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-value {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+            margin-bottom: 0.375rem;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        /* Icon Colors */
+        .icon-total { color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+        .icon-pending { color: #3b82f6; background: rgba(59, 130, 246, 0.1); }
+        .icon-completed { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+        .icon-cancelled { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+        /* content main */
+        .main-content {
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: white;
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1.25rem;
+            color: var(--gray-400);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.875rem 1.25rem 0.875rem 3.5rem;
+            border-radius: var(--radius-lg);
+            border: 1.5px solid var(--gray-200);
+            background: var(--gray-50);
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            height: 52px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(11, 95, 165, 0.1);
+        }
+
+        .status-filters {
+            display: flex;
+            gap: 0.625rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-lg);
+            background: white;
+            border: 1.5px solid var(--gray-200);
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2);
+        }
+
+        /* Reservation Cards */
+        .reservation-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .res-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            display: flex;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .res-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .res-img-wrapper {
+            width: 280px;
+            height: 180px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .res-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .res-card:hover .res-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .res-content {
+            flex: 1;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .res-code {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .res-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .res-info-row {
+            display: flex;
+            gap: 2rem;
+            color: var(--gray-600);
+            font-size: 0.9375rem;
+            flex-wrap: wrap;
+        }
+
+        .res-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-weight: 500;
+        }
+
+        .res-info-item i {
+            width: 18px;
+            height: 18px;
+            color: var(--gray-400);
+        }
+
+        .res-info-item.highlight {
+            color: var(--primary);
+        }
+
+        .res-info-item.highlight i {
+            color: var(--primary);
+        }
+
+        .res-status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            margin-left: auto;
+            margin-top: 0.5rem;
+        }
+
+        .badge-confirmada { background: #ecfdf5; color: #059669; }
+        .badge-pendiente { background: #fffbeb; color: #d97706; }
+        .badge-completada { background: #eff6ff; color: #2563eb; }
+        .badge-cancelada { background: #fef2f2; color: #dc2626; }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Empty State */
+        .empty-reservas {
+            display: none;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: white;
+            border-radius: var(--radius-xl);
+            border: 2px dashed var(--gray-200);
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .empty-reservas i {
+            width: 64px;
+            height: 64px;
+            color: var(--gray-300);
+        }
+
+        .empty-reservas h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin: 0;
+        }
+
+        .empty-reservas p {
+            color: var(--gray-500);
+            max-width: 400px;
+            margin: 0;
+        }
+
+        .res-actions {
+            margin-top: auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-res-action {
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-700);
+        }
+
+        .btn-res-action:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .btn-res-action.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .btn-res-action.primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2);
+        }
+
+        @@media (max-width: 900px) {
+            .res-card {
+                flex-direction: column;
+            }
+            .res-img-wrapper {
+                width: 100%;
+                height: 220px;
+            }
+            .res-status-badge {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                margin: 0;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .dashboard-title { font-size: 2rem; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .filter-row { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: none; }
+            .status-filters { justify-content: center; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
     <nav class="navbar" id="main-navbar">
         <div class="nav-left">
             <div class="logo">
@@ -35,140 +452,378 @@
             <a href="@Url.Action("habitaciones", "Home")" class="nav-link" id="nav-inicio">
                 <i data-lucide="home"></i> Inicio
             </a>
-            <a href="@Url.Action("habitaciones", "Home")#rooms-section" class="nav-link" id="nav-rooms">
-                <i data-lucide="door-open"></i> Habitaciones
-            </a>
-            <a href="#" class="nav-link active">
+            
+            <a href="@Url.Action("reservas", "Home")" class="nav-link active" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
         </div>
 
         <div class="nav-right">
+
+            <!-- Chat IA -->
+            <div class="nav-icon-wrapper">
+                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                    <i data-lucide="bot"></i>
+                </button>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="nav-icon-wrapper" id="btn-notificaciones">
+                <button class="icon-btn notification" aria-label="Notificaciones">
+                    <i data-lucide="bell"></i>
+                    <span class="dot"></span>
+                </button>
+                <div class="dropdown notif-dropdown" id="notif-dropdown">
+                    <p class="dropdown-title">Notificaciones</p>
+                    <div class="notif-item unread">
+                        <i data-lucide="tag"></i>
+                        <div>
+                            <p>Nueva oferta en Suite Presidencial!</p>
+                            <span>Hace 5 min</span>
+                        </div>
+                    </div>
+                    <div class="notif-item unread">
+                        <i data-lucide="tag"></i>
+                        <div>
+                            <p>Tu reserva fue confirmada</p>
+                            <span>Hace 1 hora</span>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <i data-lucide="star"></i>
+                        <div>
+                            <p>Califícanos tu experiencia</p>
+                            <span>Ayer</span>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-footer">Ver todas</a>
+                </div>
+            </div>
+
             <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
                 <button class="icon-btn avatar-btn" aria-label="Perfil">
-                    <span class="avatar-initials">RG</span>
+                    <span class="avatar-initials">MG</span>
                 </button>
                 <div class="dropdown perfil-dropdown" id="perfil-dropdown">
                     <div class="perfil-header">
-                        <div class="avatar-lg">RG</div>
+                        <div class="avatar-lg">MG</div>
                         <div>
-                            <p class="perfil-name">Ronald Garcia</p>
-                            <p class="perfil-email">ronald@email.com</p>
+                            <p class="perfil-name">María García</p>
+                            <p class="perfil-email">maria.garcia@email.com</p>
                         </div>
                     </div>
-                    <a href="#" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="@Url.Action("perfil", "Home")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuracion</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
                     <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
-                        <i data-lucide="log-out"></i> Cerrar Sesion
+                        <i data-lucide="log-out"></i> Cerrar Sesión
                     </a>
                 </div>
             </div>
         </div>
 
-        <button class="hamburger" id="hamburger" aria-label="Menu">
+        <!-- Hamburger mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Menú">
             <i data-lucide="menu"></i>
         </button>
     </nav>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="reservas-container">
-        <div class="reservas-header">
-            <h1><i data-lucide="calendar-check"></i> Mis Reservas</h1>
-            <p>Historial de tus reservas en Hotelapp</p>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="@Url.Action("habitaciones", "Home")" class="mobile-link">Inicio</a>
+        <a href="@Url.Action("reservas", "Home")" class="mobile-link active">Mis reservas</a>
+        <hr>
+        <a href="@Url.Action("perfil", "Home")" class="mobile-link">Mi Perfil</a>
+        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
+    </div>
+
+    <!-- DASHBOARD BANNER -->
+    <header class="dashboard-banner">
+        <div class="dashboard-container">
+            <span class="account-label">Tu Cuenta</span>
+            <h1 class="dashboard-title">Mis Reservaciones</h1>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon-box icon-total">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-value">4</span>
+                        <span class="metric-label">Total Reservas</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon-box icon-pending">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-value">2</span>
+                        <span class="metric-label">Próximas Stays</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon-box icon-completed">
+                        <i data-lucide="check-square"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-value">1</span>
+                        <span class="metric-label">Completadas</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon-box icon-cancelled">
+                        <i data-lucide="x-circle"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-value">1</span>
+                        <span class="metric-label">Canceladas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Search and Filters -->
+        <div class="filter-row">
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Buscar por habitación o código de reserva...">
+            </div>
+            <div class="status-filters">
+                <button class="filter-pill active">Todas</button>
+                <button class="filter-pill">Confirmada</button>
+                <button class="filter-pill">Pendiente</button>
+                <button class="filter-pill">Finalizada</button>
+                <button class="filter-pill">Cancelada</button>
+            </div>
         </div>
 
-        <!-- Reservas Activas -->
-        <section class="reservas-section">
-            <h2>Reservas Activas</h2>
-            <div class="reserva-card active">
-                <div class="reserva-image">
-                    <img src="/hotel_presidential_suite_1772641850467.png" alt="Suite Presidencial">
+        <!-- Reservation List -->
+        <div class="reservation-list" id="reservation-list">
+            
+            <!-- Reservation 1 -->
+            <article class="res-card" data-status="Confirmada">
+                <div class="res-img-wrapper">
+                    <img src="/hotel_presidential_suite_1772641850467.png" alt="Habitación Deluxe">
                 </div>
-                <div class="reserva-info">
-                    <span class="reserva-badge active">Confirmada</span>
-                    <h3>Suite Presidencial</h3>
-                    <p class="reserva-codigo">Codigo: #RES-2026-001</p>
-                    <div class="reserva-detalles">
-                        <span><i data-lucide="calendar"></i> Check-in: 15 Mar 2026</span>
-                        <span><i data-lucide="calendar"></i> Check-out: 18 Mar 2026</span>
-                        <span><i data-lucide="users"></i> 2 huespedes</span>
-                        <span><i data-lucide="bed"></i> 3 noches</span>
+                <div class="res-content">
+                    <div class="res-header">
+                        <span class="res-code">Reserva #HP-2024-001</span>
+                        <h2 class="res-title">Habitación Deluxe Ejecutiva</h2>
                     </div>
-                    <p class="reserva-total">Total: $2,550 USD</p>
+                    <div class="res-info-row">
+                        <div class="res-info-item">
+                            <i data-lucide="calendar"></i>
+                            <span>15 Mar - 18 Mar, 2026</span>
+                        </div>
+                        <div class="res-info-item">
+                            <i data-lucide="users"></i>
+                            <span>2 Adultos</span>
+                        </div>
+                        <div class="res-info-item highlight">
+                            <i data-lucide="moon"></i>
+                            <span>3 Noches</span>
+                        </div>
+                    </div>
+                    <div class="res-status-badge badge-confirmada">
+                        <span class="badge-dot"></span>
+                        Confirmada
+                    </div>
+                    <div class="res-actions">
+                        <button class="btn-res-action">Ver Detalles</button>
+                        <button class="btn-res-action primary">Gestionar Reserva</button>
+                    </div>
                 </div>
-                <div class="reserva-acciones">
-                    <a href="@Url.Action("detalle", "Home")" class="btn-reserva">Ver Detalle</a>
-                    <a href="@Url.Action("factura", "Home")" class="btn-reserva secondary">Ver Factura</a>
-                </div>
-            </div>
+            </article>
 
-            <div class="reserva-card active">
-                <div class="reserva-image">
+            <!-- Reservation 2 -->
+            <article class="res-card" data-status="Confirmada">
+                <div class="res-img-wrapper">
                     <img src="/hotel_junior_suite_1772641868771.png" alt="Junior Suite">
                 </div>
-                <div class="reserva-info">
-                    <span class="reserva-badge active">Confirmada</span>
-                    <h3>Junior Suite Deluxe</h3>
-                    <p class="reserva-codigo">Codigo: #RES-2026-002</p>
-                    <div class="reserva-detalles">
-                        <span><i data-lucide="calendar"></i> Check-in: 22 Mar 2026</span>
-                        <span><i data-lucide="calendar"></i> Check-out: 25 Mar 2026</span>
-                        <span><i data-lucide="users"></i> 2 huespedes</span>
-                        <span><i data-lucide="bed"></i> 3 noches</span>
+                <div class="res-content">
+                    <div class="res-header">
+                        <span class="res-code">Reserva #JS-2024-002</span>
+                        <h2 class="res-title">Junior Suite Deluxe Vista Mar</h2>
                     </div>
-                    <p class="reserva-total">Total: $1,260 USD</p>
+                    <div class="res-info-row">
+                        <div class="res-info-item">
+                            <i data-lucide="calendar"></i>
+                            <span>22 Mar - 25 Mar, 2026</span>
+                        </div>
+                        <div class="res-info-item">
+                            <i data-lucide="users"></i>
+                            <span>2 Adultos</span>
+                        </div>
+                        <div class="res-info-item highlight">
+                            <i data-lucide="moon"></i>
+                            <span>3 Noches</span>
+                        </div>
+                    </div>
+                    <div class="res-status-badge badge-confirmada">
+                        <span class="badge-dot"></span>
+                        Confirmada
+                    </div>
+                    <div class="res-actions">
+                        <button class="btn-res-action">Ver Detalles</button>
+                        <button class="btn-res-action primary">Gestionar Reserva</button>
+                    </div>
                 </div>
-                <div class="reserva-acciones">
-                    <a href="@Url.Action("detalle", "Home")" class="btn-reserva">Ver Detalle</a>
-                    <button class="btn-reserva secondary">Cancelar</button>
-                </div>
-            </div>
-        </section>
+            </article>
 
-        <!-- Reservas Pasadas -->
-        <section class="reservas-section">
-            <h2>Reservas Pasadas</h2>
-            <div class="reserva-card past">
-                <div class="reserva-image">
-                    <img src="/hotel_standard_double_1772641887020.png" alt="Doble Estandar">
+            <!-- Reservation 3 (Completada/Finalizada) -->
+            <article class="res-card" data-status="Finalizada">
+                <div class="res-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="Habitación Estándar">
                 </div>
-                <div class="reserva-info">
-                    <span class="reserva-badge past">Completada</span>
-                    <h3>Doble Estandar</h3>
-                    <p class="reserva-codigo">Codigo: #RES-2026-000</p>
-                    <div class="reserva-detalles">
-                        <span><i data-lucide="calendar"></i> 10 Feb 2026</span>
-                        <span><i data-lucide="bed"></i> 2 noches</span>
+                <div class="res-content">
+                    <div class="res-header">
+                        <span class="res-code">Reserva #DR-2024-003</span>
+                        <h2 class="res-title">Habitación Doble Superior</h2>
                     </div>
-                    <p class="reserva-total">Total: $360 USD</p>
+                    <div class="res-info-row">
+                        <div class="res-info-item">
+                            <i data-lucide="calendar"></i>
+                            <span>01 Feb - 04 Feb, 2026</span>
+                        </div>
+                        <div class="res-info-item">
+                            <i data-lucide="users"></i>
+                            <span>2 Adultos</span>
+                        </div>
+                        <div class="res-info-item highlight">
+                            <i data-lucide="moon"></i>
+                            <span>3 Noches</span>
+                        </div>
+                    </div>
+                    <div class="res-status-badge badge-completada">
+                        <span class="badge-dot"></span>
+                        Completada
+                    </div>
+                    <div class="res-actions">
+                        <button class="btn-res-action">Ver Factura</button>
+                        <button class="btn-res-action">Volver a Reservar</button>
+                    </div>
                 </div>
-                <div class="reserva-acciones">
-                    <button class="btn-reserva secondary">Reservar de Nuevo</button>
-                </div>
-            </div>
-        </section>
+            </article>
+
+        </div>
+
+        <!-- No Results State -->
+        <div class="empty-reservas" id="empty-reservas">
+            <i data-lucide="calendar-x"></i>
+            <h3>No se encontraron reservas</h3>
+            <p>No hay reservaciones que coincidan con los filtros seleccionados o la búsqueda actual. Intenta con otros términos.</p>
+            <button class="btn-res-action primary" id="clear-filters">Ver todas las reservas</button>
+        </div>
     </main>
 
-    <!-- FOOTER -->
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
     <footer class="site-footer">
         <div class="footer-container">
+
+            <!-- Columna: Marca -->
             <div class="footer-col brand-col">
                 <div class="footer-logo">
                     <div class="logo-icon">H</div>
                     <span class="logo-text">Hotelapp</span>
                 </div>
                 <p class="footer-desc">
-                    Hospitalidad de lujo con tecnologia de vanguardia.
+                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
+                    perfecta con nuestro sistema inteligente de gestión de habitaciones.
                 </p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Columna: Habitaciones -->
+            <div class="footer-col">
+                <h4>Nuestras Habitaciones</h4>
+                <ul class="footer-links">
+                    <li><a href="#">👑 Suites Presidenciales</a></li>
+                    <li><a href="#">✨ Junior Suites Deluxe</a></li>
+                    <li><a href="#">🛌 Habitaciones Dobles</a></li>
+                    <li><a href="#">👤 Habitaciones Individuales</a></li>
+                    <li><a href="#">👨‍👩‍👧‍👦 Family Rooms</a></li>
+                    <li><a href="#">♿ Acceso Accesible</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna: Plataforma -->
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i data-lucide="info"></i> Sobre Nosotros</a></li>
+                    <li><a href="#"><i data-lucide="star"></i> Cómo funciona</a></li>
+                    <li><a href="#"><i data-lucide="shield"></i> Política de privacidad</a></li>
+                    <li><a href="#"><i data-lucide="file-text"></i> Términos y condiciones</a></li>
+                    <li><a href="#"><i data-lucide="help-circle"></i> Centro de ayuda</a></li>
+                    <li><a href="#"><i data-lucide="briefcase"></i> Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna: Contacto -->
+            <div class="footer-col contact-col">
+                <h4>Contacto</h4>
+                <ul class="footer-contact">
+                    <li><i data-lucide="mail"></i><span>soporte@turismoapp.com</span></li>
+                    <li><i data-lucide="phone"></i><span>+51 900 000 123</span></li>
+                    <li><i data-lucide="map-pin"></i><span>Lima, Perú</span></li>
+                    <li><i data-lucide="clock"></i><span>Lun–Vie: 9am – 6pm</span></li>
+                </ul>
+                <div class="newsletter">
+                    <p>Suscríbete a nuestras ofertas:</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="tu@email.com" id="newsletter-email">
+                        <button id="newsletter-btn"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /footer-container -->
+
+        <div class="footer-bottom">
+            <p>© 2026 Hotelapp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Mapa del sitio</a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Hotelapp. Todos los derechos reservados.</p>
-        </div>
     </footer>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i data-lucide="bot"></i>
+                <span>Asistente Virtual</span>
+            </div>
+            <button class="chat-close" id="chat-close" aria-label="Cerrar chat">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message bot">
+                <div class="msg-text">Hola! Soy tu asistente virtual de Hotelapp. Como puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+            <button id="chat-send" aria-label="Enviar mensaje">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </div>
 
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script>
@@ -176,8 +831,64 @@
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
+
+            // Filtering Logic
+            const searchInput = document.querySelector('.search-box input');
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const resCards = document.querySelectorAll('.res-card');
+            const emptyState = document.getElementById('empty-reservas');
+            const resList = document.getElementById('reservation-list');
+            const clearFiltersBtn = document.getElementById('clear-filters');
+
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-pill.active').textContent.trim();
+                let visibleCount = 0;
+
+                resCards.forEach(card => {
+                    const title = card.querySelector('.res-title').textContent.toLowerCase();
+                    const code = card.querySelector('.res-code').textContent.toLowerCase();
+                    const status = card.getAttribute('data-status');
+
+                    const matchesSearch = title.includes(searchTerm) || code.includes(searchTerm);
+                    const matchesFilter = activeFilter === 'Todas' || status === activeFilter;
+
+                    if (matchesSearch && matchesFilter) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    resList.style.display = 'none';
+                    emptyState.style.display = 'flex';
+                } else {
+                    resList.style.display = 'grid';
+                    emptyState.style.display = 'none';
+                }
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    applyFilters();
+                });
+            });
+
+            clearFiltersBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                filterPills.forEach(p => p.classList.remove('active'));
+                filterPills[0].classList.add('active');
+                applyFilters();
+            });
         });
     </script>
 </body>
 
 </html>
+

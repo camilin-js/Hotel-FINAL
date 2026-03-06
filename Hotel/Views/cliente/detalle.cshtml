@@ -34,21 +34,25 @@
         </div>
 
         <div class="nav-center">
-            <a href="habitaciones" class="nav-link" id="nav-inicio">
+            <a href="@Url.Action("habitaciones", "Home")" class="nav-link" id="nav-inicio">
                 <i data-lucide="home"></i> Inicio
             </a>
-            <a href="habitaciones#rooms-section" class="nav-link" id="nav-rooms">
-                <i data-lucide="door-open"></i> Nuestras Habitaciones
-            </a>
-            <a href="#" class="nav-link" id="nav-ofertas">
-                <i data-lucide="tag"></i> Ofertas
-            </a>
+            
+            
             <a href="@Url.Action("reservas", "Home")" class="nav-link" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
         </div>
 
         <div class="nav-right">
+
+            <!-- Chat IA -->
+            <div class="nav-icon-wrapper">
+                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                    <i data-lucide="bot"></i>
+                </button>
+            </div>
+
             <!-- Notificaciones -->
             <div class="nav-icon-wrapper" id="btn-notificaciones">
                 <button class="icon-btn notification" aria-label="Notificaciones">
@@ -58,9 +62,9 @@
                 <div class="dropdown notif-dropdown" id="notif-dropdown">
                     <p class="dropdown-title">Notificaciones</p>
                     <div class="notif-item unread">
-                        <i data-lucide="map-pin"></i>
+                        <i data-lucide="tag"></i>
                         <div>
-                            <p>&iexcl;Nueva oferta en Suite Deluxe!</p>
+                            <p>Nueva oferta en Suite Presidencial!</p>
                             <span>Hace 5 min</span>
                         </div>
                     </div>
@@ -71,36 +75,45 @@
                             <span>Hace 1 hora</span>
                         </div>
                     </div>
+                    <div class="notif-item">
+                        <i data-lucide="star"></i>
+                        <div>
+                            <p>Califícanos tu experiencia</p>
+                            <span>Ayer</span>
+                        </div>
+                    </div>
                     <a href="#" class="dropdown-footer">Ver todas</a>
                 </div>
             </div>
 
+          
+
             <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
                 <button class="icon-btn avatar-btn" aria-label="Perfil">
-                    <span class="avatar-initials">RG</span>
+                    <span class="avatar-initials">MG</span>
                 </button>
                 <div class="dropdown perfil-dropdown" id="perfil-dropdown">
                     <div class="perfil-header">
-                        <div class="avatar-lg">RG</div>
+                        <div class="avatar-lg">MG</div>
                         <div>
-                            <p class="perfil-name">Ronald Garc&iacute;a</p>
-                            <p class="perfil-email">ronald@email.com</p>
+                            <p class="perfil-name">María García</p>
+                            <p class="perfil-email">maria.garcia@email.com</p>
                         </div>
                     </div>
-                    <a href="#" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="@Url.Action("perfil", "Home")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuraci&oacute;n</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
                     <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
-                        <i data-lucide="log-out"></i> Cerrar Sesi&oacute;n
+                        <i data-lucide="log-out"></i> Cerrar Sesión
                     </a>
                 </div>
             </div>
         </div>
 
         <!-- Hamburger mobile -->
-        <button class="hamburger" id="hamburger" aria-label="Men&uacute;">
+        <button class="hamburger" id="hamburger" aria-label="Menú">
             <i data-lucide="menu"></i>
         </button>
     </nav>
@@ -108,11 +121,9 @@
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu">
         <a href="@Url.Action("habitaciones", "Home")" class="mobile-link">Inicio</a>
-        <a href="@Url.Action("habitaciones", "Home")#rooms-section" class="mobile-link">Habitaciones</a>
-        <a href="#" class="mobile-link">Recomendaciones</a>
-        <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis Reservas</a>
+        <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis reservas</a>
         <hr>
-        <a href="#" class="mobile-link">Mi Perfil</a>
+        <a href="@Url.Action("perfil", "Home")" class="mobile-link">Mi Perfil</a>
         <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 
@@ -293,6 +304,7 @@
     <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
     <footer class="site-footer">
         <div class="footer-container">
+
             <!-- Columna: Marca -->
             <div class="footer-col brand-col">
                 <div class="footer-logo">
@@ -300,27 +312,27 @@
                     <span class="logo-text">Hotelapp</span>
                 </div>
                 <p class="footer-desc">
-                    Tu plataforma de confianza para vivir experiencias &uacute;nicas con el m&aacute;ximo confort
-                    y recomendaciones personalizadas.
+                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
+                    perfecta con nuestro sistema inteligente de gestión de habitaciones.
                 </p>
                 <div class="social-links">
                     <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
                     <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
                     <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
-                    <a href="#" class="social-btn" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
                 </div>
             </div>
 
-            <!-- Columna: Habitaciones -->
+            <!-- Columna: Destinos -->
             <div class="footer-col">
-                <h4>Habitaciones</h4>
+                <h4>Nuestras Habitaciones</h4>
                 <ul class="footer-links">
-                    <li><a href="#">&#127968; Suite Presidencial</a></li>
-                    <li><a href="#">&#127745; Habitaci&oacute;n Deluxe</a></li>
-                    <li><a href="#">&#129332; Junior Suite</a></li>
-                    <li><a href="#">&#127968; Habitaci&oacute;n Doble</a></li>
-                    <li><a href="#">&#127968; Habitaci&oacute;n Individual</a></li>
-                    <li><a href="#">&#127970; Penthouse</a></li>
+                    <li><a href="#">👑 Suites Presidenciales</a></li>
+                    <li><a href="#">✨ Junior Suites Deluxe</a></li>
+                    <li><a href="#">🛌 Habitaciones Dobles</a></li>
+                    <li><a href="#">👤 Habitaciones Individuales</a></li>
+                    <li><a href="#">👨‍👩‍👧‍👦 Family Rooms</a></li>
+                    <li><a href="#">♿ Acceso Accesible</a></li>
                 </ul>
             </div>
 
@@ -329,9 +341,9 @@
                 <h4>Plataforma</h4>
                 <ul class="footer-links">
                     <li><a href="#"><i data-lucide="info"></i> Sobre Nosotros</a></li>
-                    <li><a href="#"><i data-lucide="star"></i> C&oacute;mo funciona</a></li>
-                    <li><a href="#"><i data-lucide="shield"></i> Pol&iacute;tica de privacidad</a></li>
-                    <li><a href="#"><i data-lucide="file-text"></i> T&eacute;rminos y condiciones</a></li>
+                    <li><a href="#"><i data-lucide="star"></i> Cómo funciona</a></li>
+                    <li><a href="#"><i data-lucide="shield"></i> Política de privacidad</a></li>
+                    <li><a href="#"><i data-lucide="file-text"></i> Términos y condiciones</a></li>
                     <li><a href="#"><i data-lucide="help-circle"></i> Centro de ayuda</a></li>
                     <li><a href="#"><i data-lucide="briefcase"></i> Trabaja con nosotros</a></li>
                 </ul>
@@ -341,13 +353,13 @@
             <div class="footer-col contact-col">
                 <h4>Contacto</h4>
                 <ul class="footer-contact">
-                    <li><i data-lucide="mail"></i><span>soporte@hotelapp.com</span></li>
-                    <li><i data-lucide="phone"></i><span>+57 (1) 234-5678</span></li>
-                    <li><i data-lucide="map-pin"></i><span>Bogot&aacute;, Colombia</span></li>
-                    <li><i data-lucide="clock"></i><span>Lun&ndash;Vie: 9am &ndash; 6pm</span></li>
+                    <li><i data-lucide="mail"></i><span>soporte@turismoapp.com</span></li>
+                    <li><i data-lucide="phone"></i><span>+51 900 000 123</span></li>
+                    <li><i data-lucide="map-pin"></i><span>Lima, Perú</span></li>
+                    <li><i data-lucide="clock"></i><span>Lun–Vie: 9am – 6pm</span></li>
                 </ul>
                 <div class="newsletter">
-                    <p>Suscr&iacute;bete a nuestras ofertas:</p>
+                    <p>Suscríbete a nuestras ofertas:</p>
                     <div class="newsletter-form">
                         <input type="email" placeholder="tu@email.com" id="newsletter-email">
                         <button id="newsletter-btn"><i data-lucide="send"></i></button>
@@ -358,7 +370,7 @@
         </div><!-- /footer-container -->
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Hotelapp. Todos los derechos reservados. Hecho con &#10084;&#65039; para viajeros del mundo.</p>
+            <p>© 2026 Hotelapp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
             <div class="footer-bottom-links">
                 <a href="#">Privacidad</a>
                 <a href="#">Cookies</a>
@@ -482,6 +494,31 @@
         </div>
     </div>
 
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i data-lucide="bot"></i>
+                <span>Asistente Virtual</span>
+            </div>
+            <button class="chat-close" id="chat-close" aria-label="Cerrar chat">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message bot">
+                <div class="msg-text">Hola! Soy tu asistente virtual de Hotelapp. Como puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+            <button id="chat-send" aria-label="Enviar mensaje">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
 </body>
 
 </html>

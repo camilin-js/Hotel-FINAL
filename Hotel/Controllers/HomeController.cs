@@ -72,6 +72,14 @@ namespace Hotel.Controllers
         {
             return View("~/Views/cliente/chatbot.cshtml");
         }
+
+        // Mi Perfil
+        public ActionResult perfil()
+        {
+            return View("~/Views/cliente/perfil.cshtml");
+        }
+
+
         public ActionResult PageNotFound()
         {
             return View("Error404");

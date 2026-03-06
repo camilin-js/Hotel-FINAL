@@ -380,7 +380,7 @@ document.addEventListener('DOMContentLoaded', function() {
         loadMoreBtn.addEventListener('click', function() {
             this.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Cargando...';
             setTimeout(() => {
-                this.innerHTML = '<i data-lucide="refresh-cw"></i> Cargar más destinos';
+                this.innerHTML = '<i data-lucide="refresh-cw"></i> Cargar más habitaciones';
                 initLucide();
             }, 1000);
         });
