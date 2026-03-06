@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestiona tu perfil en Hotelapp. Personaliza tus preferencias y mantén tu cuenta segura.">
+    <title>Mi Perfil – Hotelapp</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="~/Content/clientecss/perfil.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <span class="logo-text">Hotelapp</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <a href="@Url.Action("habitaciones", "Home")" class="nav-link" id="nav-inicio">
+                <i data-lucide="home"></i> Inicio
+            </a>
+            <a href="@Url.Action("reservas", "Home")" class="nav-link" id="nav-mis-reservas">
+                <i data-lucide="calendar"></i> Mis Reservas
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <!-- Chat IA -->
+            <div class="nav-icon-wrapper">
+                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                    <i data-lucide="bot"></i>
+                </button>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="nav-icon-wrapper" id="btn-notificaciones">
+                <button class="icon-btn notification" aria-label="Notificaciones">
+                    <i data-lucide="bell"></i>
+                    <span class="dot"></span>
+                </button>
+                <div class="dropdown notif-dropdown" id="notif-dropdown">
+                    <p class="dropdown-title">Notificaciones</p>
+                    <div class="notif-item unread">
+                        <i data-lucide="tag"></i>
+                        <div>
+                            <p>Nueva oferta en Suite Presidencial!</p>
+                            <span>Hace 5 min</span>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-footer">Ver todas</a>
+                </div>
+            </div>
+
+            <!-- Perfil -->
+            <div class="nav-icon-wrapper" id="btn-perfil">
+                <button class="icon-btn avatar-btn" aria-label="Perfil">
+                    <span class="avatar-initials">MG</span>
+                </button>
+                <div class="dropdown perfil-dropdown" id="perfil-dropdown">
+                    <div class="perfil-header">
+                        <div class="avatar-lg">MG</div>
+                        <div>
+                            <p class="perfil-name">María García</p>
+                            <p class="perfil-email">maria.garcia@email.com</p>
+                        </div>
+                    </div>
+                    <a href="@Url.Action("perfil", "Home")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+                    <hr class="dropdown-divider">
+                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                        <i data-lucide="log-out"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="@Url.Action("habitaciones", "Home")" class="mobile-link">Inicio</a>
+        <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis reservas</a>
+        <hr>
+        <a href="@Url.Action("perfil", "Home")" class="mobile-link active">Mi Perfil</a>
+        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
+    </div>
+
+    <!-- ═══════════════════════════ PERFIL CONTENT ═══════════════════════════ -->
+    <main class="perfil-container">
+        <div class="perfil-title-group">
+            <h1>Mi Perfil</h1>
+            <p>Gestiona tu información personal y preferencias de viaje</p>
+        </div>
+
+        <!-- Perfil Header Card -->
+        <div class="perfil-card-header">
+            <div class="perfil-card-info">
+                <div class="perfil-avatar-wrapper">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=256&q=80" alt="Avatar" class="perfil-avatar">
+                </div>
+                <div class="perfil-main-data">
+                    <h2>María García</h2>
+                    <p>maria.garcia@email.com</p>
+                    <span class="perfil-badge">Playa</span>
+                </div>
+            </div>
+            <button class="btn-edit-profile">
+                <i data-lucide="edit-3"></i> Editar perfil
+            </button>
+        </div>
+
+        <!-- Información Personal -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <i data-lucide="user"></i>
+                <h3>Información Personal</h3>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="user"></i>
+                        <input type="text" value="María García" placeholder="Nombre completo">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="mail"></i>
+                        <input type="email" value="maria.garcia@email.com" placeholder="Correo electrónico">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preferencias -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <i data-lucide="heart"></i>
+                <h3>Preferencias</h3>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Idioma</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="languages"></i>
+                        <select>
+                            <option selected>Español</option>
+                            <option>English</option>
+                            <option>Português</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Moneda</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="banknote"></i>
+                        <select>
+                            <option selected>USD - Dólar estadounidense</option>
+                            <option>EUR - Euro</option>
+                            <option>COP - Peso Colombiano</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Presupuesto preferido</label>
+                    <div class="input-with-icon">
+                        <i data-lucide="wallet"></i>
+                        <select>
+                            <option>Económico ($0 - $1000)</option>
+                            <option selected>Medio ($1000 - $2000)</option>
+                            <option>Premium (+ $2000)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Intereses (selecciona tus favoritos)</label>
+                    <div class="interest-tags">
+                        <input type="checkbox" id="tag-playa" class="tag-checkbox" checked>
+                        <label for="tag-playa" class="tag-label">Playa</label>
+
+                        <input type="checkbox" id="tag-montana" class="tag-checkbox">
+                        <label for="tag-montana" class="tag-label">Montaña</label>
+
+                        <input type="checkbox" id="tag-ciudad" class="tag-checkbox">
+                        <label for="tag-ciudad" class="tag-label">Ciudad</label>
+
+                        <input type="checkbox" id="tag-aventura" class="tag-checkbox">
+                        <label for="tag-aventura" class="tag-label">Aventura</label>
+
+                        <input type="checkbox" id="tag-relax" class="tag-checkbox">
+                        <label for="tag-relax" class="tag-label">Relax</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seguridad y Privacidad -->
+        <section class="perfil-section">
+            <div class="section-header">
+                <i data-lucide="shield"></i>
+                <h3>Seguridad y Privacidad</h3>
+            </div>
+            
+            <!-- OAuth -->
+            <div class="security-item">
+                <div class="security-icon">
+                    <i data-lucide="globe"></i>
+                </div>
+                <div class="security-content">
+                    <h4>Autenticación OAuth 2.0</h4>
+                    <p>Tu cuenta está protegida con autenticación segura. Los tokens se almacenan de forma segura.</p>
+                    <button class="btn-action-outline">Cambiar contraseña</button>
+                </div>
+            </div>
+
+            <!-- Datos de pago -->
+            <div class="security-item">
+                <div class="security-icon">
+                    <i data-lucide="credit-card"></i>
+                </div>
+                <div class="security-content">
+                    <h4>Datos de Pago</h4>
+                    <p>No almacenamos información de tarjetas de crédito. Todas las transacciones son procesadas de forma segura.</p>
+                </div>
+            </div>
+
+            <!-- Eliminar cuenta -->
+            <div class="security-item danger">
+                <div class="security-icon">
+                    <i data-lucide="trash-2"></i>
+                </div>
+                <div class="security-content">
+                    <h4>Eliminar Cuenta y Datos</h4>
+                    <p>Elimina permanentemente tu cuenta y todos los datos asociados de forma segura.</p>
+                    <button class="btn-action-danger">Eliminar todos mis datos</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <div class="logo-icon">H</div>
+                    <span class="logo-text">Hotelapp</span>
+                </div>
+                <p class="footer-desc">
+                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
+                    perfecta con nuestro sistema inteligente de gestión de habitaciones.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Nuestras Habitaciones</h4>
+                <ul class="footer-links">
+                    <li><a href="#">👑 Suites Presidenciales</a></li>
+                    <li><a href="#">✨ Junior Suites Deluxe</a></li>
+                    <li><a href="#">🛌 Habitaciones Dobles</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Centro de ayuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>Contacto</h4>
+                <ul class="footer-contact">
+                    <li><i data-lucide="mail"></i><span>soporte@turismoapp.com</span></li>
+                    <li><i data-lucide="phone"></i><span>+51 900 000 123</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Hotelapp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i data-lucide="bot"></i>
+                <span>Asistente Virtual</span>
+            </div>
+            <button class="chat-close" id="chat-close" aria-label="Cerrar chat">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message bot">
+                <div class="msg-text">Hola! Soy tu asistente virtual de Hotelapp. Como puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+            <button id="chat-send" aria-label="Enviar mensaje">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="~/Scripts/clientejs/cliente.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>
