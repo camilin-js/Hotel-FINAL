@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e7fed402a123482c9700f8563c9c5bc5" Name="Diagram1">
+        <EntityTypeShape EntityType="HOTEL0Model.ChatLogs" Width="1.5" PointX="5.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Conversaciones" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Factura" Width="1.5" PointX="7.5" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Habitacion" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Recuperacion" Width="1.5" PointX="3" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Reserva" Width="1.5" PointX="5.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Reserva_Servicio" Width="1.5" PointX="7.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Servicio" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HOTEL0Model.Usuario" Width="1.5" PointX="0.75" PointY="7" IsExpanded="true" />
+        <AssociationConnector Association="HOTEL0Model.FK_ChatLogs_Conversaciones" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Conversaciones_Usuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Factura_Reserva" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Habitacion_Admin" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Reserva_Habitacion" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Recuperacion_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_Reserva_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_RS_Reserva" ManuallyRouted="false" />
+        <AssociationConnector Association="HOTEL0Model.FK_RS_Servicio" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
