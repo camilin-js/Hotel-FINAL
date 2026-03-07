@@ -39,47 +39,6 @@ namespace Hotel.Controllers
             return View(); // Esto buscará Views/Home/cambio_contrasena.cshtml
         }
 
-        public ActionResult habitaciones()
-        {
-            return View("~/Views/cliente/habitaciones.cshtml");
-        }
-
-        public ActionResult detalle()
-        {
-            return View("~/Views/cliente/detalle.cshtml");
-        }
-
-        // Proceso de pago
-        public ActionResult pago()
-        {
-            return View("~/Views/cliente/pago.cshtml");
-        }
-
-        // Factura despues del pago
-        public ActionResult factura()
-        {
-            return View("~/Views/cliente/factura.cshtml");
-        }
-
-        // Mis Reservas
-        public ActionResult reservas()
-        {
-            return View("~/Views/cliente/reservas.cshtml");
-        }
-
-        // Chatbot IA
-        public ActionResult chatbot()
-        {
-            return View("~/Views/cliente/chatbot.cshtml");
-        }
-
-        // Mi Perfil
-        public ActionResult perfil()
-        {
-            return View("~/Views/cliente/perfil.cshtml");
-        }
-
-
         public ActionResult PageNotFound()
         {
             return View("Error404");

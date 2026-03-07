@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     showConfirmButton: false,
                     timerProgressBar: true
                 }).then(() => {
-                    window.location.href = '/Dashboard/Index';
+                    window.location.href = '/cliente/detalle';
                 });
             } else {
                 // Manejo de errores basado en el código HTTP del controlador

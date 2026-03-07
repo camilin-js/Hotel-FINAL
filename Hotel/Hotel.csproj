@@ -140,6 +140,7 @@
     <Compile Include="ChatLogs.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\Recuperacion.cs" />
     <Compile Include="Controllers\UsuariosController.cs" />
     <Compile Include="Conversaciones.cs">
       <DependentUpon>Model1.tt</DependentUpon>
