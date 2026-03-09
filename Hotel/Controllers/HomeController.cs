@@ -36,7 +36,12 @@ namespace Hotel.Controllers
         // Acción para Cambio de Contraseña
         public ActionResult Cambio_Contrasena()
         {
-            return View(); // Esto buscará Views/Home/cambio_contrasena.cshtml
+            // Si no hay token en sesión, el usuario intentó acceder directamente a la URL
+            if (Session["TokenRecuperacion"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+            return View();
         }
 
         public ActionResult PageNotFound()

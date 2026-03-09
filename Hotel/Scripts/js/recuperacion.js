@@ -1,9 +1,9 @@
 /**
  * recovery_flow.js - HotelApp
- * Maneja el flujo real de recuperación de contraseña conectando con el servidor.
+ * Maneja el flujo real de recuperación de contrase\u00f1a conectando con el servidor.
  */
 
-// Configuración de Alertas Globales
+// Configuraci\u00f3n de Alertas Globales
 const HotelAlert = Swal.mixin({
     customClass: { confirmButton: 'btn-action' },
     buttonsStyling: false,
@@ -21,25 +21,21 @@ const timerMsg = document.getElementById('timer-msg');
 const resendBtn = document.getElementById('resend-btn');
 
 /**
- * PASO 1: Envío de correo electrónico al servidor
+ * PASO 1: Env\u00edo de correo electr\u00f3nico al servidor
  */
 function handleSendCode() {
     const emailInput = document.getElementById('recovery-email');
     const email = emailInput.value.trim();
 
-    // Validación de formato
+    // Validaci\u00f3n de formato
     if (!email.includes('@') || email.length < 5) {
-        HotelAlert.fire({
-            icon: 'warning',
-            title: 'Correo inválido',
-            text: 'Por favor, ingrese un correo electrónico válido para continuar.'
-        });
+        HotelAlert.fire({ icon: 'warning', title: 'Correo inv\u00e1lido', text: 'Ingrese un correo v\u00e1lido.' });
         return;
     }
 
     // Mostrar estado de carga
     HotelAlert.fire({
-        title: 'Enviando código...',
+        title: 'Enviando c\u00f3digo...',
         text: 'Estamos generando su acceso seguro',
         allowOutsideClick: false,
         didOpen: () => { Swal.showLoading(); }
@@ -53,41 +49,39 @@ function handleSendCode() {
     })
         .then(r => r.json())
         .then(data => {
-            if (data.success) {
+            // Ahora s\u00ed validamos correctamente la respuesta del controlador
+            if (data.success === true) {
                 HotelAlert.fire({
                     icon: 'success',
-                    title: 'Código Enviado',
-                    text: 'Revisa tu bandeja de entrada o carpeta de spam.',
-                    timer: 2500,
+                    title: '\u00a1C\u00f3digo Enviado!',
+                    text: 'Revisa tu bandeja de entrada o spam.',
+                    timer: 1500,
                     showConfirmButton: false
                 });
 
-                // Transición visual a Paso 2
                 stepEmail.classList.add('blocked');
                 stepToken.classList.remove('blocked');
                 start30sTimer();
                 setTimeout(() => { inputs[0].focus(); }, 500);
             } else {
-                // Error desde el servidor (Ej: correo no existe)
                 HotelAlert.fire({
                     icon: 'error',
-                    title: 'No se pudo enviar',
+                    title: 'Error de Env\u00edo',
                     text: data.message
                 });
             }
         })
-        .catch(error => {
-            console.error('Error:', error);
+        .catch(() => {
             HotelAlert.fire({
                 icon: 'error',
-                title: 'Error de conexión',
-                text: 'Hubo un problema al contactar con el servidor del hotel.'
+                title: 'Error de conexi\u00f3n',
+                text: 'No se pudo contactar con el servidor.'
             });
         });
 }
 
 /**
- * PASO 2: Validación del Token de 5 dígitos
+ * PASO 2: Validaci\u00f3n del Token de 5 d\u00edgitos
  */
 function validateFinalToken(code) {
     HotelAlert.fire({
@@ -96,7 +90,7 @@ function validateFinalToken(code) {
         didOpen: () => { Swal.showLoading(); }
     });
 
-    // Llamada REAL para validar el código ingresado
+    // Llamada REAL para validar el c\u00f3digo ingresado
     fetch('/Recuperacion/ValidarToken', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -108,18 +102,18 @@ function validateFinalToken(code) {
                 HotelAlert.fire({
                     icon: 'success',
                     title: 'IDENTIDAD CONFIRMADA',
-                    text: 'Acceso autorizado. Redirigiendo al cambio de contraseña...',
+                    text: 'Acceso autorizado. Redirigiendo al cambio de contrase\u00f1a...',
                     timer: 2000,
                     showConfirmButton: false
                 }).then(() => {
-                    // Redirección a la ruta inyectada por el servidor
+                    // Redirecci\u00f3n a la ruta inyectada por el servidor
                     window.location.href = window.HotelRoutes.cambioPass;
                 });
             } else {
                 HotelAlert.fire({
                     icon: 'error',
-                    title: 'Código inválido',
-                    text: data.message || 'El código es incorrecto o ya ha expirado.'
+                    title: 'C\u00f3digo inv\u00e1lido',
+                    text: data.message || 'El c\u00f3digo es incorrecto o ya ha expirado.'
                 });
                 // Limpiar cajas y resetear foco
                 inputs.forEach(i => i.value = '');
@@ -130,13 +124,13 @@ function validateFinalToken(code) {
             HotelAlert.fire({
                 icon: 'error',
                 title: 'Error',
-                text: 'Error al validar el código.'
+                text: 'Error al validar el c\u00f3digo.'
             });
         });
 }
 
 /**
- * Lógica de UI: Temporizador de reenvío
+ * L\u00f3gica de UI: Temporizador de reenv\u00edo
  */
 function start30sTimer() {
     let timeLeft = 30;
@@ -192,5 +186,5 @@ function goBackToEmail() {
 }
 
 function resendToken() {
-    handleSendCode(); // Reutiliza la función de envío
+    handleSendCode(); // Reutiliza la funci\u00f3n de env\u00edo
 }

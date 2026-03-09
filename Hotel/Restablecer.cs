@@ -124,42 +124,49 @@ namespace Hotel
         }
         private string ObtenerTemplateEmail(string token, int minutosExpira)
         {
-            // Nota: Se utilizan llaves dobles {{ }} para escapar los estilos CSS 
-            // y permitir que el compilador ignore las llaves del lenguaje.
             return $@"
-    <div style='font-family: ""Inter"", Arial, sans-serif; background-color: #050a14; padding: 40px 20px; text-align: center;'>
-        <div style='max-width: 450px; margin: 0 auto; background-color: #ffffff; border-radius: 20px; padding: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 1px solid #e6eaf0;'>
-            
-            <div style='background: linear-gradient(135deg, #0B5FA5 0%, #3FB3FF 100%); width: 70px; height: 70px; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin: 0 auto 25px auto; color: white; font-size: 32px; box-shadow: 0 10px 20px rgba(11, 95, 165, 0.3);'>
-                🔑
-            </div>
-            
-            <h2 style='color: #0B5FA5; font-size: 26px; margin: 0; letter-spacing: -0.5px;'>Restablecer Acceso</h2>
-            
-            <p style='color: #667085; font-size: 15px; line-height: 1.6; margin: 20px 0;'>
-                Has solicitado un cambio de credenciales para tu cuenta en <strong>HotelApp</strong>.
-            </p>
+<div style='font-family: ""Inter"", ""Segoe UI"", Arial, sans-serif; background-color: #F5F7FA; padding: 50px 20px; text-align: center; color: #1F2937;'>
+    <div style='max-width: 500px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E6EAF0; border-radius: 16px; padding: 40px; box-shadow: 0 10px 25px rgba(11, 95, 165, 0.05);'>
+        
+        <div style='margin-bottom: 30px; text-align: center;'>
+            <div style='display: inline-block; background-color: #0B5FA5; color: #FFFFFF; width: 40px; height: 40px; border-radius: 8px; font-size: 22px; font-weight: bold; line-height: 40px; vertical-align: middle; font-family: ""Poppins"", sans-serif;'>H</div>
+            <span style='display: inline-block; color: #0B5FA5; font-size: 24px; font-weight: bold; margin-left: 10px; vertical-align: middle; font-family: ""Poppins"", sans-serif;'>HotelApp</span>
+        </div>
+        
+        <h2 style='color: #1F2937; font-size: 24px; margin-bottom: 15px; font-family: ""Poppins"", sans-serif;'>
+            Recuperación de acceso
+        </h2>
+        
+        <p style='color: #667085; font-size: 15px; margin-bottom: 30px; line-height: 1.6;'>
+            Hola, hemos recibido una solicitud para restablecer la contraseña de tu cuenta en <strong>HotelApp</strong>. Utiliza el siguiente código para continuar con el proceso.
+        </p>
 
-            <div style='background-color: #F5F7FA; padding: 25px; border-radius: 12px; margin: 30px 0; border: 2px dashed #3FB3FF; position: relative;'>
-                <p style='margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; color: #0B5FA5; font-weight: 700; letter-spacing: 1px;'>Tu Código de Seguridad</p>
-                <span style='font-size: 36px; font-weight: 800; color: #050a14; letter-spacing: 6px; display: block;'>{token}</span>
-            </div>
-            
-            <p style='color: #ef4444; font-size: 13px; font-weight: bold; margin-bottom: 30px;'>
-                ⚠️ Expira en {minutosExpira} minutos.
+        <div style='background-color: #F5F7FA; border: 2px dashed #0B5FA5; border-radius: 12px; padding: 25px; margin: 30px 0;'>
+            <p style='font-size: 12px; color: #0B5FA5; text-transform: uppercase; font-weight: bold; margin: 0 0 10px 0; letter-spacing: 1px;'>Tu código de verificación</p>
+            <span style='font-size: 40px; font-weight: 800; color: #1F2937; letter-spacing: 8px; display: block;'>{token}</span>
+        </div>
+        
+        <div style='display: inline-block; background-color: rgba(255, 152, 0, 0.1); border-radius: 50px; padding: 8px 20px; margin-bottom: 30px;'>
+            <p style='color: #FF9800; font-size: 13px; font-weight: 600; margin: 0;'>
+                ⏱️ Este código expira en {minutosExpira} minutos
             </p>
-            
-            <div style='border-top: 1px solid #E6EAF0; padding-top: 25px; text-align: left;'>
-                <p style='color: #667085; font-size: 13px; line-height: 1.5;'>
-                    Si no realizaste esta solicitud, puedes ignorar este mensaje con seguridad.
-                </p>
-            </div>
-
-            <p style='color: #0B5FA5; font-size: 14px; margin-top: 30px; font-weight: 600;'>
+        </div>
+        
+        <div style='border-top: 1px solid #E6EAF0; padding-top: 25px; margin-top: 10px; text-align: center;'>
+            <p style='color: #667085; font-size: 13px; line-height: 1.5; margin-bottom: 20px;'>
+                Si no realizaste esta solicitud, puedes ignorar este correo de forma segura. Tu cuenta seguirá protegida.
+            </p>
+            <p style='color: #0B5FA5; font-size: 14px; font-weight: 600; margin: 0;'>
                 Atentamente, <br> Equipo de Soporte HotelApp
             </p>
         </div>
-    </div>";
+        
+    </div>
+    
+    <p style='font-size: 11px; color: #94A3B8; margin-top: 30px;'>
+        Este es un mensaje generado automáticamente. Por favor, no respondas a este correo.
+    </p>
+</div>";
         }
 
         public static bool VerifyPasswordPublic(string clave, string hashDb)

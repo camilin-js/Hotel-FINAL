@@ -12,7 +12,7 @@ namespace Hotel
         // Obtenemos credenciales de Web.config (AppSetting)
         private static readonly string USUARIO = ConfigurationManager.AppSettings["EMAIL_USER"];
         private static readonly string CLAVE = ConfigurationManager.AppSettings["EMAIL_APP_PASSWORD"];
-        private const string NOMBRE_REMITE = "VentasPro";
+        private const string NOMBRE_REMITE = "Soporte HotelApp";
 
         /// <summary>
         /// Envía un correo electrónico.

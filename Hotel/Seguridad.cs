@@ -17,7 +17,7 @@ namespace Hotel
 
     public class Seguridad
     {
-        // FIX: Especificamos explícitamente DateTime? para compatibilidad con C# 7.3
+        
         private static readonly ConcurrentDictionary<string, (int intentos, DateTime? bloqueo)> _intentos =
             new ConcurrentDictionary<string, (int, DateTime?)>();
 

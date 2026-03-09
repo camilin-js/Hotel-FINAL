@@ -1,12 +1,13 @@
 /**
- * cambio_contrasena.js - Adaptado para HotelApp
+ * cambio_contrasena.js - HotelApp
  * Maneja la lógica de actualización de seguridad con diseño HUD y 3D.
+ * Versión consolidada y codificada en Unicode.
  */
 
 // Configuración de Alerta Global para HotelApp
 const HotelAlert = Swal.mixin({
     customClass: {
-        popup: 'hotelapp-popup-3d', // Clase personalizada para el diseño 3D
+        popup: 'hotelapp-popup-3d',
         confirmButton: 'main-action'
     },
     buttonsStyling: false,
@@ -36,18 +37,18 @@ function initEyeHUD(btnId, inputId) {
     btn.addEventListener('touchend', (e) => { e.preventDefault(); hidePass(); });
 }
 
-// Inicialización de los campos
+// Inicialización de los campos HUD
 initEyeHUD('eye-new', 'new-password');
 initEyeHUD('eye-confirm', 'confirm-password');
 
 /**
- * Validación y envío de la nueva contraseña
+ * Validación y envío de la nueva contraseña al servidor
  */
 function validatePasswords() {
     const p1 = document.getElementById('new-password').value;
     const p2 = document.getElementById('confirm-password').value;
 
-    // Validación de longitud (Políticas de seguridad de HotelApp)
+    // 1. Validaciones de Frontend
     if (p1.length < 8) {
         HotelAlert.fire({
             icon: 'warning',
@@ -57,7 +58,6 @@ function validatePasswords() {
         return;
     }
 
-    // Validación de coincidencia
     if (p1 !== p2) {
         HotelAlert.fire({
             icon: 'error',
@@ -67,26 +67,47 @@ function validatePasswords() {
         return;
     }
 
-    // Proceso de guardado (Simulación de API)
+    // 2. Efecto de "Sincronización HUD" (Loading)
     HotelAlert.fire({
         title: 'ACTUALIZANDO...',
-        text: 'Sincronizando nueva configuraci\u00F3n de seguridad en HotelApp',
+        text: 'Sincronizando nueva configuraci\u00F3n de seguridad en HotelApp', // configuración
         allowOutsideClick: false,
         didOpen: () => { Swal.showLoading(); }
     });
 
-    // Simulación de respuesta del servidor
-    setTimeout(() => {
-        HotelAlert.fire({
-            icon: 'success',
-            title: '\u00A1ACTUALIZADA!', // ¡ACTUALIZADA!
-            text: 'Su acceso ha sido restaurado correctamente.',
-            showConfirmButton: false,
-            timer: 2000
+    // 3. Llamada AJAX al controlador
+    fetch('/Recuperacion/GuardarNuevaClave', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `nuevaClave=${encodeURIComponent(p1)}`
+    })
+        .then(response => {
+            if (response.ok) {
+                // Éxito: Animación final y redirección
+                HotelAlert.fire({
+                    icon: 'success',
+                    title: '\u00A1ACTUALIZADA!', // ¡ACTUALIZADA!
+                    text: 'Su acceso ha sido restaurado correctamente.',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = '/Home/Login';
+                });
+            } else {
+                // Error de Servidor (Token expirado o error interno)
+                HotelAlert.fire({
+                    icon: 'error',
+                    title: 'ERROR DE SISTEMA',
+                    text: 'No se pudo procesar el cambio. Es posible que la sesi\u00F3n haya expirado.' // sesión
+                });
+            }
         })
-            .then(() => {
-                // No uses @Url.Action aquí si es un archivo .js externo
-                window.location.href = '/Home/Login';
+        .catch(error => {
+            console.error('Error:', error);
+            HotelAlert.fire({
+                icon: 'error',
+                title: 'ERROR DE CONEXI\u00D3N', // CONEXIÓN
+                text: 'Hubo un fallo al comunicar con el servidor de HotelApp.'
             });
-    }, 2000);
+        });
 }

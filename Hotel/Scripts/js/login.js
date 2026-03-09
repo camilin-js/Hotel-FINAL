@@ -1,11 +1,13 @@
 /**
- * login.js - Versión final con Unicode y manejo de estados
+ * login.js - Versión final optimizada para HotelApp
+ * Maneja la autenticación, validaciones y redirecciones dinámicas.
  */
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('.login-form');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
 
+    // Alerta estilizada con diseño HUD
     const customAlert = (config) => {
         return Swal.fire({
             ...config,
@@ -17,82 +19,78 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Definición de rutas (Movida aquí para que sea accesible en el scope)
-    const ROUTES = {
-        Admin: '/Admin/Dashboard',
-        Cliente: '/cliente/habitaciones',
-        Default: '/Home/Bienvenido'
-    };
-
     if (!loginForm) return;
 
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        // Validación básica de formato antes de enviar
+        const emailValue = emailInput.value.trim();
+        if (!emailValue.includes('@')) {
+            customAlert({ icon: 'warning', title: 'Validaci\u00F3n', text: 'Ingrese un correo v\u00E1lido.' });
+            return;
+        }
+
         const loginData = {
-            correo_usuario: emailInput.value.trim(),
+            correo_usuario: emailValue,
             contrasena_usuario: passwordInput.value
         };
 
-        try {
-            Swal.fire({ title: 'Procesando...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        // Estado de carga inicial
+        Swal.fire({
+            title: 'AUTENTICANDO...',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
 
+        try {
             const response = await fetch('/api/usuarios/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(loginData)
             });
 
+            // Intentamos parsear la respuesta del servidor
             const result = await response.json();
 
             if (response.ok) {
-                // Mantengo el doble check solicitado
-                if (response.ok) {
-                    localStorage.setItem('token', result.token);
-                    localStorage.setItem('user', JSON.stringify(result.user));
+                // ÉXITO: Guardamos sesión y redirigimos
+                localStorage.setItem('token', result.token);
+                localStorage.setItem('user', JSON.stringify(result.user));
 
-                    const userRole = result.user.rol; // "Admin" o "Cliente"
-                    let redirectUrl = '';
+                // Mapeo dinámico de rutas basado en roles
+                const roleMap = {
+                    'Administrador': '/Admin/Dashboard',
+                    'Cliente': '/Cliente/habitaciones'
+                };
+                const finalRedirect = roleMap[result.user.rol.trim()] || '/Home/Login';
 
-                    // Lógica de redirección basada en el rol
-                    if (userRole === 'Admin') {
-                        redirectUrl = ROUTES.Admin;
-                    } else if (userRole === 'Cliente') {
-                        redirectUrl = ROUTES.Cliente;
-                    } else {
-                        redirectUrl = ROUTES.Default; // Ruta de seguridad por defecto
-                    }
-
-                    // Se aplica la lógica de redirección dinámica que tenías repetida
-                    const finalRedirect = ROUTES[result.user.rol] || ROUTES.Default;
-
-                    customAlert({
-                        icon: 'success',
-                        title: `\u00A1Bienvenido, ${result.user.nombre}!`,
-                        text: 'Preparando acceso al sistema...',
-                        timer: 1500,
-                        showConfirmButton: false,
-                        timerProgressBar: true
-                    }).then(() => {
-                        // Corregido: Ahora usa la variable dinámica en lugar de la ruta estática
-                        window.location.href = finalRedirect;
-                    });
-                }
-            } else {
-                // Manejo de errores basado en el código HTTP del controlador
-                const tituloError = response.status === 401 ? 'Acceso Denegado' : 'Atenci\u00F3n';
                 customAlert({
-                    icon: response.status === 403 ? 'warning' : 'error',
-                    title: tituloError,
-                    text: result.error || 'Ocurri\u00F3 un error al intentar iniciar sesi\u00F3n.'
+                    icon: 'success',
+                    title: `\u00A1Bienvenido, ${result.user.nombre}!`,
+                    text: 'Redirigiendo al sistema...',
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = finalRedirect;
+                });
+
+            } else {
+                // ERROR CONTROLADO: El servidor responde con error (401, 403, 409)
+                customAlert({
+                    icon: 'error',
+                    title: 'Acceso Denegado',
+                    text: result.error || 'Credenciales inv\u00E1lidas.'
                 });
             }
         } catch (error) {
+            // ERROR DE RED: Fallo de conexión
             customAlert({
                 icon: 'warning',
-                title: 'Error de Red',
+                title: 'Error de Conexi\u00F3n',
                 text: 'No logramos conectar con el servidor de HotelApp.'
             });
         }
     });
 });
+
