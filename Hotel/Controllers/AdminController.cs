@@ -10,7 +10,24 @@ namespace Hotel.Controllers
     // [Authorize(Roles = "Admin")] 
     public class AdminController : Controller
     {
-        // GET: Admin/Dashboard
+        // Este método se ejecuta ANTES de cualquier Action (Dashboard, Habitaciones, etc.)
+        protected override void OnActionExecuting(ActionExecutingContext filterContext)
+        {
+            // 1. Verificamos si existe la sesión del usuario
+            if (Session["UsuarioRol"] == null)
+            {
+                // Si no hay sesión, mandamos al Login
+                filterContext.Result = new RedirectResult("~/Home/Login");
+            }
+            // 2. Si hay sesión, verificamos que el rol sea "Admin"
+            else if (Session["UsuarioRol"].ToString() != "Admin")
+            {
+                // Si es un "Cliente" intentando entrar a Admin, lo mandamos a su área o al inicio
+                filterContext.Result = new RedirectResult("~/Home/Bienvenido");
+            }
+
+            base.OnActionExecuting(filterContext);
+        }
         public ActionResult Dashboard()
         {
             ViewBag.Title = "Panel de Control Principal | HotelApp";

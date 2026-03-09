@@ -6,12 +6,12 @@ namespace Hotel.Controllers
 
     public class ClienteController : Controller
     {
-        public ActionResult habitaciones()
+        public ActionResult Habitaciones()
         {
             return View("~/Views/cliente/habitaciones.cshtml");
         }
 
-        public ActionResult detalle()
+        public ActionResult Detalle()
         {
 
             return View("~/Views/cliente/detalle.cshtml");
@@ -19,25 +19,25 @@ namespace Hotel.Controllers
 
        
         // Proceso de pago
-        public ActionResult pago()
+        public ActionResult Pago()
         {
             return View("~/Views/cliente/pago.cshtml");
         }
 
         // Factura despues del pago
-        public ActionResult factura()
+        public ActionResult Factura()
         {
             return View("~/Views/cliente/factura.cshtml");
         }
 
         // Mis Reservas
-        public ActionResult reservas()
+        public ActionResult Reservas()
         {
             return View("~/Views/cliente/reservas.cshtml");
         }
 
         // Chatbot IA
-        public ActionResult chatbot()
+        public ActionResult Chatbot()
         {
             return View("~/Views/cliente/chatbot.cshtml");
         }

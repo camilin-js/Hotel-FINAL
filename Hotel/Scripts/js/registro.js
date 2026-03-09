@@ -58,7 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 customAlert({
                     icon: 'success',
                     title: '\u00A1Registro Exitoso!',
-                    text: 'Bienvenido al sistema. Ya puedes iniciar sesi\u00F3n.'
+                    text: 'Bienvenido al sistema. Ya puedes iniciar sesi\u00F3n.',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    timerProgressBar: true
                 }).then(() => {
                     window.location.href = '/Home/Login';
                 });

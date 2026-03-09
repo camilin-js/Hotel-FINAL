@@ -35,7 +35,7 @@
             </a>
             
             
-            <a href="@Url.Action("reservas", "Home")" class="nav-link" id="nav-mis-reservas">
+            <a href="@Url.Action("reservas", "Cliente")" class="nav-link" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
         </div>
@@ -97,7 +97,7 @@
                             <p class="perfil-email">maria.garcia@email.com</p>
                         </div>
                     </div>
-                    <a href="@Url.Action("perfil", "Home")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="@Url.Action("perfil", "Cliente")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
                     <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
@@ -116,10 +116,10 @@
 
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu">
-        <a href="@Url.Action("habitaciones", "Home")" class="mobile-link active">Inicio</a>
-        <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis reservas</a>
+        <a href="@Url.Action("habitaciones", "Cliente")" class="mobile-link active">Inicio</a>
+        <a href="@Url.Action("reservas", "Cliente")" class="mobile-link">Mis reservas</a>
         <hr>
-        <a href="@Url.Action("perfil", "Home")" class="mobile-link">Mi Perfil</a>
+        <a href="@Url.Action("perfil", "Cliente")" class="mobile-link">Mi Perfil</a>
         <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 

@@ -17,6 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // Definición de rutas (Movida aquí para que sea accesible en el scope)
+    const ROUTES = {
+        Admin: '/Admin/Dashboard',
+        Cliente: '/cliente/habitaciones',
+        Default: '/Home/Bienvenido'
+    };
+
     if (!loginForm) return;
 
     loginForm.addEventListener('submit', async (e) => {
@@ -39,19 +46,38 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok) {
-                localStorage.setItem('token', result.token);
-                localStorage.setItem('user', JSON.stringify(result.user));
+                // Mantengo el doble check solicitado
+                if (response.ok) {
+                    localStorage.setItem('token', result.token);
+                    localStorage.setItem('user', JSON.stringify(result.user));
 
-                customAlert({
-                    icon: 'success',
-                    title: `\u00A1Bienvenido, ${result.user.nombre}!`,
-                    text: 'Accediendo al panel de gesti\u00F3n...',
-                    timer: 1800,
-                    showConfirmButton: false,
-                    timerProgressBar: true
-                }).then(() => {
-                    window.location.href = '/cliente/detalle';
-                });
+                    const userRole = result.user.rol; // "Admin" o "Cliente"
+                    let redirectUrl = '';
+
+                    // Lógica de redirección basada en el rol
+                    if (userRole === 'Admin') {
+                        redirectUrl = ROUTES.Admin;
+                    } else if (userRole === 'Cliente') {
+                        redirectUrl = ROUTES.Cliente;
+                    } else {
+                        redirectUrl = ROUTES.Default; // Ruta de seguridad por defecto
+                    }
+
+                    // Se aplica la lógica de redirección dinámica que tenías repetida
+                    const finalRedirect = ROUTES[result.user.rol] || ROUTES.Default;
+
+                    customAlert({
+                        icon: 'success',
+                        title: `\u00A1Bienvenido, ${result.user.nombre}!`,
+                        text: 'Preparando acceso al sistema...',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        timerProgressBar: true
+                    }).then(() => {
+                        // Corregido: Ahora usa la variable dinámica en lugar de la ruta estática
+                        window.location.href = finalRedirect;
+                    });
+                }
             } else {
                 // Manejo de errores basado en el código HTTP del controlador
                 const tituloError = response.status === 401 ? 'Acceso Denegado' : 'Atenci\u00F3n';

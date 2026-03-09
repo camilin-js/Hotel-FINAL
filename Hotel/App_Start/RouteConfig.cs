@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using System.Web.Routing;
 
 namespace Hotel
@@ -13,53 +9,54 @@ namespace Hotel
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            // Rutas para el ClienteController
             routes.MapRoute(
-                name: "Habitaciones",
+                name: "ClienteHabitaciones",
                 url: "cliente/habitaciones",
-                defaults: new { controller = "Home", action = "habitaciones" }
+                defaults: new { controller = "Cliente", action = "Habitaciones" }
             );
 
             routes.MapRoute(
-                name: "HabitacionesRoot",
-                url: "habitaciones",
-                defaults: new { controller = "Home", action = "habitaciones" }
-            );
-
-
-            routes.MapRoute(
-               name: "Detalle",
-               url: "habitaciones/detalle/{id}",
-               defaults: new { controller = "Home", action = "detalle", id = UrlParameter.Optional }
-           );
-
-            routes.MapRoute(
-                name: "DetallePago",
-                url: "habitaciones/detalle/{id}/pago",
-                defaults: new { controller = "Home", action = "pago" }
+                name: "ClienteDetalle",
+                url: "cliente/detalle/{id}",
+                defaults: new { controller = "Cliente", action = "Detalle", id = UrlParameter.Optional }
             );
 
             routes.MapRoute(
-                name: "Factura",
-                url: "factura/{id}",
-                defaults: new { controller = "Home", action = "factura", id = UrlParameter.Optional }
+                name: "ClientePago",
+                url: "cliente/pago",
+                defaults: new { controller = "Cliente", action = "Pago" }
             );
 
             routes.MapRoute(
-                name: "Reservas",
-                url: "mis-reservas",
-                defaults: new { controller = "Home", action = "reservas" }
+                name: "ClienteFactura",
+                url: "cliente/factura/{id}",
+                defaults: new { controller = "Cliente", action = "Factura", id = UrlParameter.Optional }
             );
 
             routes.MapRoute(
-                name: "Chatbot",
-                url: "chatbot",
-                defaults: new { controller = "Home", action = "chatbot" }
+                name: "ClienteReservas",
+                url: "cliente/reservas",
+                defaults: new { controller = "Cliente", action = "Reservas" }
             );
 
+            routes.MapRoute(
+                name: "ClienteChatbot",
+                url: "cliente/chatbot",
+                defaults: new { controller = "Cliente", action = "Chatbot" }
+            );
+
+            // Rutas para el AdminController
+            routes.MapRoute(
+                name: "AdminDashboard",
+                url: "admin/dashboard",
+                defaults: new { controller = "Admin", action = "Dashboard" }
+            );
+
+            // Ruta por defecto
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                // CORRECCIÓN: controller = "Home" (sin .cs ni Controller)
                 defaults: new { controller = "Home", action = "Bienvenido", id = UrlParameter.Optional }
             );
         }
