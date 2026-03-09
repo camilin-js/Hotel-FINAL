@@ -106,7 +106,6 @@ function validateFinalToken(code) {
                     timer: 2000,
                     showConfirmButton: false
                 }).then(() => {
-                    // Redirecci\u00f3n a la ruta inyectada por el servidor
                     window.location.href = window.HotelRoutes.cambioPass;
                 });
             } else {
