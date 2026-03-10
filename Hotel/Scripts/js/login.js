@@ -1,13 +1,14 @@
 /**
- * login.js - Versi髇 final optimizada para HotelApp
- * Maneja la autenticaci髇, validaciones y redirecciones din醡icas.
+ * login.js - HotelApp
+ * Maneja la autenticaci贸n, validaciones y redirecciones din谩micas.
+ * Endpoint: POST /Home/ProcesarLogin (MVC con sesi贸n de servidor)
  */
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('.login-form');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
 
-    // Alerta estilizada con dise駉 HUD
+    // Alerta estilizada con dise帽o HUD
     const customAlert = (config) => {
         return Swal.fire({
             ...config,
@@ -24,17 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Validaci髇 b醩ica de formato antes de enviar
+        // Validaci贸n b谩sica de formato antes de enviar
         const emailValue = emailInput.value.trim();
         if (!emailValue.includes('@')) {
-            customAlert({ icon: 'warning', title: 'Validaci\u00F3n', text: 'Ingrese un correo v\u00E1lido.' });
+            customAlert({ icon: 'warning', title: 'Validaci贸n', text: 'Ingrese un correo v谩lido.' });
             return;
         }
-
-        const loginData = {
-            correo_usuario: emailValue,
-            contrasena_usuario: passwordInput.value
-        };
 
         // Estado de carga inicial
         Swal.fire({
@@ -44,53 +40,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         try {
-            const response = await fetch('/api/usuarios/login', {
+            // Llamamos al endpoint MVC que s铆 gestiona sesiones de servidor correctamente
+            const response = await fetch('/Home/ProcesarLogin', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(loginData)
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    correo_usuario: emailValue,
+                    contrasena_usuario: passwordInput.value
+                })
             });
 
-            // Intentamos parsear la respuesta del servidor
             const result = await response.json();
 
-            if (response.ok) {
-                // 蒟ITO: Guardamos sesi髇 y redirigimos
-                localStorage.setItem('token', result.token);
-                localStorage.setItem('user', JSON.stringify(result.user));
-
-                // Mapeo din醡ico de rutas basado en roles
-                const roleMap = {
-                    'Administrador': '/Admin/Dashboard',
-                    'Cliente': '/Cliente/habitaciones'
-                };
-                const finalRedirect = roleMap[result.user.rol.trim()] || '/Home/Login';
-
+            if (response.ok && result.success) {
+                // La sesi贸n ya fue guardada en el servidor.
+                // Usamos la URL de redirecci贸n que el propio servidor nos indica.
                 customAlert({
                     icon: 'success',
-                    title: `\u00A1Bienvenido, ${result.user.nombre}!`,
+                    title: `隆Bienvenido, ${result.nombre}!`,
                     text: 'Redirigiendo al sistema...',
                     timer: 1500,
                     showConfirmButton: false
                 }).then(() => {
-                    window.location.href = finalRedirect;
+                    window.location.href = result.redirect;
                 });
 
             } else {
-                // ERROR CONTROLADO: El servidor responde con error (401, 403, 409)
+                // ERROR CONTROLADO: El servidor responde con error (400, 401, 403, 409)
                 customAlert({
                     icon: 'error',
                     title: 'Acceso Denegado',
-                    text: result.error || 'Credenciales inv\u00E1lidas.'
+                    text: result.error || 'Credenciales inv谩lidas.'
                 });
             }
         } catch (error) {
-            // ERROR DE RED: Fallo de conexi髇
+            // ERROR DE RED: Fallo de conexi贸n
             customAlert({
                 icon: 'warning',
-                title: 'Error de Conexi\u00F3n',
+                title: 'Error de Conexi贸n',
                 text: 'No logramos conectar con el servidor de HotelApp.'
             });
         }
     });
 });
-

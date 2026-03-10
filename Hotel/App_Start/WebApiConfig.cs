@@ -1,4 +1,4 @@
-﻿using System.Web.Http;
+using System.Web.Http;
 
 namespace Hotel.App_Start
 {
@@ -6,7 +6,6 @@ namespace Hotel.App_Start
     {
         public static void Register(HttpConfiguration config)
         {
-            // Web API routes
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(

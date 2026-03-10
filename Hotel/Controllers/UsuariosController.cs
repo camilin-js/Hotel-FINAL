@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -126,18 +126,17 @@ namespace Hotel.Controllers
                 var user = db.Usuario.FirstOrDefault(u => u.id_usuario == userId);
                 if (user == null) return NotFound();
 
-                // 1. Persistencia de Sesión (Importante para AdminController)
-                if (HttpContext.Current?.Session != null)
+                var httpContext = HttpContext.Current;
+                if (httpContext?.Session != null)
                 {
-                    HttpContext.Current.Session["UsuarioId"] = user.id_usuario;
-                    HttpContext.Current.Session["UsuarioRol"] = user.rol_usuario.Trim();
-                    HttpContext.Current.Session["UsuarioNombre"] = user.nombre_usuario;
+                    httpContext.Session["UsuarioId"] = user.id_usuario;
+                    httpContext.Session["UsuarioRol"] = user.rol_usuario.Trim();
+                    httpContext.Session["UsuarioNombre"] = user.nombre_usuario;
                 }
 
-                // 2. Respuesta al Frontend
                 return Ok(new
                 {
-                    token = Guid.NewGuid().ToString(), // Token temporal
+                    token = Guid.NewGuid().ToString(),
                     user = new
                     {
                         id = user.id_usuario,

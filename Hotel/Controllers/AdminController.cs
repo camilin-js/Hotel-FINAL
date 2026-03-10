@@ -19,11 +19,18 @@ namespace Hotel.Controllers
                 // Si no hay sesión, mandamos al Login
                 filterContext.Result = new RedirectResult("~/Home/Login");
             }
-            // 2. Si hay sesión, verificamos que el rol sea "Admin"
-            else if (Session["UsuarioRol"].ToString() != "Admin")
+            // 2. Si hay sesión, verificamos que el rol sea "Admin" o "Administrador" (sin importar mayúsculas)
+            else
             {
-                // Si es un "Cliente" intentando entrar a Admin, lo mandamos a su área o al inicio
-                filterContext.Result = new RedirectResult("~/Home/Bienvenido");
+                string rol = Session["UsuarioRol"].ToString().Trim();
+                bool esAdmin = string.Equals(rol, "Admin", StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(rol, "Administrador", StringComparison.OrdinalIgnoreCase);
+
+                if (!esAdmin)
+                {
+                    // Si es un "Cliente" intentando entrar a Admin, lo mandamos a su área o al inicio
+                    filterContext.Result = new RedirectResult("~/Home/Bienvenido");
+                }
             }
 
             base.OnActionExecuting(filterContext);
