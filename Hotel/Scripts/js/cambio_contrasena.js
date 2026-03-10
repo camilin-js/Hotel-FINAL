@@ -1,10 +1,9 @@
 /**
  * cambio_contrasena.js - HotelApp
  * Maneja la lógica de actualización de seguridad con diseño HUD y 3D.
- * Versión consolidada y codificada en Unicode.
  */
 
-// Configuración de Alerta Global para HotelApp
+// 1. Configuración de Alerta Global (SweetAlert2)
 const HotelAlert = Swal.mixin({
     customClass: {
         popup: 'hotelapp-popup-3d',
@@ -27,17 +26,14 @@ function initEyeHUD(btnId, inputId) {
     const showPass = () => { input.type = 'text'; btn.classList.add('active'); };
     const hidePass = () => { input.type = 'password'; btn.classList.remove('active'); };
 
-    // Eventos Mouse
     btn.addEventListener('mousedown', showPass);
     btn.addEventListener('mouseup', hidePass);
     btn.addEventListener('mouseleave', hidePass);
-
-    // Eventos Touch (Móvil)
     btn.addEventListener('touchstart', (e) => { e.preventDefault(); showPass(); });
     btn.addEventListener('touchend', (e) => { e.preventDefault(); hidePass(); });
 }
 
-// Inicialización de los campos HUD
+// Inicialización de campos
 initEyeHUD('eye-new', 'new-password');
 initEyeHUD('eye-confirm', 'confirm-password');
 
@@ -48,12 +44,12 @@ function validatePasswords() {
     const p1 = document.getElementById('new-password').value;
     const p2 = document.getElementById('confirm-password').value;
 
-    // 1. Validaciones de Frontend
+    // --- VALIDACIONES FRONTEND ---
     if (p1.length < 8) {
         HotelAlert.fire({
             icon: 'warning',
-            title: 'SEGURIDAD D\u00C9BIL', // DÉBIL
-            text: 'La clave debe contener al menos 8 caracteres para proteger su cuenta.'
+            title: 'SEGURIDAD D\u00C9BIL',
+            text: 'La clave debe contener al menos 8 caracteres.'
         });
         return;
     }
@@ -61,32 +57,37 @@ function validatePasswords() {
     if (p1 !== p2) {
         HotelAlert.fire({
             icon: 'error',
-            title: 'ERROR DE VALIDACI\u00D3N', // VALIDACIÓN
-            text: 'Las contrase\u00F1as ingresadas no coinciden.' // contraseñas
+            title: 'ERROR DE VALIDACI\u00D3N',
+            text: 'Las contrase\u00F1as ingresadas no coinciden.'
         });
         return;
     }
 
-    // 2. Efecto de "Sincronización HUD" (Loading)
+    // --- EFECTO HUD LOADING ---
     HotelAlert.fire({
         title: 'ACTUALIZANDO...',
-        text: 'Sincronizando nueva configuraci\u00F3n de seguridad en HotelApp', // configuración
+        text: 'Sincronizando nueva configuraci\u00F3n de seguridad...',
         allowOutsideClick: false,
         didOpen: () => { Swal.showLoading(); }
     });
 
-    // 3. Llamada AJAX al controlador
+    // --- LLAMADA AJAX (Sincronizada con JSON) ---
     fetch('/Recuperacion/GuardarNuevaClave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `nuevaClave=${encodeURIComponent(p1)}`
     })
         .then(response => {
-            if (response.ok) {
-                // Éxito: Animación final y redirección
+            // Primero convertimos a JSON, sin importar si el status es 200 o 500
+            // ya que el controlador ahora siempre envía un objeto JSON.
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // ÉXITO: Animación final y redirección
                 HotelAlert.fire({
                     icon: 'success',
-                    title: '\u00A1ACTUALIZADA!', // ¡ACTUALIZADA!
+                    title: '\u00A1ACTUALIZADA!',
                     text: 'Su acceso ha sido restaurado correctamente.',
                     timer: 2000,
                     showConfirmButton: false
@@ -94,19 +95,20 @@ function validatePasswords() {
                     window.location.href = '/Home/Login';
                 });
             } else {
-                // Error de Servidor (Token expirado o error interno)
+                // ERROR LÓGICO: Muestra el mensaje enviado desde C# (ej: "Sesión expirada")
                 HotelAlert.fire({
                     icon: 'error',
                     title: 'ERROR DE SISTEMA',
-                    text: 'No se pudo procesar el cambio. Es posible que la sesi\u00F3n haya expirado.' // sesión
+                    text: data.message || 'No se pudo procesar el cambio.'
                 });
             }
         })
         .catch(error => {
-            console.error('Error:', error);
+            // ERROR DE RED/PARSING: Si el servidor falla catastróficamente
+            console.error('Error Crítico:', error);
             HotelAlert.fire({
                 icon: 'error',
-                title: 'ERROR DE CONEXI\u00D3N', // CONEXIÓN
+                title: 'ERROR DE CONEXI\u00D3N',
                 text: 'Hubo un fallo al comunicar con el servidor de HotelApp.'
             });
         });

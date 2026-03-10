@@ -5,20 +5,25 @@ using System.Text;
 
 namespace Hotel
 {
+    public class ResultadoSolicitud
+    {
+        public bool Exito { get; set; }
+        public string Mensaje { get; set; }
+        public string TokenGenerado { get; set; }
+    }
     public class Restablecer
     {
         private const int Iteraciones = 100000;
         private const int MinutosExpira = 15;
 
-        public string Solicitar(string correo)
+        public ResultadoSolicitud Solicitar(string correo)
         {
             using (var db = new HOTEL0Entities())
             {
-                // 1. Validar existencia del usuario
                 var usr = db.Usuario.FirstOrDefault(u => u.correo_usuario == correo);
-                if (usr == null) return "Correo no encontrado.";
+                if (usr == null)
+                    return new ResultadoSolicitud { Exito = false, Mensaje = "Correo no encontrado." };
 
-                // 2. Generar datos de recuperación
                 string tokenLimpio = GenerarTokenSimple();
                 string hashToken = GenerarSha256(tokenLimpio);
 
@@ -33,24 +38,23 @@ namespace Hotel
                 };
 
                 db.Recuperacion.Add(rec);
-                db.SaveChanges(); // Persistencia en DB
+                db.SaveChanges();
 
-                // 3. Integración con el sistema de envío de correos
                 try
                 {
-                    // Generamos el HTML usando tu template y el token generado
                     string htmlBody = ObtenerTemplateEmail(tokenLimpio, MinutosExpira);
-
-                    // Realizamos el envío real
                     Email.Enviar(correo, "Restablecimiento de acceso - HotelApp", htmlBody);
 
-                    return "Éxito: Se ha enviado un código de seguridad a tu correo.";
+                    return new ResultadoSolicitud
+                    {
+                        Exito = true,
+                        Mensaje = "Se ha enviado un código a tu correo.",
+                        TokenGenerado = tokenLimpio // <--- CLAVE: Devolvemos el token al controlador
+                    };
                 }
                 catch (Exception ex)
                 {
-                    // Registramos el error y notificamos al usuario para que no se quede esperando
-                    // Nota: En un entorno real, usarías un logger (como NLog o Serilog)
-                    return "Error al enviar el correo: " + ex.Message;
+                    return new ResultadoSolicitud { Exito = false, Mensaje = "Error de envío: " + ex.Message };
                 }
             }
         }

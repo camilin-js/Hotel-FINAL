@@ -1,77 +1,89 @@
 ﻿using Hotel;
 using System;
+using System.Net;
 using System.Web.Mvc;
 
-[RoutePrefix("Recuperacion")]
-public class RecuperacionController : Controller
+namespace Hotel.Controllers
 {
-    [HttpPost]
-    [Route("SolicitarToken")]
-    public JsonResult SolicitarToken(string correo)
+    [RoutePrefix("Recuperacion")]
+    public class RecuperacionController : Controller
     {
-        try
-        {
-            var servicio = new Restablecer();
-            string resultado = servicio.Solicitar(correo);
+        // Instancia única para consistencia en todo el flujo
+        private readonly Restablecer _servicio = new Restablecer();
 
-            if (resultado.StartsWith("Éxito"))
+        [HttpPost]
+        [Route("SolicitarToken")]
+        public JsonResult SolicitarToken(string correo)
+        {
+            try
             {
-                return Json(new { success = true, message = resultado });
+                // CORRECCIÓN CS0029: Capturamos el objeto completo, no un string
+                ResultadoSolicitud resultado = _servicio.Solicitar(correo);
+
+                if (resultado.Exito)
+                {
+                    // Vital: Guardamos el token en sesión para que el flujo sea seguro
+                    Session["TokenRecuperacion"] = resultado.TokenGenerado;
+                    return Json(new { success = true, message = resultado.Mensaje });
+                }
+
+                return Json(new { success = false, message = resultado.Mensaje });
             }
-            return Json(new { success = false, message = resultado });
-        }
-        catch (Exception ex)
-        {
-            return Json(new { success = false, message = "Error interno: " + ex.Message });
-        }
-    }
-
-    [HttpPost]
-    [Route("GuardarNuevaClave")]
-    public ActionResult GuardarNuevaClave(string nuevaClave)
-    {
-        string token = Session["TokenRecuperacion"] as string;
-
-        if (string.IsNullOrWhiteSpace(token))
-        {
-            return new HttpStatusCodeResult(401, "La sesión ha expirado.");
-        }
-
-        try
-        {
-            var servicio = new Restablecer();
-            bool cambiado = servicio.EjecutarCambio(token, nuevaClave);
-
-            if (cambiado)
+            catch (Exception ex)
             {
-                Session.Remove("TokenRecuperacion");
-                return new HttpStatusCodeResult(200);
+                return Json(new { success = false, message = "Error en el servidor: " + ex.Message });
             }
-            return new HttpStatusCodeResult(500, "No se pudo actualizar.");
         }
-        catch (Exception ex)
-        {
-            return new HttpStatusCodeResult(500, "Error crítico: " + ex.Message);
-        }
-    }
 
-    [HttpPost]
-    [Route("ValidarToken")]
-    public JsonResult ValidarToken(string token)
-    {
-        try
+        [HttpPost]
+        [Route("ValidarToken")]
+        public JsonResult ValidarToken(string token)
         {
-            var servicio = new Restablecer();
-            if (servicio.EsTokenValido(token))
+            try
             {
-                Session["TokenRecuperacion"] = token;
-                return Json(new { success = true });
+                if (_servicio.EsTokenValido(token))
+                {
+                    // Aseguramos el token validado en la sesión para el cambio de clave
+                    Session["TokenRecuperacion"] = token;
+                    return Json(new { success = true });
+                }
+                return Json(new { success = false, message = "El código es incorrecto o ha expirado." });
             }
-            return Json(new { success = false, message = "Código incorrecto o expirado." });
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error de validación: " + ex.Message });
+            }
         }
-        catch (Exception ex)
+
+        [HttpPost]
+        [Route("GuardarNuevaClave")]
+        public JsonResult GuardarNuevaClave(string nuevaClave)
         {
-            return Json(new { success = false, message = "Error: " + ex.Message });
+            // Recuperamos el token de la sesión del servidor
+            string token = Session["TokenRecuperacion"] as string;
+
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                return Json(new { success = false, message = "La sesión ha expirado. Por favor, solicita un nuevo código." });
+            }
+
+            try
+            {
+                bool cambiado = _servicio.EjecutarCambio(token, nuevaClave);
+
+                if (cambiado)
+                {
+                    // Limpieza de seguridad: El token ya no debe ser usable tras el éxito
+                    Session.Remove("TokenRecuperacion");
+                    return Json(new { success = true, message = "Contraseña actualizada exitosamente." });
+                }
+
+                return Json(new { success = false, message = "No se pudo actualizar la contraseña. El código ya no es válido." });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error crítico: " + ex.Message });
+            }
         }
     }
 }
