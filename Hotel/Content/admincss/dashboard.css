@@ -23,7 +23,28 @@
     --shadow-md: 0 4px 20px rgba(11, 95, 165, 0.08);
     --shadow-lg: 0 10px 30px rgba(11, 95, 165, 0.12);
 }
+/* Clase específica para forzar texto blanco en áreas de fondo oscuro o si lo deseas así */
+.texto-blanco {
+    color: #ffffff !important;
+}
+/* Esto fuerza a que todo lo que esté dentro de la tarjeta de bienvenida sea blanco */
+.welcome-card,
+.welcome-card h1,
+.welcome-card p,
+.welcome-card .stat-number,
+.welcome-card .stat-label {
+    color: #ffffff !important;
+}
 
+/* Y esta clase extra por si quieres usarla en otros lados */
+.texto-blanco {
+    color: #ffffff !important;
+}
+/* Aplicación directa a los elementos que mencionaste */
+.welcome-content h1,
+.welcome-content p {
+    color: #ffffff !important;
+}
 /* Reset y Estilos Globales */
 * {
     margin: 0;
@@ -842,3 +863,70 @@ table {
     background: rgba(239, 68, 68, 0.1);
     color: #ef4444;
 }
+/* ============================================================
+   ANIMACIONES Y EFECTOS DE MOVIMIENTO (Nuevos)
+   ============================================================ */
+
+/* Animación de entrada para elementos */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Efecto de brillo tipo "shimmer" (útil para skeletons) */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Animación de entrada lateral */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Clases de utilidad para aplicar las animaciones */
+.animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+/* Estilo para el estado de carga (Skeleton) */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: 8px;
+}
+
+/* Efecto hover global para botones y tarjetas */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(11, 95, 165, 0.15);
+    }

@@ -147,6 +147,20 @@ function renderTypeChart(porTipoData) {
     const labels = porTipoData ? porTipoData.map(d => d.Tipo) : ['Sin datos'];
     const values = porTipoData ? porTipoData.map(d => d.Cantidad) : [1];
 
+    // Función para generar colores únicos dinámicamente sin repetirlos
+    const generarColoresUnicos = (cantidad) => {
+        const colores = [];
+        for (let i = 0; i < cantidad; i++) {
+            // Usamos el círculo cromático (360 grados) para generar tonos distintos
+            // El paso de 360/cantidad asegura una distribución uniforme de colores
+            const hue = Math.floor((360 / cantidad) * i);
+            colores.push(`hsl(${hue}, 70%, 50%)`);
+        }
+        return colores;
+    };
+
+    const backgroundColors = generarColoresUnicos(labels.length);
+
     if (typeChart) typeChart.destroy();
 
     typeChart = new Chart(ctx, {
@@ -155,16 +169,23 @@ function renderTypeChart(porTipoData) {
             labels: labels,
             datasets: [{
                 data: values,
-                backgroundColor: ['#0B5FA5', '#3FB3FF', '#10b981', '#f59e0b', '#ef4444'],
-                borderWidth: 2,
-                borderColor: '#ffffff'
+                backgroundColor: backgroundColors,
+                borderWidth: 2,           // Diseño original solicitado
+                borderColor: '#ffffff',    // Diseño original solicitado
+                hoverOffset: 15            // Animación solicitada
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'right', labels: { usePointStyle: true } }
+                legend: {
+                    position: 'right',
+                    labels: {
+                        usePointStyle: true,
+                        font: { family: "'Inter', sans-serif" }
+                    }
+                }
             }
         }
     });
