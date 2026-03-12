@@ -10,11 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="~/Content/css/design-system.css">
     <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
-    <link rel="stylesheet" href="~/Content/admincss/habitaciones.css">
 
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -102,221 +99,95 @@
             <div class="content">
                 <div class="welcome-card">
                     <div class="welcome-content">
-                        <h1>¡Bienvenido al Control de HotelApp! 👋</h1>
-                        <p>Resumen operativo de hoy: Habitaciones, huéspedes y facturación.</p>
+                        <h1 class="texto-blanco">¡Bienvenido al Control de HotelApp! 👋</h1>
+                        <p class="texto-blanco">Resumen operativo de hoy: Habitaciones, huéspedes y estado de inventario.</p>
                     </div>
-                    <div class="welcome-stats">
+                    <div class="welcome-stats" style="display: none;">
                         <div class="stat-item">
-                            <span class="stat-number">12</span>
+                            <span class="stat-number">--</span>
                             <span class="stat-label">Check-ins Hoy</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">$4.2K</span>
-                            <span class="stat-label">Ingresos del Día</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-door-open"></i>
-                        </div>
+                        <div class="stat-icon"><i class="fas fa-door-open"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value">48</span>
+                            <span class="stat-value loading-state" id="total-hab"></span>
                             <span class="stat-name">Total Habitaciones</span>
-                            <span class="stat-change">95% Ocupación actual</span>
+                            <span class="stat-change" id="ocupacion-val">Calculando...</span>
                         </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-user-check"></i>
-                        </div>
+                    </div> <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-user-check"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value">154</span>
+                            <span class="stat-value loading-state" id="huespedes-act"></span>
                             <span class="stat-name">Huéspedes Activos</span>
-                            <span class="stat-change">↑ 4.2% vs semana pasada</span>
+                            <span class="stat-change">En el hotel ahora</span>
                         </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
+                    </div> <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-broom"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value">82</span>
-                            <span class="stat-name">Reservas del Mes</span>
-                            <span class="stat-change">↑ 12.0% vs mes anterior</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-broom"></i>
-                        </div>
-                        <div class="stat-content">
-                            <span class="stat-value">5</span>
+                            <span class="stat-value loading-state" id="mantenimiento-count"></span>
                             <span class="stat-name">En Mantenimiento</span>
-                            <span class="stat-change">Requieren limpieza</span>
+                            <span class="stat-change">Requieren atención</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="charts-container">
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Ocupación Mensual</h3>
-                            <span class="chart-period">Temporada 2026</span>
-                        </div>
-                        <div class="chart-content">
-                            <canvas id="monthlyReservesChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="chart-card">
-                        <div class="chart-header">
-                            <h3>Habitaciones por Tipo</h3>
-                            <span class="chart-period">Distribución de inventario</span>
-                        </div>
-                        <div class="chart-content chart-pie">
-                            <canvas id="destinosTipoChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tables-container">
-                    <div class="table-card">
-                        <div class="table-header">
-                            <h3>Últimas Reservas</h3>
-                            <a href="#" class="ver-todas">Ver bitácora completa →</a>
-                        </div>
-                        <div class="table-content">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>HUÉSPED</th>
-                                        <th>HABITACIÓN</th>
-                                        <th>CHECK-OUT</th>
-                                        <th>TOTAL</th>
-                                        <th>ESTADO</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>RES-901</td>
-                                        <td>María García</td>
-                                        <td>Suite 402</td>
-                                        <td>2026-03-07</td>
-                                        <td>$320</td>
-                                        <td><span class="badge confirmada">Ocupada</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>RES-902</td>
-                                        <td>Carlos Martínez</td>
-                                        <td>Doble 205</td>
-                                        <td>2026-03-06</td>
-                                        <td>$540</td>
-                                        <td><span class="badge confirmada">Ocupada</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>RES-903</td>
-                                        <td>Ana López</td>
-                                        <td>Sencilla 101</td>
-                                        <td>2026-03-05</td>
-                                        <td>$180</td>
-                                        <td><span class="badge pendiente">Check-out</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>RES-904</td>
-                                        <td>Jorge Pérez</td>
-                                        <td>Suite 405</td>
-                                        <td>2026-03-10</td>
-                                        <td>$95</td>
-                                        <td><span class="badge cancelada">Cancelada</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>RES-905</td>
-                                        <td>Laura Rodríguez</td>
-                                        <td>Doble 303</td>
-                                        <td>2026-03-08</td>
-                                        <td>$210</td>
-                                        <td><span class="badge confirmada">Ocupada</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="table-card top-destinos">
-                        <div class="table-header">
-                            <h3>Habitaciones Más Solicitadas</h3>
-                            <a href="#" class="ver-todas">Ver ranking →</a>
-                        </div>
-                        <div class="destinos-list">
-                            <div class="destino-item">
-                                <div class="destino-rank">1</div>
-                                <div class="destino-imagen">
-                                    <i class="fas fa-crown" style="font-size: 1.5rem; color: gold;"></i>
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Ocupación Mensual</h3>
+                                    <span class="chart-period">Temporada 2026</span>
                                 </div>
-                                <div class="destino-info">
-                                    <h4>Suite Presidencial</h4>
-                                    <span class="destino-visitas">28 reservas/mes</span>
-                                </div>
-                                <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.9
+                                <div class="chart-content">
+                                    <canvas id="monthlyReservesChart"></canvas>
                                 </div>
                             </div>
 
-                            <div class="destino-item">
-                                <div class="destino-rank">2</div>
-                                <div class="destino-imagen">
-                                    <i class="fas fa-gem" style="font-size: 1.5rem; color: silver;"></i>
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Habitaciones por Tipo</h3>
+                                    <span class="chart-period">Distribución de inventario</span>
                                 </div>
-                                <div class="destino-info">
-                                    <h4>Doble Ejecutiva</h4>
-                                    <span class="destino-visitas">24 reservas/mes</span>
-                                </div>
-                                <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.8
+                                <div class="chart-content chart-pie">
+                                    <canvas id="destinosTipoChart"></canvas>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="destino-item">
-                                <div class="destino-rank">3</div>
-                                <div class="destino-imagen">
-                                    <i class="fas fa-bed" style="font-size: 1.5rem; color: #cd7f32;"></i>
+                        <div class="tables-container">
+                            <div class="table-card" style="width: 100%;">
+                                <div class="table-header">
+                                    <h3>Últimas Reservas</h3>
+                                    <a href="@Url.Action("Reservas", "Admin")" class="ver-todas">Gestionar Reservas →</a>
                                 </div>
-                                <div class="destino-info">
-                                    <h4>Estándar Twin</h4>
-                                    <span class="destino-visitas">19 reservas/mes</span>
-                                </div>
-                                <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.5
-                                </div>
-                            </div>
-
-                            <div class="destino-item">
-                                <div class="destino-rank">4</div>
-                                <div class="destino-imagen">
-                                    <i class="fas fa-leaf" style="font-size: 1.5rem; color: green;"></i>
-                                </div>
-                                <div class="destino-info">
-                                    <h4>Eco-Habitación</h4>
-                                    <span class="destino-visitas">15 reservas/mes</span>
-                                </div>
-                                <div class="destino-rating">
-                                    <i class="fas fa-star"></i> 4.7
+                                <div class="table-content">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>HUÉSPED</th>
+                                                <th>HABITACIÓN</th>
+                                                <th>ESTADO</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="reservas-table-body">
+                                            <tr>
+                                                <td colspan="4" style="text-align:center; padding:30px; opacity:0.6;">
+                                                    <i class="fas fa-satellite-dish fa-pulse" style="color: var(--color-secondary);"></i>
+                                                    Esperando sincronización de base de datos...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
         </main>
     </div>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <script src="~/Scripts/adminjs/dashboard.js"></script>
     <script src="~/Scripts/adminjs/habitaciones.js"></script>

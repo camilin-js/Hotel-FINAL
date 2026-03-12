@@ -1,89 +1,178 @@
-﻿// Gráfico de Reservas Mensuales
-function initMonthlyReservesChart() {
-    const canvas = document.getElementById('monthlyReservesChart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+﻿/**
+ * HotelApp - Dashboard Management
+ * Manejo de estadísticas, gráficos e interactividad de usuario.
+ */
 
-    new Chart(ctx, {
+// Variables globales para instancias de gráficos
+let monthlyChart = null;
+let typeChart = null;
+
+// 1. Inicialización principal
+document.addEventListener('DOMContentLoaded', function () {
+    // Ejecución inicial
+    initDashboard();
+
+    // Configuración de actualización automática cada 60 segundos
+    setInterval(loadDashboardData, 60000);
+});
+
+function initDashboard() {
+    loadDashboardData();   // Carga inicial de datos
+    updateDate();          // Muestra fecha
+    setupMenuToggle();     // Sidebar
+    setupLogout();         // Cerrar sesión
+}
+
+// 2. Sincronización con el Servidor
+async function loadDashboardData() {
+    console.log("HotelApp: Actualizando centro de mando...");
+
+    try {
+        // Opción: Añadir un timestamp a la URL para evitar caché del navegador (opcional pero recomendado)
+        const response = await fetch('/Dashboard/GetDashboardData?t=' + new Date().getTime());
+        if (!response.ok) throw new Error('Servidor no disponible');
+
+        const data = await response.json();
+
+        if (data && data.success !== false) {
+            updateStatsCards(data.stats);
+            renderMonthlyChart(data.mensual);
+            renderTypeChart(data.porTipo);
+            updateReservasTable(data.ultimasReservas);
+            setupTableInteractivity();
+        } else {
+            handleDashboardError();
+        }
+    } catch (error) {
+        console.error("HotelApp Error:", error);
+        handleDashboardError();
+    }
+}
+
+// 3. Componentes de UI: Estadísticas y Tablas
+function updateStatsCards(stats) {
+    if (!stats) return;
+
+    const elements = {
+        'total-hab': stats.TotalHabitaciones,
+        'huespedes-act': stats.HuespedesActivos,
+        'mantenimiento-count': stats.Mantenimiento
+    };
+
+    for (const [id, value] of Object.entries(elements)) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.textContent = value ?? '0';
+            // AQUÍ EL CAMBIO: Quitamos la clase de carga al actualizar el valor
+            el.classList.remove('loading-state');
+        }
+    }
+
+    const ocupacion = document.getElementById('ocupacion-val');
+    if (ocupacion) {
+        ocupacion.textContent = `${stats.OcupacionActual || 0}% Ocupación actual`;
+    }
+}
+function updateReservasTable(reservas) {
+    const tableBody = document.getElementById('reservas-table-body');
+    if (!tableBody) return;
+
+    if (!reservas || reservas.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center; padding:30px; opacity:0.6;">
+                    No hay movimientos registrados hoy.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    tableBody.innerHTML = ''; // Limpiar placeholders
+
+    reservas.forEach(reserva => {
+        // Normalización de estados para CSS
+        const estadoRaw = reserva.Estado || 'Pendiente';
+        const badgeClass = estadoRaw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><span class="res-id">${reserva.Id}</span></td>
+            <td><strong>${reserva.Huesped}</strong></td>
+            <td>${reserva.Habitacion}</td>
+            <td><span class="badge ${badgeClass}">${estadoRaw}</span></td>
+        `;
+        tableBody.appendChild(tr);
+    });
+}
+
+// 4. Lógica de Gráficos (Chart.js)
+function renderMonthlyChart(mensualData) {
+    const ctx = document.getElementById('monthlyReservesChart')?.getContext('2d');
+    if (!ctx) return;
+
+    const mesesLabels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    const labels = mensualData ? mensualData.map(d => mesesLabels[d.Mes - 1]) : [];
+    const values = mensualData ? mensualData.map(d => d.Cantidad) : [];
+
+    if (monthlyChart) monthlyChart.destroy();
+
+    monthlyChart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: ['Ago', 'Sep', 'Oct', 'Nov', 'Dic', 'Ene', 'Feb'],
+            labels: labels,
             datasets: [{
                 label: 'Reservas',
-                data: [40, 55, 65, 45, 90, 75, 85],
+                data: values,
                 backgroundColor: '#3FB3FF',
-                borderColor: '#3FB3FF',
-                borderRadius: 6,
-                borderWidth: 0,
-                tension: 0.4
+                borderRadius: 6
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    backgroundColor: '#0B5FA5',
-                    padding: 12,
-                    titleFont: { size: 13, weight: 'bold' },
-                    bodyFont: { size: 12 },
-                    cornerRadius: 6,
-                    displayColors: false
-                }
-            },
+            plugins: { legend: { display: false } },
             scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    grid: {
-                        color: '#f0f0f0',
-                        drawBorder: false
-                    },
-                    ticks: {
-                        font: { size: 12 },
-                        color: '#667085',
-                        stepSize: 25
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false,
-                        drawBorder: false
-                    },
-                    ticks: {
-                        font: { size: 12 },
-                        color: '#667085'
-                    }
-                }
+                y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                x: { grid: { display: false } }
             }
         }
     });
 }
 
-// Gráfico de Destinos por Tipo
-function initDestinosTipoChart() {
-    const canvas = document.getElementById('destinosTipoChart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+function renderTypeChart(porTipoData) {
+    const ctx = document.getElementById('destinosTipoChart')?.getContext('2d');
+    if (!ctx) return;
 
-    new Chart(ctx, {
+    const labels = porTipoData ? porTipoData.map(d => d.Tipo) : ['Sin datos'];
+    const values = porTipoData ? porTipoData.map(d => d.Cantidad) : [1];
+
+    // Función para generar colores únicos dinámicamente sin repetirlos
+    const generarColoresUnicos = (cantidad) => {
+        const colores = [];
+        for (let i = 0; i < cantidad; i++) {
+            // Usamos el círculo cromático (360 grados) para generar tonos distintos
+            // El paso de 360/cantidad asegura una distribución uniforme de colores
+            const hue = Math.floor((360 / cantidad) * i);
+            colores.push(`hsl(${hue}, 70%, 50%)`);
+        }
+        return colores;
+    };
+
+    const backgroundColors = generarColoresUnicos(labels.length);
+
+    if (typeChart) typeChart.destroy();
+
+    typeChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Playa', 'Montaña', 'Ciudad', 'Naturaleza', 'Cultural'],
+            labels: labels,
             datasets: [{
-                data: [35, 25, 20, 15, 5],
-                backgroundColor: [
-                    '#0B5FA5',
-                    '#3FB3FF',
-                    '#10b981',
-                    '#f59e0b',
-                    '#ef4444'
-                ],
-                borderColor: '#ffffff',
-                borderWidth: 2
+                data: values,
+                backgroundColor: backgroundColors,
+                borderWidth: 2,           // Diseño original solicitado
+                borderColor: '#ffffff',    // Diseño original solicitado
+                hoverOffset: 15            // Animación solicitada
             }]
         },
         options: {
@@ -93,146 +182,91 @@ function initDestinosTipoChart() {
                 legend: {
                     position: 'right',
                     labels: {
-                        font: { size: 12 },
-                        color: '#374151',
-                        padding: 15,
                         usePointStyle: true,
-                        pointStyle: 'circle',
-                        boxes: 6
+                        font: { family: "'Inter', sans-serif" }
                     }
-                },
-                tooltip: {
-                    backgroundColor: '#0B5FA5',
-                    padding: 12,
-                    titleFont: { size: 13, weight: 'bold' },
-                    bodyFont: { size: 12 },
-                    cornerRadius: 6,
-                    displayColors: true
                 }
             }
         }
     });
 }
 
-// Iniciar gráficos cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function () {
-    initMonthlyReservesChart();
-    initDestinosTipoChart();
-
-    // Event listeners
-    setupMenuToggle();
-    setupLogout();
-});
-
-// Toggle del menú en dispositivos móviles
+// 5. Utilidades y Control de Interfaz
 function setupMenuToggle() {
     const toggleBtn = document.querySelector('.hamburger-btn');
     const sidebar = document.querySelector('.sidebar');
-
     if (!toggleBtn || !sidebar) return;
 
-    toggleBtn.addEventListener('click', function () {
-
-        if (window.innerWidth <= 768) {
-            sidebar.classList.toggle('active');   // Móvil → overlay
-        } else {
-            sidebar.classList.toggle('collapsed'); // Desktop → contrae
+    toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+        // Para pantallas grandes, alterna colapso
+        if (window.innerWidth > 768) {
+            sidebar.classList.toggle('collapsed');
         }
-
     });
 }
 
-// Event para cerrar sesión
-/**
- * Configura la funcionalidad de cierre de sesión.
- * Utiliza SweetAlert2 para mantener la coherencia estética del diseño inmersivo.
- */
 function setupLogout() {
     const logoutBtn = document.querySelector('.logout-btn');
+    if (!logoutBtn) return;
 
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-
-            // Usamos la configuración de alerta inmersiva ya definida en tu proyecto
-            customAlert({
-                title: '¿Finalizar sesión?',
-                text: 'Tu aventura actual se guardará de forma segura.',
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonText: 'Sí, salir',
-                cancelButtonText: 'Continuar explorando',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // Limpieza de datos de sesión
-                    localStorage.removeItem('token');
-                    localStorage.removeItem('user');
-
-                    // Redirección inmediata al login
-                    window.location.href = '../public/login.html';
-                }
-            });
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Cerrar sesión?',
+            text: "Se finalizará tu acceso actual a HotelApp.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, salir',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/Account/Logout';
+            }
         });
-    }
+    });
 }
 
-// Actualizar fecha en tiempo real
 function updateDate() {
-    const dateElement = document.querySelector('.date');
-    if (dateElement) {
-        const today = new Date();
+    const dateEl = document.querySelector('.date');
+    if (dateEl) {
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const formattedDate = today.toLocaleDateString('es-ES', options);
-        dateElement.textContent = formattedDate;
+        dateEl.textContent = new Date().toLocaleDateString('es-ES', options);
     }
 }
 
-updateDate();
-
-// Agregar interactividad a las tarjetas de destinos
-document.addEventListener('DOMContentLoaded', function () {
-    const destinoItems = document.querySelectorAll('.destino-item');
-
-    destinoItems.forEach(item => {
-        item.addEventListener('click', function () {
-            // Aquí puedes agregar lógica para ir al detalle del destino
-            // Destino clickeado
-        });
+function setupTableInteractivity() {
+    const rows = document.querySelectorAll('#reservas-table-body tr');
+    rows.forEach(row => {
+        if (row.cells.length > 1) { // Evitar filas de "No hay datos"
+            row.style.cursor = 'pointer';
+            row.onclick = () => {
+                const id = row.cells[0].innerText;
+                console.log(`Abriendo detalle de reserva: ${id}`);
+                // Aquí podrías abrir un modal o redirigir
+            };
+        }
     });
-});
-
-// Agregar interactividad a las filas de la tabla
-document.addEventListener('DOMContentLoaded', function () {
-    const tableRows = document.querySelectorAll('table tbody tr');
-
-    tableRows.forEach(row => {
-        row.addEventListener('hover', function () {
-            this.style.cursor = 'pointer';
-        });
-
-        row.addEventListener('click', function () {
-            // Aquí puedes agregar lógica para ver detalles de la reserva
-            // Fila de reserva clickeada
-        });
-    });
-});
-
-// Función para formatear números de moneda
-function formatCurrency(value) {
-    return new Intl.NumberFormat('es-CO', {
-        style: 'currency',
-        currency: 'COP'
-    }).format(value);
 }
 
-// Función para formatear en porcentajes
-function formatPercentage(value) {
-    return (value * 100).toFixed(1) + '%';
+function handleDashboardError() {
+    const ids = ['total-hab', 'huespedes-act', 'mantenimiento-count'];
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '!';
+    });
+
+    const table = document.getElementById('reservas-table-body');
+    if (table) {
+        table.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#ef4444; padding:20px;">
+            <i class="fas fa-wifi-slash"></i> Error de conexión con la base de datos.</td></tr>`;
+    }
 }
 
-// Exportar funciones para uso externo
-window.dashboardApp = {
-    formatCurrency,
-    formatPercentage
+// 6. API Global del Dashboard
+window.hotelApp = {
+    refresh: loadDashboardData,
+    formatCOP: (val) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(val)
 };
