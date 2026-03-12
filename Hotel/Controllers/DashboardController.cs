@@ -72,9 +72,20 @@ public class DashboardController : Controller
                     ultimasReservas
                 }, JsonRequestBehavior.AllowGet);
             }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            catch(Exception ex)
+{
+                // 1. Registro interno en el servidor para que el desarrollador lo vea en los logs
+                System.Diagnostics.Debug.WriteLine("Error en DashboardController: " + ex.ToString());
+
+                // 2. Respuesta limpia pero informativa para el navegador
+                // Esto permite que tu función JavaScript reciba un mensaje claro si algo falla
+                string errorDetalle = ex.Message + (ex.InnerException != null ? " | " + ex.InnerException.Message : "");
+
+                return Json(new
+                {
+                    success = false,
+                    message = "Error en la base de datos: " + errorDetalle
+                }, JsonRequestBehavior.AllowGet);
             }
         }
     }

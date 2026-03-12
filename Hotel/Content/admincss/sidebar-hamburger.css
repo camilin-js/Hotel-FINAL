@@ -1,4 +1,4 @@
-﻿/* ═════════════════════════════════════════════════════════════════════════════════
+/* ═════════════════════════════════════════════════════════════════════════════════
    SIDEBAR HAMBURGUESA UNIFICADO - Admin Panel
    Diseño Inmersivo 3D + Minimalismo Audaz + Microinteracciones
    ═════════════════════════════════════════════════════════════════════════════════ */
@@ -508,16 +508,48 @@
    GARANTIZAR NO CONFLICTOS - Especificidad Alta
    ───────────────────────────────────────────────────────────────────────────────── */
 
-/* Override de dashboard.css */
+/* Override de dashboard.css - Sidebar collapse correcto */
 .sidebar.collapsed {
+    width: 80px !important;
+    min-width: 80px !important;
+}
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .menu span,
+.sidebar.collapsed .sidebar-footer span {
     display: none !important;
 }
 
-    .sidebar.collapsed .logo-text,
-    .sidebar.collapsed .menu span,
-    .sidebar.collapsed .sidebar-footer span {
-        display: none !important;
-    }
+.sidebar.collapsed .menu a {
+    justify-content: center;
+    padding: 12px !important;
+}
+
+.sidebar.collapsed .menu i {
+    font-size: 20px;
+    margin: 0;
+}
+
+.sidebar.collapsed .logo-section {
+    padding: 20px 10px !important;
+    justify-content: center;
+}
+
+.sidebar.collapsed .logout-btn {
+    padding: 10px !important;
+}
+
+.sidebar.collapsed .logout-btn span {
+    display: none;
+}
+
+.sidebar.collapsed .user-info .user-text {
+    display: none;
+}
+
+.sidebar.collapsed .user-info {
+    justify-content: center;
+}
 
 /* Asegurar que el menu toggle desde dashboard.js no interfiera */
 .menu-toggle {
@@ -527,5 +559,9 @@
 @media (max-width: 768px) {
     .menu-toggle {
         display: flex !important;
+    }
+    
+    .sidebar.collapsed {
+        width: 250px !important;
     }
 }

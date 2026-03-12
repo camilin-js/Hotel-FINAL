@@ -204,7 +204,6 @@
     <Content Include="Content\admincss\servicios.css" />
     <Content Include="Content\admincss\sidebar-hamburger.css" />
     <Content Include="Content\clientecss\busqueda.css" />
-    <Content Include="Content\clientecss\cliente.css" />
     <Content Include="Content\clientecss\detalle.css" />
     <Content Include="Content\clientecss\detalle_hotel.css" />
     <Content Include="Content\clientecss\pago.css" />
@@ -301,7 +300,6 @@
     <Content Include="Views\cliente\factura.cshtml" />
     <Content Include="Views\cliente\reservas.cshtml" />
     <Content Include="Views\cliente\chatbot.cshtml" />
-    <Content Include="Content\clientecss\cliente.css" />
     <Content Include="Views\Shared\Error404.cshtml" />
     <Content Include="Views\Home\registro.cshtml" />
     <Content Include="Views\admin\dashboard.cshtml" />
@@ -313,7 +311,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="Views\Usuarios\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

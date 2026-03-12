@@ -1,4 +1,4 @@
-﻿/* ╔════════════════════════════════════════════════════════════════════════════════╗
+/* ╔════════════════════════════════════════════════════════════════════════════════╗
    ║ SISTEMA DE DISEÑO GLOBAL - TurismoApp                                          ║
    ║ Tendencias 2026: Diseño 3D Inmersivo, Minimalismo Audaz, Microinteracciones    ║
    ╚════════════════════════════════════════════════════════════════════════════════╝ */
@@ -615,6 +615,19 @@ textarea {
 .swal2-cancel {
     background: var(--color-border) !important;
     color: var(--color-text) !important;
+}
+
+/* Ajuste para botones dentro del Swal */
+.swal2-actions {
+    gap: var(--space-md) !important;
+    margin-top: var(--space-lg) !important;
+}
+
+/* Forzar que los botones de SweetAlert usen tu sistema */
+.swal2-confirm.btn-danger, 
+.swal2-cancel.btn-outline {
+    margin: 0 !important;
+    min-width: 120px;
 }
 
 /* ═════════════════════════════════════════════════════════════════════════════════

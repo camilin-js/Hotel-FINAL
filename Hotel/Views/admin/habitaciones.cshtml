@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -7,67 +7,63 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="~/Content/css/design-system.css">
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
     <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
-    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
     <link rel="stylesheet" href="~/Content/admincss/habitaciones.css">
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
-    <div class="container-fluid">
-        <aside class="sidebar">
-            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+    <div class="container-fluid" id="container-fluid">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
                     <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
-                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
-                    <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Administrativa</p>
+                    <h2>HotelApp</h2>
+                    <p>Gestion Administrativa</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Módulos</p>
+                <p>Modulos</p>
                 <ul>
                     <li><a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
                     <li><a href="@Url.Action("Habitaciones", "Admin")" class="active"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
-                    <li><a href="@Url.Action("Clientes", "Admin")"><i class="fas fa-user-friends"></i> <span>Huéspedes</span></a></li>
+                    <li><a href="@Url.Action("Clientes", "Admin")"><i class="fas fa-user-friends"></i> <span>Huespedes</span></a></li>
                     <li><a href="@Url.Action("Reservas", "Admin")"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
                     <li><a href="@Url.Action("Servicios", "Admin")"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
                 </ul>
             </nav>
 
-            <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.1);">
-                <div class="user-info" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
-                    <div class="avatar" style="width: 40px; height: 40px; background: var(--color-primary); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;">A</div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">A</div>
                     <div class="user-text">
-                        <p style="font-size: 13px; font-weight: 600; color: #fff; margin:0;">Admin Usuario</p>
-                        <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
+                        <p>Admin Usuario</p>
+                        <p>Administrador</p>
                     </div>
                 </div>
-                <a href="#" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
-                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
+                <a href="javascript:void(0)" data-logout-url="@Url.Action("Login", "Home")" class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesion</span>
                 </a>
             </div>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content" id="main-content">
             <div class="top-navbar">
-                <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                <button class="hamburger-btn" id="hamburger-btn"><i class="fas fa-bars"></i></button>
                 <div class="navbar-left">
-                    <div class="header-titles">
-                        <span class="page-title">Gestión de Habitaciones</span>
-                        <span class="date">@DateTime.Now.ToString("dddd, d 'de' MMMM 'de' yyyy")</span>
-                    </div>
+                    <span class="page-title">Gestion de Habitaciones</span>
+                    <span class="date" id="current-date"></span>
                 </div>
                 <div class="navbar-right">
                     <div class="user-profile">
-                        <div class="notification-icon"><i class="fas fa-bell"></i><span class="badge-count">3</span></div>
+                        <i class="fas fa-bell"></i>
                         <div class="avatar">A</div>
                     </div>
                 </div>
@@ -78,28 +74,28 @@
                     <div class="summary-card">
                         <div class="summary-icon icon-blue"><i class="fas fa-bed"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">24</span>
+                            <span class="summary-value" id="total-hab-summary">--</span>
                             <span class="summary-label">Total Habitaciones</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-green"><i class="fas fa-check-circle"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">18</span>
+                            <span class="summary-value" id="disponibles-summary">--</span>
                             <span class="summary-label">Disponibles</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-yellow"><i class="fas fa-door-open"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">04</span>
+                            <span class="summary-value" id="ocupadas-summary">--</span>
                             <span class="summary-label">Ocupadas</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-purple"><i class="fas fa-tools"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value">02</span>
+                            <span class="summary-value" id="mantenimiento-summary">--</span>
                             <span class="summary-label">En Mantenimiento</span>
                         </div>
                     </div>
@@ -110,55 +106,82 @@
                         <div class="search-filters">
                             <div class="search-box">
                                 <i class="fas fa-search"></i>
-                                <input type="text" placeholder="Buscar por número o categoría...">
+                                <input type="text" id="search-input" placeholder="Buscar habitacion...">
                             </div>
-                            <div class="filter-chips">
-                                <button class="chip active">Todas</button>
-                                <button class="chip">Sencilla</button>
-                                <button class="chip">Doble</button>
-                                <button class="chip">Suite</button>
+                            <div class="filter-chips" id="filter-chips">
+                                <!-- Filtros dinamicos -->
                             </div>
                         </div>
-                        <button class="btn-register" onclick="location.href='@Url.Action("Crear", "Habitaciones")'">
-                            <i class="fas fa-plus"></i> Registrar Habitación
+                        <button class="btn-register">
+                            <i class="fas fa-plus"></i> Nueva Habitacion
                         </button>
                     </div>
                 </div>
 
-                <div class="restaurants-grid">
-                    <div class="restaurant-card">
-                        <div class="card-image">
-                            <img src="https://images.unsplash.com/photo-1591088398332-8a77d397ef84?auto=format&fit=crop&w=600&q=80"
-                                 onerror="this.src='https://via.placeholder.com/600x400?text=Habitación';">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-header">
-                                <h3 class="restaurant-title">Suite Presidencial #101</h3>
-                                <span class="category-label text-blue">Suite</span>
-                            </div>
-                            <div class="location">
-                                <i class="fas fa-bed"></i> <span>Capacidad: 2 personas</span>
-                            </div>
-                            <p class="description">Jacuzzi privado, vista al mar y minibar premium.</p>
-                            <div class="card-footer-stats">
-                                <div class="rating"><i class="fas fa-dollar-sign text-yellow"></i> <span>$580.000</span></div>
-                                <div class="hours"><i class="fas fa-check-circle"></i> <span>Disponible</span></div>
-                                <span class="status-badge active">Activa</span>
-                            </div>
-                            <div class="card-actions">
-                                <button class="btn-action view" title="Ver"><i class="far fa-eye"></i> Ver</button>
-                                <button class="btn-action edit" title="Editar"><i class="far fa-edit"></i> Editar</button>
-                                <button class="btn-action disable" title="Dar de baja"><i class="far fa-trash-can"></i> Baja</button>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Grid de tarjetas dinamicas -->
+                <div class="rooms-grid" id="rooms-grid">
+                    <!-- Las tarjetas se generan desde JavaScript -->
                 </div>
             </div>
         </main>
     </div>
 
-    <script src="~/Scripts/js/sweetalert-config.js"></script>
-    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <!-- Modal para ver/editar habitacion -->
+    <div class="modal-overlay" id="habitacion-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-image-wrapper">
+                <img id="modal-img" src="" alt="">
+                <span id="modal-badge" class="category-badge"></span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-title-row">
+                    <h2 id="modal-title">Habitacion #--</h2>
+                    <span id="modal-status" class="status-badge"></span>
+                </div>
+                <div class="modal-info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-bed"></i>
+                        <div>
+                            <span class="info-label">Tipo</span>
+                            <span class="info-value" id="modal-tipo">--</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="info-label">Capacidad</span>
+                            <span class="info-value" id="modal-capacidad">--</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <span class="info-label">Precio/Noche</span>
+                            <span class="info-value" id="modal-precio">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descripcion</label>
+                    <p id="modal-desc" class="description">--</p>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="modal-estado" class="form-control">
+                        <option value="true">Activa / Disponible</option>
+                        <option value="false">Mantenimiento</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="btn-guardar">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="~/Scripts/adminjs/habitaciones.js"></script>
 </body>
 </html>

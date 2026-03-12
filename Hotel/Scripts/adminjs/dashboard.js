@@ -1,4 +1,4 @@
-﻿/**
+/**
  * HotelApp - Dashboard Management
  * Manejo de estadísticas, gráficos e interactividad de usuario.
  */
@@ -28,27 +28,35 @@ async function loadDashboardData() {
     console.log("HotelApp: Actualizando centro de mando...");
 
     try {
-        // Opción: Añadir un timestamp a la URL para evitar caché del navegador (opcional pero recomendado)
         const response = await fetch('/Dashboard/GetDashboardData?t=' + new Date().getTime());
-        if (!response.ok) throw new Error('Servidor no disponible');
+
+        // 1. Verificación de respuesta HTTP
+        if (!response.ok) throw new Error(`Error de servidor: ${response.status}`);
 
         const data = await response.json();
 
-        if (data && data.success !== false) {
+        // 2. Lógica robusta: Si falla el 'success', mostramos el error técnico en consola 
+        // pero NO necesariamente destruimos la UI si llegaron datos parciales
+        if (data && data.success === false) {
+            console.warn("Advertencia del servidor:", data.message);
+            // Solo disparamos el error visual si los datos críticos faltan
+            if (!data.stats) handleDashboardError();
+            return;
+        }
+
+        // 3. Renderizado seguro
+        if (data) {
             updateStatsCards(data.stats);
             renderMonthlyChart(data.mensual);
             renderTypeChart(data.porTipo);
             updateReservasTable(data.ultimasReservas);
             setupTableInteractivity();
-        } else {
-            handleDashboardError();
         }
     } catch (error) {
-        console.error("HotelApp Error:", error);
+        console.error("HotelApp Error crítico:", error);
         handleDashboardError();
     }
 }
-
 // 3. Componentes de UI: Estadísticas y Tablas
 function updateStatsCards(stats) {
     if (!stats) return;
@@ -63,8 +71,10 @@ function updateStatsCards(stats) {
         const el = document.getElementById(id);
         if (el) {
             el.textContent = value ?? '0';
-            // AQUÍ EL CAMBIO: Quitamos la clase de carga al actualizar el valor
             el.classList.remove('loading-state');
+        } else {
+            // Esto te salvará la vida al depurar en el futuro
+            console.error(`Error: El elemento con ID "${id}" no existe en el DOM.`);
         }
     }
 
@@ -211,24 +221,32 @@ function setupLogout() {
     if (!logoutBtn) return;
 
     logoutBtn.addEventListener('click', (e) => {
-        e.preventDefault();
+        e.preventDefault(); // Evita navegación inmediata
+
         Swal.fire({
-            title: '¿Cerrar sesión?',
-            text: "Se finalizará tu acceso actual a HotelApp.",
+            title: '¿FINALIZAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará.",
             icon: 'warning',
+            iconColor: '#ef4444',
             showCancelButton: true,
-            confirmButtonColor: '#ef4444',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Sí, salir',
-            cancelButtonText: 'Cancelar'
+            confirmButtonText: 'SÍ, SALIR',
+            cancelButtonText: 'NO, VOLVER',
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: 'btn-danger', // Asegúrate que esta clase exista en tu CSS
+                cancelButton: 'btn-success',
+                popup: 'swal-custom-popup'
+            }
         }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = '/Account/Logout';
+                const logoutUrl = logoutBtn.dataset.logoutUrl;
+                if (logoutUrl) {
+                    window.location.href = logoutUrl;
+                }
             }
         });
     });
 }
-
 function updateDate() {
     const dateEl = document.querySelector('.date');
     if (dateEl) {
