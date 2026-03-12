@@ -1047,3 +1047,34 @@ td {
     transform: translateY(-2px);
     filter: brightness(0.95);
 }
+
+/* Botón Guardar (Verde) */
+.modal-btn.btn-save {
+    background-color: #10B981; /* Verde esmeralda */
+    color: white;
+    border: none;
+}
+
+    .modal-btn.btn-save:hover {
+        background-color: #059669;
+    }
+
+/* Botón Cancelar (Rojo) */
+.modal-btn.btn-cancel {
+    background-color: #EF4444; /* Rojo suave */
+    color: white;
+    border: none;
+}
+
+    .modal-btn.btn-cancel:hover {
+        background-color: #DC2626;
+    }
+
+/* Estilo común para botones del modal */
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
