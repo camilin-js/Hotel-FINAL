@@ -1,0 +1,219 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using System.Data.Entity;
+using Hotel;
+
+namespace Hotel.Controllers
+{
+    public class HabitacionesController : Controller
+    {
+        public ActionResult Index()
+        {
+            return RedirectToAction("Habitaciones", "Habitaciones");
+        }
+
+        public ActionResult Habitaciones()
+        {
+            List<HabitacionViewModel> habitaciones = new List<HabitacionViewModel>();
+
+            using (var db = new HOTEL0Entities())
+            {
+                var habitacionesDB = db.Habitacion
+                    .Where(h => h.estado_habitacion == true)
+                    .ToList();
+
+                foreach (var h in habitacionesDB)
+                {
+                    habitaciones.Add(new HabitacionViewModel
+                    {
+                        id = h.id_habitacion,
+                        nombre = h.tipo_habitacion,
+                        capacidad = h.capacidad_habitacion,
+                        precio = h.precio_habitacion,
+                        descripcion = h.descripcion_habitacion,
+                        categoria = GetCategoria(h.tipo_habitacion),
+                        presupuesto = GetPresupuesto(h.precio_habitacion),
+                        vista = "ciudad",
+                        servicios = "wifi",
+                        rating = 4.5m
+                    });
+                }
+            }
+
+            ViewBag.Habitaciones = habitaciones;
+            return View("~/Views/cliente/habitaciones.cshtml");
+        }
+
+        public ActionResult Detalle(int id)
+        {
+            using (var db = new HOTEL0Entities())
+            {
+                var habitacionDB = db.Habitacion.Find(id);
+
+                if (habitacionDB == null)
+                {
+                    return HttpNotFound("Habitación no encontrada");
+                }
+
+                var habitacion = new HabitacionViewModel
+                {
+                    id = habitacionDB.id_habitacion,
+                    nombre = habitacionDB.tipo_habitacion,
+                    capacidad = habitacionDB.capacidad_habitacion,
+                    precio = habitacionDB.precio_habitacion,
+                    descripcion = habitacionDB.descripcion_habitacion,
+                    categoria = GetCategoria(habitacionDB.tipo_habitacion),
+                    presupuesto = GetPresupuesto(habitacionDB.precio_habitacion),
+                    vista = "ciudad",
+                    servicios = "wifi",
+                    rating = 4.5m
+                };
+
+                ViewBag.Habitacion = habitacion;
+            }
+
+            return View("~/Views/cliente/detalle.cshtml");
+        }
+
+        public ActionResult Pago(int id = 0)
+        {
+            var reservaTemp = TempData["ReservaTemp"] as ReservaTempViewModel;
+
+            if (reservaTemp == null && id > 0)
+            {
+                using (var db = new HOTEL0Entities())
+                {
+                    var habitacion = db.Habitacion.Find(id);
+                    if (habitacion != null)
+                    {
+                        int noches = 1;
+                        reservaTemp = new ReservaTempViewModel
+                        {
+                            id_habitacion = habitacion.id_habitacion,
+                            nombre_habitacion = habitacion.tipo_habitacion,
+                            precio_noche = habitacion.precio_habitacion,
+                            fecha_entrada = DateTime.Today.AddDays(1),
+                            fecha_salida = DateTime.Today.AddDays(1 + noches),
+                            noches = noches,
+                            total = habitacion.precio_habitacion * noches
+                        };
+                    }
+                }
+            }
+
+            if (reservaTemp == null)
+            {
+                return RedirectToAction("Habitaciones");
+            }
+
+            TempData["ReservaTemp"] = reservaTemp;
+            TempData.Keep("ReservaTemp");
+            ViewBag.ReservaTemp = reservaTemp;
+            return View("~/Views/cliente/pago.cshtml");
+        }
+
+        [HttpPost]
+        public ActionResult ConfirmarReserva(ReservaRequest request)
+        {
+            try
+            {
+                if (request.fecha_entrada >= request.fecha_salida)
+                {
+                    return Json(new { success = false, message = "La fecha de salida debe ser posterior a la fecha de entrada" });
+                }
+
+                if (request.fecha_entrada < DateTime.Today)
+                {
+                    return Json(new { success = false, message = "La fecha de entrada no puede ser anterior a hoy" });
+                }
+
+                using (var db = new HOTEL0Entities())
+                {
+                    var habitacion = db.Habitacion.Find(request.id_habitacion);
+                    if (habitacion == null)
+                    {
+                        return Json(new { success = false, message = "Habitación no encontrada" });
+                    }
+
+                    int noches = (request.fecha_salida - request.fecha_entrada).Days;
+                    decimal total = habitacion.precio_habitacion * noches;
+
+                    var reservaTemp = new ReservaTempViewModel
+                    {
+                        id_habitacion = request.id_habitacion,
+                        nombre_habitacion = habitacion.tipo_habitacion,
+                        precio_noche = habitacion.precio_habitacion,
+                        fecha_entrada = request.fecha_entrada,
+                        fecha_salida = request.fecha_salida,
+                        noches = noches,
+                        total = total
+                    };
+
+                    TempData["ReservaTemp"] = reservaTemp;
+                    TempData.Keep("ReservaTemp");
+
+                    return Json(new { success = true, redirectUrl = "/habitaciones/detalle/" + request.id_habitacion + "/pago" });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error: " + ex.Message });
+            }
+        }
+
+        private string GetCategoria(string tipo)
+        {
+            if (string.IsNullOrEmpty(tipo)) return "doble";
+            switch (tipo.ToLower())
+            {
+                case "presidencial": return "presidencial";
+                case "suite": return "junior";
+                case "doble": return "doble";
+                case "individual": return "individual";
+                case "familiar": return "familiar";
+                default: return "doble";
+            }
+        }
+
+        private string GetPresupuesto(decimal precio)
+        {
+            if (precio >= 500) return "lujo";
+            if (precio >= 250) return "premium";
+            return "economico";
+        }
+    }
+
+    public class HabitacionViewModel
+    {
+        public int id { get; set; }
+        public string nombre { get; set; }
+        public int capacidad { get; set; }
+        public decimal precio { get; set; }
+        public string descripcion { get; set; }
+        public string categoria { get; set; }
+        public string presupuesto { get; set; }
+        public string vista { get; set; }
+        public string servicios { get; set; }
+        public decimal rating { get; set; }
+    }
+
+    public class ReservaTempViewModel
+    {
+        public int id_habitacion { get; set; }
+        public string nombre_habitacion { get; set; }
+        public decimal precio_noche { get; set; }
+        public DateTime fecha_entrada { get; set; }
+        public DateTime fecha_salida { get; set; }
+        public int noches { get; set; }
+        public decimal total { get; set; }
+    }
+
+    public class ReservaRequest
+    {
+        public int id_habitacion { get; set; }
+        public DateTime fecha_entrada { get; set; }
+        public DateTime fecha_salida { get; set; }
+    }
+}

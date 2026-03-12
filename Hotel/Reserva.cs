@@ -32,7 +32,7 @@ namespace Hotel
         public virtual ICollection<Factura> Factura { get; set; }
         public virtual Habitacion Habitacion { get; set; }
         public virtual Usuario Usuario { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldReadOnly")]
         public virtual ICollection<Reserva_Servicio> Reserva_Servicio { get; set; }
     }
 }

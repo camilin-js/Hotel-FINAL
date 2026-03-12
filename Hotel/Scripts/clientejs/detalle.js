@@ -3,8 +3,9 @@ document.addEventListener('DOMContentLoaded', function () {
     initGallery();
     initFavorite();
     initExtraServices(); // Maneja checkboxes y suma de servicios extra
-    initReserve();       // Botón Reservar → modal → sessionStorage → pago
+    initReserveModal();  // Botón Reservar → modal fechas → controlador → pago
     initNavDropdowns();  // Dropdowns de navbar (notificaciones, perfil)
+    initFechasModal();   // Modal de fechas integrado
     initLucide();
 });
 
@@ -70,18 +71,127 @@ function initFavorite() {
     }
 }
 
-/* ══════════════════════════════════════════════════
-   BOTÓN RESERVAR → MODAL → sessionStorage → /pago
+/* ═════════════════════════════════════════════════=
+   BOTÓN RESERVAR → MODAL → CONTROLADOR → PAGO
    ══════════════════════════════════════════════════ */
 
-function initReserve() {
-    // El botón principal del sidebar
+function initReserveModal() {
     const reserveBtn = document.getElementById('reserve-btn');
     if (!reserveBtn) return;
 
     reserveBtn.addEventListener('click', function () {
         abrirModalReserva();
     });
+}
+
+function initFechasModal() {
+    const fechasModal = document.getElementById('fechas-modal-overlay');
+    if (!fechasModal) return;
+
+    const closeBtn = document.getElementById('fechas-modal-close');
+    const form = document.getElementById('fechas-form');
+    const fechaEntrada = document.getElementById('fecha_entrada');
+    const fechaSalida = document.getElementById('fecha_salida');
+    const idHabitacion = document.getElementById('id_habitacion');
+    const resumenFechas = document.getElementById('resumen-fechas');
+    const nochesCount = document.getElementById('noches-count');
+    const totalReserva = document.getElementById('total-reserva');
+    const errorDiv = document.getElementById('fechas-error');
+    const priceInput = document.getElementById('precio_base');
+    const precioNoche = priceInput ? parseFloat(priceInput.value) : 0;
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            fechasModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+    }
+
+    fechasModal.addEventListener('click', function (e) {
+        if (e.target === fechasModal) {
+            fechasModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    });
+
+    function actualizarResumen() {
+        if (fechaEntrada.value && fechaSalida.value && fechaSalida.value > fechaEntrada.value) {
+            const entrada = new Date(fechaEntrada.value);
+            const salida = new Date(fechaSalida.value);
+            const noches = Math.round((salida - entrada) / (1000 * 60 * 60 * 24));
+            const total = precioNoche * noches;
+            
+            nochesCount.textContent = noches;
+            totalReserva.textContent = '$' + total.toLocaleString();
+            resumenFechas.style.display = 'block';
+            errorDiv.style.display = 'none';
+        } else {
+            resumenFechas.style.display = 'none';
+        }
+    }
+
+    fechaEntrada.addEventListener('change', function () {
+        if (fechaSalida.value && fechaSalida.value <= this.value) {
+            fechaSalida.value = '';
+        }
+        fechaSalida.min = this.value;
+        actualizarResumen();
+    });
+
+    fechaSalida.addEventListener('change', actualizarResumen);
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            errorDiv.style.display = 'none';
+
+            if (!fechaEntrada.value || !fechaSalida.value) {
+                errorDiv.textContent = 'Por favor selecciona ambas fechas';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (fechaSalida.value <= fechaEntrada.value) {
+                errorDiv.textContent = 'La fecha de salida debe ser posterior a la entrada';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            const formData = {
+                id_habitacion: parseInt(idHabitacion.value),
+                fecha_entrada: fechaEntrada.value,
+                fecha_salida: fechaSalida.value
+            };
+
+            const btnContinuar = document.getElementById('continuar-pago-btn');
+            btnContinuar.disabled = true;
+            btnContinuar.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Procesando...';
+
+            $.ajax({
+                url: '/habitaciones/ConfirmarReserva',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        window.location.href = response.redirectUrl;
+                    } else {
+                        errorDiv.textContent = response.message;
+                        errorDiv.style.display = 'block';
+                        btnContinuar.disabled = false;
+                        btnContinuar.innerHTML = '<i data-lucide="credit-card"></i> Continuar al Pago';
+                        initLucide();
+                    }
+                },
+                error: function () {
+                    errorDiv.textContent = 'Error al procesar la solicitud';
+                    errorDiv.style.display = 'block';
+                    btnContinuar.disabled = false;
+                    btnContinuar.innerHTML = '<i data-lucide="credit-card"></i> Continuar al Pago';
+                    initLucide();
+                }
+            });
+        });
+    }
 }
 
 /**
@@ -259,29 +369,59 @@ function abrirModalReserva() {
         }
 
         const noches = Math.round((new Date(co) - new Date(ci)) / 86400000);
-        const huespedes = document.getElementById('modal-huespedes').value + ' huésped' + (parseInt(document.getElementById('modal-huespedes').value) > 1 ? 'es' : '');
+        const huespedesNum = document.getElementById('modal-huespedes').value;
+        const huespedes = huespedesNum + ' huésped' + (parseInt(huespedesNum) > 1 ? 'es' : '');
+        const serviciosExtra = obtenerServiciosExtra();
 
-        // Construir objeto de reserva para sessionStorage
-        const reserva = {
-            habitacionId: '1',
-            habitacionNombre: nombreHab,
-            habitacionCat: catHab,
-            habitacionImg: imgHab,
-            habitacionRating: ratingHab,
-            precioPorNoche: precioBase,
-            checkin: ci,
-            checkout: co,
-            noches: noches,
-            huespedes: huespedes,
-            serviciosExtra: serviciosExtra,
+        const btnPagar = document.getElementById('reserva-btn-pagar');
+        btnPagar.disabled = true;
+        btnPagar.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Procesando...';
+        initLucide();
+
+        // AJAX para guardar en TempData (Servidor)
+        const formData = {
+            id_habitacion: parseInt(document.getElementById('id_habitacion').value),
+            fecha_entrada: ci,
+            fecha_salida: co
         };
 
-        sessionStorage.setItem('hotelapp_reserva', JSON.stringify(reserva));
-
-        // Redirigir a la vista de pago
-        const pathParts = window.location.pathname.split('/');
-        const id = pathParts[pathParts.length - 1] || '1';
-        window.location.href = '/habitaciones/detalle/' + id + '/pago';
+        $.ajax({
+            url: '/habitaciones/ConfirmarReserva',
+            type: 'POST',
+            data: formData,
+            success: function (response) {
+                if (response.success) {
+                    // Guardar para UI (Cliente)
+                    const reserva = {
+                        habitacionId: formData.id_habitacion,
+                        habitacionNombre: nombreHab,
+                        habitacionCat: catHab,
+                        habitacionImg: imgHab,
+                        habitacionRating: ratingHab,
+                        precioPorNoche: precioBase,
+                        checkin: ci,
+                        checkout: co,
+                        noches: noches,
+                        huespedes: huespedes,
+                        serviciosExtra: serviciosExtra,
+                    };
+                    sessionStorage.setItem('hotelapp_reserva', JSON.stringify(reserva));
+                    
+                    window.location.href = response.redirectUrl;
+                } else {
+                    alert(response.message || 'Error al procesar la reserva');
+                    btnPagar.disabled = false;
+                    btnPagar.innerHTML = '<i data-lucide="credit-card"></i> Ir a Pagar';
+                    initLucide();
+                }
+            },
+            error: function () {
+                alert('Error de conexión con el servidor');
+                btnPagar.disabled = false;
+                btnPagar.innerHTML = '<i data-lucide="credit-card"></i> Ir a Pagar';
+                initLucide();
+            }
+        });
     });
 }
 
