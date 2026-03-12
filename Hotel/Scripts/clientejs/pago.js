@@ -12,17 +12,24 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
+    console.log('pago.js cargado');
+    
     // Inicializar lucide icons
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
     // Detectar en qué página estamos
     const esPagina = document.body.classList.contains('pago-body') ? 'pago' :
         document.body.classList.contains('factura-body') ? 'factura' : null;
+    
+    console.log('Página detectada:', esPagina);
 
     if (esPagina === 'pago') {
+        console.log('Inicializando pago...');
         initPago();
     } else if (esPagina === 'factura') {
         initFactura();
+    } else {
+        console.log('No se detectó página de pago o factura');
     }
 });
 
@@ -96,7 +103,9 @@ function calcularNoches(checkin, checkout) {
    ══════════════════════════════════════════════════ */
 
 function initPago() {
+    console.log('initPago llamado');
     const reserva = getDatosReserva();
+    console.log('Reserva:', reserva);
 
     poblarResumen(reserva);
     initTabs();
@@ -104,6 +113,8 @@ function initPago() {
     initUploadZone();
     initTerminos();
     initFormularioPago(reserva);
+    
+    console.log('initPago completado');
 }
 
 /* ── Poblar el panel de resumen ── */
@@ -167,8 +178,12 @@ function poblarResumen(r) {
 
 /* ── Tabs de método de pago ── */
 function initTabs() {
+    console.log('initTabs llamado');
     const tabs = document.querySelectorAll('.method-tab');
     const panels = document.querySelectorAll('.method-panel');
+    
+    console.log('Tabs encontrados:', tabs.length);
+    console.log('Panels encontrados:', panels.length);
 
     tabs.forEach(tab => {
         tab.addEventListener('click', function () {
@@ -273,22 +288,30 @@ function initUploadZone() {
 
 /* ── Habilitar botón cuando se aceptan términos ── */
 function initTerminos() {
+    console.log('initTerminos llamado');
     const checkbox = document.getElementById('acepto-terminos');
     const btnPagar = document.getElementById('btn-confirmar-pago');
+    
+    console.log('Checkbox encontrado:', checkbox);
+    console.log('Botón de pago encontrado:', btnPagar);
 
     if (!checkbox || !btnPagar) return;
 
     checkbox.addEventListener('change', function () {
+        console.log('Checkbox cambiado, habilitado:', this.checked);
         btnPagar.disabled = !this.checked;
     });
 }
 
 /* ── Formulario y procesamiento de pago ── */
 function initFormularioPago(reserva) {
+    console.log('initFormularioPago llamado');
     const btn = document.getElementById('btn-confirmar-pago');
+    console.log('Botón encontrado:', btn);
     if (!btn) return;
 
     btn.addEventListener('click', function () {
+        console.log('Click en botón de pago');
         // Validar campos obligatorios del huésped
         const nombre = document.getElementById('pago-nombre')?.value.trim();
         const email = document.getElementById('pago-email')?.value.trim();
@@ -365,16 +388,13 @@ function iniciarProcesamiento() {
     const btn = document.getElementById('btn-confirmar-pago');
     const overlay = document.getElementById('processing-overlay');
 
-    // Cambiar estado del botón
     if (btnInner) btnInner.style.display = 'none';
     if (btnLoading) btnLoading.style.display = 'flex';
     if (btn) btn.disabled = true;
 
-    // Mostrar overlay
     if (overlay) overlay.style.display = 'flex';
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
-    // Simular pasos con delays
     const pasos = ['mini-step-1', 'mini-step-2', 'mini-step-3'];
     let paso = 0;
 
@@ -392,17 +412,141 @@ function iniciarProcesamiento() {
             paso++;
             setTimeout(avanzarPaso, 1200);
         } else {
-            // Completado → redirigir a factura
             setTimeout(() => {
-                // Obtener el ID de la habitación de la URL
-                const pathParts = window.location.pathname.split('/');
-                const id = pathParts[pathParts.length - 2] || '1';
-                window.location.href = '/factura/' + id;
+                procesarPagoReal();
             }, 800);
         }
     }
 
     avanzarPaso();
+}
+
+function procesarPagoReal() {
+    const form = document.getElementById('pago-form');
+    if (!form) {
+        window.location.href = '/Cliente/Factura';
+        return;
+    }
+
+    // Obtener datos del huésped desde el formulario
+    const nombreHuesped = document.getElementById('pago-nombre')?.value?.trim() || '';
+    const emailHuesped = document.getElementById('pago-email')?.value?.trim() || '';
+    const telefonoHuesped = document.getElementById('pago-telefono')?.value?.trim() || '';
+    const documentoHuesped = document.getElementById('pago-documento')?.value?.trim() || '';
+    const observaciones = document.getElementById('pago-solicitudes')?.value?.trim() || '';
+    
+    // Obtener método de pago activo
+    const metodoActivo = document.querySelector('.method-tab.active')?.dataset.method || 'tarjeta';
+    
+    // Obtener datos de tarjeta si es método de tarjeta
+    let numeroTarjeta = '';
+    let mesExpiracion = '';
+    let anoExpiracion = '';
+    let cvv = '';
+    let nombreTitular = '';
+    
+    if (metodoActivo === 'tarjeta') {
+        const cardNumber = document.getElementById('card-number');
+        const cardExpiry = document.getElementById('card-expiry');
+        const cardCvv = document.getElementById('card-cvv');
+        const cardName = document.getElementById('card-name');
+        
+        numeroTarjeta = cardNumber ? cardNumber.value.replace(/\s/g, '') : '';
+        const expiryParts = cardExpiry ? cardExpiry.value.split('/') : [];
+        mesExpiracion = expiryParts[0] || '';
+        anoExpiracion = expiryParts.length > 1 ? '20' + expiryParts[1] : '';
+        cvv = cardCvv ? cardCvv.value : '';
+        nombreTitular = cardName ? cardName.value : '';
+    }
+
+    // Obtener datos de reserva desde sessionStorage
+    const reservaData = getDatosReserva();
+    const idHabitacion = parseInt(reservaData.habitacionId) || parseInt(document.getElementById('pago_id_habitacion').value);
+    const fechaEntrada = reservaData.checkin || document.getElementById('pago_fecha_entrada').value;
+    const fechaSalida = reservaData.checkout || document.getElementById('pago_fecha_salida').value;
+
+    // Validar datos básicos
+    if (!idHabitacion || !fechaEntrada || !fechaSalida) {
+        alert('Error: Faltan datos de la reserva.');
+        return;
+    }
+
+    if (!nombreHuesped || !emailHuesped) {
+        alert('Por favor complete los datos del huésped.');
+        return;
+    }
+
+    // Calcular noches
+    let noches = reservaData.noches;
+    if (!noches && fechaEntrada && fechaSalida) {
+        noches = calcularNoches(fechaEntrada, fechaSalida);
+    }
+    noches = noches || 1;
+
+    // Calcular totales
+    const precioNoche = reservaData.precioPorNoche || 0;
+    const baseTotal = precioNoche * noches;
+    const subtotal = baseTotal;
+    const iva = Math.round(subtotal * 0.19);
+    const total = subtotal + iva;
+
+    // Enviar todos los datos al servidor para que él haga los cálculos
+    const pagoData = {
+        id_habitacion: idHabitacion,
+        fecha_entrada: fechaEntrada,
+        fecha_salida: fechaSalida,
+        nombre_huesped: nombreHuesped,
+        email_huesped: emailHuesped,
+        telefono_huesped: telefonoHuesped,
+        documento_huesped: documentoHuesped,
+        metodo_pago: metodoActivo,
+        observaciones: observaciones,
+        numero_tarjeta: numeroTarjeta,
+        mes_expiracion: mesExpiracion,
+        ano_expiracion: anoExpiracion,
+        cvv: cvv,
+        nombre_titular: nombreTitular,
+        noches: noches,
+        precio_noche: precioNoche,
+        subtotal: subtotal,
+        iva: iva,
+        descuento: 0,
+        total: total
+    };
+
+    console.log('Enviando pago con datos:', pagoData);
+
+    $.ajax({
+        url: '/Reservas/ProcesarPago',
+        type: 'POST',
+        data: pagoData,
+        dataType: 'json',
+        success: function(response) {
+            console.log('Respuesta del servidor:', response);
+            if (response.success) {
+                window.location.href = response.redirectUrl;
+            } else {
+                alert('Error: ' + (response.message || 'Error desconocido'));
+            }
+        },
+        error: function(xhr, status, error) {
+            console.log('Error AJAX:', status, error);
+            console.log('Status code:', xhr.status);
+            console.log('Response text:', xhr.responseText);
+            
+            let msg = 'Error al procesar el pago';
+            if (xhr.status === 0) {
+                msg = 'No se pudo conectar con el servidor';
+            } else if (xhr.status === 404) {
+                msg = 'Ruta no encontrada';
+            } else if (xhr.status === 500) {
+                msg = 'Error interno del servidor (500)';
+            } else {
+                msg = 'Error: ' + error + ' (Status: ' + xhr.status + ')';
+            }
+            alert(msg);
+        }
+    });
 }
 
 /* ══════════════════════════════════════════════════

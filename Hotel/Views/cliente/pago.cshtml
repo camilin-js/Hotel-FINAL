@@ -1,5 +1,7 @@
 @{
     ViewBag.Title = "Proceso de Pago";
+    var reservaTemp = ViewBag.ReservaTemp as Hotel.Controllers.ReservaTempViewModel;
+    var hayReserva = reservaTemp != null;
 }
 
 <!DOCTYPE html>
@@ -365,6 +367,18 @@
                     <i data-lucide="shield"></i>
                 </div>
 
+                <!-- Formulario oculto para datos del pago -->
+                <form id="pago-form" style="display: none;">
+                    <input type="hidden" id="pago_id_habitacion" value="@(hayReserva ? reservaTemp.id_habitacion : 0)">
+                    <input type="hidden" id="pago_fecha_entrada" value="@(hayReserva ? reservaTemp.fecha_entrada.ToString("yyyy-MM-dd") : "")">
+                    <input type="hidden" id="pago_fecha_salida" value="@(hayReserva ? reservaTemp.fecha_salida.ToString("yyyy-MM-dd") : "")">
+                    <input type="hidden" id="pago_numero_tarjeta" value="">
+                    <input type="hidden" id="pago_mes_expiracion" value="">
+                    <input type="hidden" id="pago_ano_expiracion" value="">
+                    <input type="hidden" id="pago_cvv" value="">
+                    <input type="hidden" id="pago_nombre_titular" value="">
+                </form>
+
             </div>
 
             <!-- ────────── COLUMNA: RESUMEN DE RESERVA ────────── -->
@@ -381,14 +395,14 @@
                     <!-- Imagen y nombre habitación -->
                     <div class="summary-room">
                         <div class="summary-room-img">
-                            <img id="summary-room-img" src="/hotel_presidential_suite_1772641850467.png" alt="Habitación">
+                            <img id="summary-room-img" src="/hotel_standard_double_1772641887020.png" alt="Habitación">
                         </div>
                         <div class="summary-room-info">
-                            <span class="summary-room-badge" id="summary-room-cat">Suite</span>
-                            <h4 class="summary-room-name" id="summary-room-name">Suite Presidencial Delux</h4>
+                            <span class="summary-room-badge" id="summary-room-cat">@(hayReserva ? reservaTemp.nombre_habitacion : "")</span>
+                            <h4 class="summary-room-name" id="summary-room-name">@(hayReserva ? reservaTemp.nombre_habitacion : "")</h4>
                             <div class="summary-room-rating">
                                 <i data-lucide="star" class="star-icon"></i>
-                                <span id="summary-room-rating">5.0</span>
+                                <span id="summary-room-rating">4.5</span>
                             </div>
                         </div>
                     </div>
@@ -401,19 +415,19 @@
                             <span class="summary-detail-label">
                                 <i data-lucide="calendar-check"></i> Check-in
                             </span>
-                            <span class="summary-detail-value" id="summary-checkin">—</span>
+                            <span class="summary-detail-value" id="summary-checkin">@(hayReserva ? reservaTemp.fecha_entrada.ToString("dd/MM/yyyy") : "")</span>
                         </div>
                         <div class="summary-detail-row">
                             <span class="summary-detail-label">
                                 <i data-lucide="calendar-x"></i> Check-out
                             </span>
-                            <span class="summary-detail-value" id="summary-checkout">—</span>
+                            <span class="summary-detail-value" id="summary-checkout">@(hayReserva ? reservaTemp.fecha_salida.ToString("dd/MM/yyyy") : "")</span>
                         </div>
                         <div class="summary-detail-row">
                             <span class="summary-detail-label">
                                 <i data-lucide="moon"></i> Noches
                             </span>
-                            <span class="summary-detail-value" id="summary-noches">—</span>
+                            <span class="summary-detail-value" id="summary-noches">@(hayReserva ? reservaTemp.noches : 0)</span>
                         </div>
                         <div class="summary-detail-row">
                             <span class="summary-detail-label">
@@ -438,8 +452,8 @@
                     <!-- Desglose de precios -->
                     <div class="summary-price-breakdown">
                         <div class="price-row">
-                            <span class="price-row-label" id="price-noche-label">$0 × 0 noches</span>
-                            <span class="price-row-value" id="price-base">$0</span>
+                            <span class="price-row-label" id="price-noche-label">@(hayReserva ? "$" + reservaTemp.precio_noche + " × " + reservaTemp.noches + " noches" : "$0 × 0 noches")</span>
+                            <span class="price-row-value" id="price-base">@(hayReserva ? "$" + reservaTemp.precio_noche : "$0")</span>
                         </div>
                         <div class="price-row" id="price-extras-row" style="display:none">
                             <span class="price-row-label">Servicios adicionales</span>
@@ -447,17 +461,17 @@
                         </div>
                         <div class="price-row">
                             <span class="price-row-label">Subtotal</span>
-                            <span class="price-row-value" id="price-subtotal">$0</span>
+                            <span class="price-row-value" id="price-subtotal">@(hayReserva ? "$" + reservaTemp.total : "$0")</span>
                         </div>
                         <div class="price-row">
                             <span class="price-row-label">Impuesto (19%)</span>
-                            <span class="price-row-value" id="price-tax">$0</span>
+                            <span class="price-row-value" id="price-tax">@(hayReserva ? "$" + Math.Round(reservaTemp.total * 0.19m, 2) : "$0")</span>
                         </div>
                     </div>
 
                     <div class="summary-total-row">
                         <span class="summary-total-label">Total a Pagar</span>
-                        <span class="summary-total-value" id="summary-total">$0</span>
+                        <span class="summary-total-value" id="summary-total">@(hayReserva ? "$" + Math.Round(reservaTemp.total * 1.19m, 2) : "$0")</span>
                     </div>
 
                     <div class="summary-badge-row">
@@ -581,6 +595,56 @@
 
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/pago.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener ID de la URL si no hay datos
+            var urlParams = new URLSearchParams(window.location.search);
+            var urlId = urlParams.get('id');
+            
+            // Si TempData está vacío, intentar obtener datos de sessionStorage
+            var reservaData = sessionStorage.getItem('hotelapp_reserva');
+            if (reservaData) {
+                try {
+                    var reserva = JSON.parse(reservaData);
+                    
+                    // Llenar campos ocultos del formulario
+                    var idHabitacionInput = document.getElementById('pago_id_habitacion');
+                    var fechaEntradaInput = document.getElementById('pago_fecha_entrada');
+                    var fechaSalidaInput = document.getElementById('pago_fecha_salida');
+                    
+                    if (idHabitacionInput && reserva.habitacionId) {
+                        idHabitacionInput.value = reserva.habitacionId;
+                    }
+                    if (fechaEntradaInput && reserva.checkin) {
+                        fechaEntradaInput.value = reserva.checkin;
+                    }
+                    if (fechaSalidaInput && reserva.checkout) {
+                        fechaSalidaInput.value = reserva.checkout;
+                    }
+                    
+                    // Actualizar resumen con los datos
+                    if (reserva.checkin) {
+                        document.getElementById('summary-checkin').textContent = reserva.checkin.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1');
+                        document.getElementById('summary-checkout').textContent = reserva.checkout.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1');
+                        document.getElementById('summary-noches').textContent = reserva.noches || '1';
+                        document.getElementById('summary-huespedes').textContent = reserva.huespedes || '2';
+                        document.getElementById('price-noche-label').textContent = '$' + reserva.precioPorNoche + ' × ' + reserva.noches + ' noches';
+                        document.getElementById('price-base').textContent = '$' + reserva.precioPorNoche;
+                        document.getElementById('summary-room-cat').textContent = reserva.habitacionCat || '';
+                        document.getElementById('summary-room-name').textContent = reserva.habitacionNombre || '';
+                    }
+                } catch(e) {
+                    console.log('Error parsing reserva data:', e);
+                }
+            }
+            
+            // Si el campo de ID está vacío y hay un ID en la URL, usarlo
+            var idInput = document.getElementById('pago_id_habitacion');
+            if ((!idInput || !idInput.value) && urlId) {
+                idInput.value = urlId;
+            }
+        });
+    </script>
 
 </body>
 </html>

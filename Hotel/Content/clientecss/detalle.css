@@ -1,6 +1,6 @@
 /* ???????????????????????????????????????????
-   detalle.css – TurismoApp
-   Página de detalle de destino turístico
+   detalle.css ï¿½ TurismoApp
+   Pï¿½gina de detalle de destino turï¿½stico
    ??????????????????????????????????????????? */
 
 /* ??? Variables reutilizadas ??? */
@@ -134,7 +134,7 @@
     flex-shrink: 0;
 }
 
-/* Botón volver */
+/* Botï¿½n volver */
 .back-btn {
     position: absolute;
     top: 1.25rem;
@@ -185,7 +185,7 @@
     gap: 0;
 }
 
-/* ??? Sección genérica ??? */
+/* ??? Secciï¿½n genï¿½rica ??? */
 .dest-section {
     padding: 2rem 0;
     border-bottom: 1px solid var(--border);
@@ -206,7 +206,7 @@
     gap: 0.5rem;
 }
 
-/* ??? Descripción ??? */
+/* ??? Descripciï¿½n ??? */
 .dest-description {
     font-size: 0.95rem;
     color: var(--muted-foreground);
@@ -566,7 +566,7 @@
 }
 
 /* ???????????????????????????????????????????
-   SIDEBAR – RESERVA
+   SIDEBAR ï¿½ RESERVA
    ??????????????????????????????????????????? */
 .dest-sidebar {
     position: sticky;
@@ -688,7 +688,7 @@
     }
 
 /* ???????????????????????????????????????????
-   SIDEBAR – ITINERARIO
+   SIDEBAR ï¿½ ITINERARIO
    ??????????????????????????????????????????? */
 .itinerary-card {
     background: #fff;
@@ -985,7 +985,7 @@
     }
 
 /* ????????????????????????????????????????????? */
-PANEL DESLIZANTE – DETALLE ACTIVIDAD
+PANEL DESLIZANTE ï¿½ DETALLE ACTIVIDAD
 ??????????????????????????????????????????? *
 .activity-panel-overlay {
     position: fixed;
@@ -1150,7 +1150,7 @@ PANEL DESLIZANTE – DETALLE ACTIVIDAD
         height: 12px;
     }
 
-/* Descripción completa */
+/* Descripciï¿½n completa */
 .ap-desc {
     font-size: 0.875rem;
     color: var(--muted-foreground);
@@ -1288,7 +1288,7 @@ PANEL DESLIZANTE – DETALLE ACTIVIDAD
     color: var(--primary);
 }
 
-/* Botón confirmar */
+/* Botï¿½n confirmar */
 .ap-confirm-btn {
     display: flex;
     align-items: center;
@@ -1339,7 +1339,7 @@ PANEL DESLIZANTE – DETALLE ACTIVIDAD
     }
 
 /* ???????????????????????????????????????????
-   TOAST – ITINERARIO
+   TOAST ï¿½ ITINERARIO
    ??????????????????????????????????????????? */
 .itinerary-toast {
     position: fixed;
@@ -1785,4 +1785,142 @@ PANEL DESLIZANTE – DETALLE ACTIVIDAD
     .footer-container {
         grid-template-columns: 1fr;
     }
+}
+
+/* Estilos para el modal de fechas */
+#fechas-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+#fechas-modal-overlay .reserve-modal-card {
+    max-width: 450px;
+    width: 100%;
+}
+
+#fechas-form .form-group {
+    margin-bottom: 1rem;
+}
+
+#fechas-form label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+#fechas-form label i {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+}
+
+#fechas-form input[type="date"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--gray-50);
+    outline: none;
+    transition: all 0.2s;
+}
+
+#fechas-form input[type="date"]:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
+}
+
+.resumen-fechas {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid rgba(11, 95, 165, 0.15);
+    border-radius: 12px;
+    padding: 1rem;
+   rem 0;
+}
+
+.resumen-row {
+    display: flex;
+    justify margin: 1-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+}
+
+.resumen-row span:first-child {
+    color: var(--gray-600);
+}
+
+.resumen-row span:last-child {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.resumen-row.total {
+    border-top: 1px solid rgba(11, 95, 165, 0.15);
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.resumen-row.total span:last-child {
+    color: var(--primary);
+    font-size: 1.125rem;
+}
+
+#fechas-error {
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+#continuar-pago-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--primary), #1a7fd4);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    transition: all 0.25s;
+}
+
+#continuar-pago-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(11, 95, 165, 0.35);
+}
+
+#continuar-pago-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }

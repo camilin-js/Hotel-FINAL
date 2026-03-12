@@ -1,5 +1,10 @@
 @{
         ViewBag.Title = "Detalle de Habitaci&oacute;n";
+        var habitacion = ViewBag.Habitacion as Hotel.Controllers.HabitacionViewModel;
+        var nombreEmoji = habitacion != null && habitacion.categoria == "presidencial" ? "👑" : 
+                         habitacion != null && habitacion.categoria == "junior" ? "✨" :
+                         habitacion != null && habitacion.categoria == "doble" ? "🛌" :
+                         habitacion != null && habitacion.categoria == "individual" ? "👤" : "👨‍👩‍👧‍👦";
     }
 
     <!DOCTYPE html>
@@ -129,28 +134,28 @@
 
         <!-- ═══════════════════════════ HERO – IMAGEN ═══════════════════════════ -->
         <section class="dest-hero" id="dest-hero">
-            <img id="hero-img" src="/hotel_presidential_suite_1772641850467.png" alt="Suite Presidencial" class="hero-img">
+            <img id="hero-img" src="/hotel_standard_double_1772641887020.png" alt="@habitacion.nombre" class="hero-img">
             <div class="hero-overlay">
                 <div class="hero-content">
                     <div class="hero-badges">
-                        <span class="hero-status-badge" id="hero-status">Disponible hoy</span>
-                        <span class="hero-cat-badge" id="hero-cat">Suite</span>
+                        <span class="hero-status-badge" id="hero-status">Disponible</span>
+                        <span class="hero-cat-badge" id="hero-cat">@Html.Raw(nombreEmoji) @habitacion.nombre</span>
                     </div>
-                    <h1 class="hero-title" id="hero-title">Suite Presidencial Deluxe</h1>
+                    <h1 class="hero-title" id="hero-title">@habitacion.nombre</h1>
                     <p class="hero-meta">
                         <i data-lucide="map-pin"></i>
-                        <span id="hero-location">&Uacute;ltima planta - Ala Norte</span>
+                        <span id="hero-location">Capacidad: @habitacion.capacidad personas</span>
                         &nbsp;&middot;&nbsp;
                         <span class="hero-stars">
                             <i data-lucide="star" class="star-icon"></i>
-                            <span id="hero-rating">5.0</span>
-                            <span id="hero-reviews">(<span>128</span> opiniones de hu&eacute;spedes)</span>
+                            <span id="hero-rating">@habitacion.rating</span>
+                            <span id="hero-reviews">(<span>0</span> opiniones de hu&eacute;spedes)</span>
                         </span>
                     </p>
                 </div>
             </div>
             <!-- Bot&oacute;n volver -->
-            <a href="habitaciones" class="back-btn" id="back-btn" aria-label="Volver">
+            <a href="@Url.Action("Habitaciones", "Habitaciones")" class="back-btn" id="back-btn" aria-label="Volver">
                 <i data-lucide="arrow-left"></i>
             </a>
         </section>
@@ -165,14 +170,12 @@
                 <section class="dest-section" id="section-descripcion">
                     <h2 class="dest-section-title">Sobre esta habitaci&oacute;n</h2>
                     <p class="dest-description" id="dest-desc">
-                        Experimente la cumbre de la sofisticaci&oacute;n en nuestra Suite Presidencial. Dise&ntilde;ada para los hu&eacute;spedes m&aacute;s exigentes,
-                        cada rinc&oacute;n refleja elegancia y confort absoluto.
+                        @habitacion.descripcion
                     </p>
                     <div class="dest-tags-row" id="dest-tags">
-                        <span class="tag">120 m&sup2;</span>
-                        <span class="tag">Cama King Extra</span>
-                        <span class="tag">Smart Home System</span>
-                        <span class="tag">Vista al Mar</span>
+                        <span class="tag">Capacidad: @habitacion.capacidad personas</span>
+                        <span class="tag">@habitacion.categoria</span>
+                        <span class="tag">@habitacion.vista</span>
                     </div>
                 </section>
 
@@ -256,16 +259,16 @@
                 <!-- TARJETA DE RESERVA -->
                 <div class="reserve-card" id="reserve-card">
                     <div class="reserve-price-row">
-                        <span class="reserve-price" id="reserve-price" data-base-price="1200">$1,200</span>
+                        <span class="reserve-price" id="reserve-price" data-base-price="@habitacion.precio">$@habitacion.precio</span>
                         <span class="reserve-per">/ noche</span>
                     </div>
                     <div class="reserve-rating-row">
                         <i data-lucide="star" class="star-icon"></i>
-                        <span id="reserve-rating">4.8</span>
-                        <span class="reserve-reviews-count" id="reserve-reviews">&middot; 324 rese&ntilde;as</span>
+                        <span id="reserve-rating">@habitacion.rating</span>
+                        <span class="reserve-reviews-count" id="reserve-reviews">&middot; 0 rese&ntilde;as</span>
                     </div>
                     <hr class="reserve-divider">
-                    <button class="reserve-btn" id="reserve-btn">
+                    <button class="reserve-btn" id="reserve-btn" data-precio="@habitacion.precio">
                         <i data-lucide="calendar-check"></i>
                         Reservar ahora
                     </button>
@@ -474,6 +477,57 @@
                 </p>
             </div>
         </aside>
+
+        <!-- Modal de Fechas de Reserva -->
+        <div class="reserve-modal-overlay" id="fechas-modal-overlay" role="dialog" aria-modal="true">
+            <div class="reserve-modal-card" style="max-width: 450px;">
+                <button class="modal-close" id="fechas-modal-close" aria-label="Cerrar">
+                    <i data-lucide="x"></i>
+                </button>
+                <div class="reserve-modal-icon">
+                    <i data-lucide="calendar"></i>
+                </div>
+                <h3>Selecciona las fechas</h3>
+                <p>Elige cuando te hospedaras en <strong id="fechas-habitacion-nombre">@habitacion.nombre</strong></p>
+                
+                <form id="fechas-form">
+                    <input type="hidden" id="id_habitacion" value="@habitacion.id">
+                    <input type="hidden" id="precio_base" value="@habitacion.precio">
+                    
+                    <div class="form-group">
+                        <label for="fecha_entrada"><i data-lucide="log-in"></i> Fecha de Entrada</label>
+                        <input type="date" id="fecha_entrada" name="fecha_entrada" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha_salida"><i data-lucide="log-out"></i> Fecha de Salida</label>
+                        <input type="date" id="fecha_salida" name="fecha_salida" required>
+                    </div>
+                    
+                    <div class="resumen-fechas" id="resumen-fechas" style="display: none;">
+                        <div class="resumen-row">
+                            <span>Noches:</span>
+                            <span id="noches-count">0</span>
+                        </div>
+                        <div class="resumen-row">
+                            <span>Precio por noche:</span>
+                            <span>$@habitacion.precio</span>
+                        </div>
+                        <div class="resumen-row total">
+                            <span>Total:</span>
+                            <span id="total-reserva">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div id="fechas-error" class="alert alert-danger" style="display: none;"></div>
+                    
+                    <button type="submit" class="reserve-modal-btn" id="continuar-pago-btn">
+                        <i data-lucide="credit-card"></i>
+                        Continuar al Pago
+                    </button>
+                </form>
+            </div>
+        </div>
 
         <!-- Modal de Reserva (bot&oacute;n sidebar) -->
         <div class="reserve-modal-overlay" id="reserve-modal-overlay" role="dialog" aria-modal="true">

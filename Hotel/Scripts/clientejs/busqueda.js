@@ -13,6 +13,18 @@ document.addEventListener('DOMContentLoaded', function() {
     const resetBtn = document.getElementById('reset-btn');
     const modalOverlay = document.getElementById('modal-overlay');
     const modalClose = document.getElementById('modal-close');
+    const filterToggle = document.getElementById('filter-toggle');
+    const filtersPanel = document.getElementById('filters-panel');
+
+    if (filterToggle && filtersPanel) {
+        filterToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            filtersPanel.classList.toggle('active');
+            this.classList.toggle('active');
+            initLucide();
+        });
+    }
 
     let activeFilters = {
         search: '',
@@ -100,6 +112,19 @@ document.addEventListener('DOMContentLoaded', function() {
             activeChipsContainer.innerHTML = html;
         } else {
             activeFiltersContainer.style.display = 'none';
+        }
+
+        // Actualizar contador en el botón de filtros
+        let count = 0;
+        Object.keys(filterLabels).forEach(key => {
+            if (activeFilters[key] && activeFilters[key] !== 'todos' && activeFilters[key] !== 'todas') {
+                count++;
+            }
+        });
+        
+        if (filterToggle) {
+            const countBadge = count > 0 ? `<span class="filter-count">${count}</span>` : '';
+            filterToggle.innerHTML = `<i data-lucide="sliders-horizontal"></i> Filtros ${countBadge}`;
         }
         
         initLucide();

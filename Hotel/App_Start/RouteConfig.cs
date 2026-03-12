@@ -1,4 +1,4 @@
-﻿using System.Web.Mvc;
+using System.Web.Mvc;
 using System.Web.Routing;
 
 namespace Hotel
@@ -9,7 +9,51 @@ namespace Hotel
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
-            // Rutas para el ClienteController
+            // Rutas para ReservasController - PRIORIDAD
+            routes.MapRoute(
+                name: "ReservasProcesarPago",
+                url: "Reservas/ProcesarPago",
+                defaults: new { controller = "Reservas", action = "ProcesarPago" }
+            );
+
+            routes.MapRoute(
+                name: "ReservasIndex",
+                url: "reservas",
+                defaults: new { controller = "Reservas", action = "MisReservas" }
+            );
+
+            routes.MapRoute(
+                name: "ReservasDetalle",
+                url: "reservas/detalle/{id}",
+                defaults: new { controller = "Reservas", action = "Detalle" }
+            );
+
+            routes.MapRoute(
+                name: "ReservasFactura",
+                url: "reservas/factura/{id}",
+                defaults: new { controller = "Reservas", action = "Factura" }
+            );
+
+            // Rutas para HabitacionesController
+            routes.MapRoute(
+                name: "HabitacionesRoot",
+                url: "habitaciones",
+                defaults: new { controller = "Habitaciones", action = "Habitaciones" }
+            );
+
+            routes.MapRoute(
+                name: "HabitacionesDetalle",
+                url: "habitaciones/detalle/{id}",
+                defaults: new { controller = "Habitaciones", action = "Detalle" }
+            );
+
+            routes.MapRoute(
+                name: "HabitacionesPago",
+                url: "habitaciones/detalle/{id}/pago",
+                defaults: new { controller = "Habitaciones", action = "Pago" }
+            );
+
+            // Rutas para ClienteController
             routes.MapRoute(
                 name: "ClienteHabitaciones",
                 url: "cliente/habitaciones",
@@ -46,7 +90,7 @@ namespace Hotel
                 defaults: new { controller = "Cliente", action = "Chatbot" }
             );
 
-            // Rutas para el AdminController
+            // Rutas para AdminController
             routes.MapRoute(
                 name: "AdminDashboard",
                 url: "admin/dashboard",

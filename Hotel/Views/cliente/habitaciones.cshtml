@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -188,13 +188,16 @@
                         <i data-lucide="x"></i>
                     </button>
                 </div>
-                <button class="search-btn" id="search-btn">
+                <button type="button" class="search-btn" id="search-btn">
                     <i data-lucide="search"></i> Buscar
+                </button>
+                <button type="button" class="filter-toggle-btn" id="filter-toggle">
+                    <i data-lucide="sliders-horizontal"></i> Filtros
                 </button>
             </div>
 
             <!-- Panel de filtros -->
-            <div class="filters-panel">
+            <div class="filters-panel" id="filters-panel">
                 <div class="filters-scroll">
 
                     <!-- Filtro: Tipo de Habitación -->
@@ -274,7 +277,7 @@
     <main class="destinations-section" id="rooms-section">
         <div class="section-header">
             <div class="section-title-group">
-                <h2><i data-lucide="key"></i> <span id="results-count">8</span> Habitaciones Disponibles</h2>
+                <h2><i data-lucide="key"></i> <span id="results-count">@((ViewBag.Habitaciones as List<Hotel.Controllers.HabitacionViewModel>)?.Count ?? 0)</span> Habitaciones Disponibles</h2>
                 <p class="section-subtitle">Selecciona la habitación que mejor se adapte a tu viaje</p>
             </div>
             <div class="view-toggle">
@@ -290,277 +293,75 @@
         <!-- Grid de habitaciones -->
         <div class="destinations-grid" id="destinations-grid">
 
-            <!-- Card 1: Presidential Suite -->
-            <article class="card" data-categoria="presidencial" data-presupuesto="lujo" data-clima="mar"
-                     data-actividad="spa" data-price="850" data-rating="5.0">
-                <div class="card-image">
-                    <img src="/hotel_presidential_suite_1772641850467.png"
-                         alt="Suite Presidencial" loading="lazy">
-                    <span class="badge category">👑 Presidencial</span>
-                    <span class="badge status premium">Top Seller</span>
-                    <button class="favorite-btn" data-id="1" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Suite Presidencial</h3>
-                        <span class="rating">★ 5.0</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Piso 15 - Vista al Mar</p>
-                    <p class="description">
-                        La máxima expresión de lujo. 120m², cama King size, terraza privada con jacuzzi 
-                        y servicio de mayordomo las 24 horas.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">🛁 Jacuzzi</span>
-                        <span class="tag">WiFi 6</span>
-                        <span class="tag">🥂 Minibar</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$850</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/1" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
+            @{
+                var habitaciones = ViewBag.Habitaciones as List<Hotel.Controllers.HabitacionViewModel>;
+            }
 
-            <!-- Card 2: Junior Suite -->
-            <article class="card" data-categoria="junior" data-presupuesto="premium" data-clima="jardin"
-                     data-actividad="wifi" data-price="420" data-rating="4.9">
-                <div class="card-image">
-                    <img src="/hotel_junior_suite_1772641868771.png"
-                         alt="Junior Suite Deluxe" loading="lazy">
-                    <span class="badge category">✨ Junior Suite</span>
-                    <span class="badge status available">Disponible</span>
-                    <button class="favorite-btn" data-id="2" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
+            @if (habitaciones != null && habitaciones.Any())
+            {
+                foreach (var habitacion in habitaciones)
+                {
+                    var nombreEmoji = habitacion.categoria == "presidencial" ? "👑" : 
+                                     habitacion.categoria == "junior" ? "✨" :
+                                     habitacion.categoria == "doble" ? "🛌" :
+                                     habitacion.categoria == "individual" ? "👤" : "👨‍👩‍👧‍👦";
+                    var statusText = habitacion.presupuesto == "lujo" ? "Premium" : "Disponible";
+                    var imagen = "/hotel_standard_double_1772641887020.png";
+                    
+                    <article class="card" data-categoria="@habitacion.categoria" data-presupuesto="@habitacion.presupuesto" data-clima="@habitacion.vista"
+                             data-actividad="@habitacion.servicios" data-price="@habitacion.precio" data-rating="@habitacion.rating">
+                        <div class="card-image">
+                            <img src="@imagen"
+                                 alt="@habitacion.nombre" loading="lazy">
+                            <span class="badge category">@Html.Raw(nombreEmoji) @habitacion.nombre</span>
+                            <span class="badge status @(habitacion.presupuesto == "lujo" ? "premium" : "available")">@statusText</span>
+                            <button class="favorite-btn" data-id="@habitacion.id" aria-label="Agregar a favoritos">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title-row">
+                                <h3>@habitacion.nombre</h3>
+                                <span class="rating">★ @habitacion.rating</span>
+                            </div>
+                            <p class="location"><i data-lucide="map-pin"></i> Capacidad: @habitacion.capacidad personas</p>
+                            <p class="description">
+                                @habitacion.descripcion
+                            </p>
+                            <div class="card-tags">
+                                @if (habitacion.servicios == "wifi")
+                                {
+                                    <span class="tag">📶 WiFi Premium</span>
+                                }
+                                else if (habitacion.servicios == "mini")
+                                {
+                                    <span class="tag">🥂 Minibar</span>
+                                }
+                                else if (habitacion.servicios == "spa")
+                                {
+                                    <span class="tag">🛁 Jacuzzi</span>
+                                }
+                                else
+                                {
+                                    <span class="tag">💼 Office Zone</span>
+                                }
+                            </div>
+                            <div class="card-footer">
+                                <p class="price"><strong>$@habitacion.precio</strong> <span>/ noche</span></p>
+                                <a href="@Url.Action("Detalle", "Habitaciones", new { id = habitacion.id })" class="btn-details">Ver disponibilidad</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="empty-state" style="display: block;">
+                    <i data-lucide="bed"></i>
+                    <h3>No hay habitaciones disponibles</h3>
+                    <p>En este momento no hay habitaciones disponibles para reservas.</p>
                 </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Junior Suite Deluxe</h3>
-                        <span class="rating">★ 4.9</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Piso 5 al 10 - Vista Jardín</p>
-                    <p class="description">
-                        Espaciosa suite con zona de estar independiente, acabados en madera noble 
-                        y las comodidades tecnológicas más modernas.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">🧊 Aire Acond.</span>
-                        <span class="tag">💼 Office</span>
-                        <span class="tag">☕ Nespresso</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$420</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/2" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 3: Double Standard -->
-            <article class="card" data-categoria="doble" data-presupuesto="economico" data-clima="ciudad"
-                     data-actividad="wifi" data-price="180" data-rating="4.7">
-                <div class="card-image">
-                    <img src="/hotel_standard_double_1772641887020.png"
-                         alt="Doble Estándar" loading="lazy">
-                    <span class="badge category">🛌 Doble</span>
-                    <span class="badge status available">Mejor Precio</span>
-                    <button class="favorite-btn" data-id="3" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Doble Estándar</h3>
-                        <span class="rating">★ 4.7</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Alas Este y Oeste</p>
-                    <p class="description">
-                        Habitación clásica y funcional perfecta para parejas o viajes de negocios. 
-                        Equipada con dos camas individuales o una doble.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">📶 WiFi</span>
-                        <span class="tag">📺 Smart TV</span>
-                        <span class="tag">🚿 Ducha Rain</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$180</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/3" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 4: Familiar Deluxe -->
-            <article class="card" data-categoria="familiar" data-presupuesto="premium" data-clima="jardin"
-                     data-actividad="wifi" data-price="320" data-rating="4.8">
-                <div class="card-image">
-                    <img src="/hotel_family_suite_1772641900000.png"
-                         alt="Familiar Deluxe" loading="lazy">
-                    <span class="badge category">👨‍👩‍👧‍👦 Familiar</span>
-                    <span class="badge status available">Perfecta para Familia</span>
-                    <button class="favorite-btn" data-id="4" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Familiar Deluxe</h3>
-                        <span class="rating">★ 4.8</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Ala Sur - Vista Jardin</p>
-                    <p class="description">
-                        Espacio amplio para toda la familia. Dos habitaciones interconectadas, 
-                        sala de estar y cocina pequena.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">🛏️ 2 Hab</span>
-                        <span class="tag">📺 Smart TV</span>
-                        <span class="tag">🍳 Cocina</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$320</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/4" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 5: Suite Ejecutiva -->
-            <article class="card" data-categoria="junior" data-presupuesto="premium" data-clima="ciudad"
-                     data-actividad="office" data-price="380" data-rating="4.7">
-                <div class="card-image">
-                    <img src="/hotel_executive_suite_1772641910000.png"
-                         alt="Suite Ejecutiva" loading="lazy">
-                    <span class="badge category">💼 Ejecutiva</span>
-                    <span class="badge status available">Negocios</span>
-                    <button class="favorite-btn" data-id="5" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Suite Ejecutiva</h3>
-                        <span class="rating">★ 4.7</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Piso 8 - Vista Ciudad</p>
-                    <p class="description">
-                        Disenada para viajeros de negocios. Oficina privada, internet de alta velocidad 
-                        y acceso al lounge ejecutivo.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">💼 Office</span>
-                        <span class="tag">📶 WiFi 6</span>
-                        <span class="tag">☕ Cafetera</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$380</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/5" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 6: Doble Premium -->
-            <article class="card" data-categoria="doble" data-presupuesto="premium" data-clima="mar"
-                     data-actividad="spa" data-price="280" data-rating="4.6">
-                <div class="card-image">
-                    <img src="/hotel_double_premium_1772641920000.png"
-                         alt="Doble Premium" loading="lazy">
-                    <span class="badge category">🛌 Doble Premium</span>
-                    <span class="badge status available">Vista al Mar</span>
-                    <button class="favorite-btn" data-id="6" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Doble Premium</h3>
-                        <span class="rating">★ 4.6</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Piso 12 - Vista al Mar</p>
-                    <p class="description">
-                        Habitacion espaciosa con vista al mar. Dos camas queen, balcon privado 
-                        y acceso al spa del hotel.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">🌊 Balcon</span>
-                        <span class="tag">🛁 Banno Spa</span>
-                        <span class="tag">🥂 Minibar</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$280</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/6" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 7: Habitacion Accesible -->
-            <article class="card" data-categoria="individual" data-presupuesto="economico" data-clima="ciudad"
-                     data-actividad="wifi" data-price="140" data-rating="4.4">
-                <div class="card-image">
-                    <img src="/hotel_accessible_1772641930000.png"
-                         alt="Habitacion Accesible" loading="lazy">
-                    <span class="badge category">♿ Accesible</span>
-                    <span class="badge status available">Adaptada</span>
-                    <button class="favorite-btn" data-id="7" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Habitacion Accesible</h3>
-                        <span class="rating">★ 4.4</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Planta 1 - Acceso directo</p>
-                    <p class="description">
-                        Habitacion adaptada para huespedes con movilidad reducida. 
-                        bano especial, puertas anchas y alertas visuales.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">♿ Accesible</span>
-                        <span class="tag">📶 WiFi</span>
-                        <span class="tag">📞 Alerta</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$140</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/7" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 8: Suite Luna de Miel -->
-            <article class="card" data-categoria="presidencial" data-presupuesto="lujo" data-clima="mar"
-                     data-actividad="spa" data-price="650" data-rating="4.9">
-                <div class="card-image">
-                    <img src="/hotel_honeymoon_suite_1772641940000.png"
-                         alt="Suite Luna de Miel" loading="lazy">
-                    <span class="badge category">💑 Honeymoon</span>
-                    <span class="badge status premium">Romantica</span>
-                    <button class="favorite-btn" data-id="8" aria-label="Agregar a favoritos">
-                        <i data-lucide="heart"></i>
-                    </button>
-                </div>
-                <div class="card-body">
-                    <div class="card-title-row">
-                        <h3>Suite Luna de Miel</h3>
-                        <span class="rating">★ 4.9</span>
-                    </div>
-                    <p class="location"><i data-lucide="map-pin"></i> Piso 14 - Vista Panoramica</p>
-                    <p class="description">
-                        La suite mas romantica del hotel. Jacuzzi con vista al mar, 
-                        decoracion especial y servicios exclusivos para parejas.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">🛁 Jacuzzi</span>
-                        <span class="tag">🥂 Vino incluido</span>
-                        <span class="tag">🌹 Decoracion</span>
-                    </div>
-                    <div class="card-footer">
-                        <p class="price"><strong>$650</strong> <span>/ noche</span></p>
-                        <a href="~/habitaciones/detalle/8" class="btn-details">Ver disponibilidad</a>
-                    </div>
-                </div>
-            </article>
+            }
 
         </div><!-- /destinations-grid -->
         <!-- Estado vacío -->
