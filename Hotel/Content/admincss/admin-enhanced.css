@@ -10,6 +10,7 @@
     background: linear-gradient(135deg, #0B192E 0%, #0B5FA5 50%, #1e40af 100%) !important;
     box-shadow: 8px 0 30px rgba(11, 95, 165, 0.2), inset -1px 0 1px rgba(255, 255, 255, 0.1) !important;
     animation: slideInLeft 0.5s ease-out;
+    color: #ffffff !important; /* Fuerza el color de texto blanco */
 }
 
 .logo-section {
@@ -22,6 +23,24 @@
     .logo-section:hover {
         background: rgba(255, 255, 255, 0.05);
     }
+
+
+.sidebar .logo-text h2,
+.sidebar .logo-text p {
+    color: #ffffff !important;
+}
+
+.welcome-content h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #FFFFFF; /* Esto hará que el texto sea blanco */
+}
+
+/* Si también quieres que el subtítulo debajo sea blanco */
+.welcome-content p {
+    color: #FFFFFF;
+}
 
 .logo-icon {
     width: 45px !important;
