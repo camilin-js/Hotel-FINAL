@@ -1,274 +1,392 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const clientes = [
-        { initials: 'MG', color: '#10B981', nombre: 'María García', email: 'maria.garcia@email.com', telf: '+57 300 123 4567', ciudad: 'Bogotá', res: 8, gasto: '$2,340', registro: '14/3/2024', estado: 'Activo' },
-        { initials: 'CM', color: '#F59E0B', nombre: 'Carlos Martínez', email: 'carlos.m@email.com', telf: '+57 310 987 6543', ciudad: 'Medellín', res: 5, gasto: '$1,850', registro: '21/5/2024', estado: 'Activo' },
-        { initials: 'AL', color: '#EF4444', nombre: 'Ana López', email: 'ana.lopez@email.com', telf: '+57 320 456 7890', ciudad: 'Cali', res: 12, gasto: '$4,120', registro: '9/1/2024', estado: 'Activo' },
-        { initials: 'JP', color: '#8B5CF6', nombre: 'Jorge Pérez', email: 'jorge.perez@email.com', telf: '+57 315 234 5678', ciudad: 'Cartagena', res: 3, gasto: '$680', registro: '31/7/2024', estado: 'Inactivo' },
-        { initials: 'LR', color: '#3B82F6', nombre: 'Laura Rodríguez', email: 'laura.r@email.com', telf: '+57 318 765 4321', ciudad: 'Barranquilla', res: 7, gasto: '$1,950', registro: '17/4/2024', estado: 'Activo' },
-        { initials: 'DS', color: '#EC4899', nombre: 'Diego Sánchez', email: 'diego.s@email.com', telf: '+57 312 345 6789', ciudad: 'Bogotá', res: 2, gasto: '$420', registro: '4/11/2024', estado: 'Activo' },
-        { initials: 'VT', color: '#10B981', nombre: 'Valentina Torres', email: 'valen.t@email.com', telf: '+57 322 876 5432', ciudad: 'Manizales', res: 9, gasto: '$3,200', registro: '19/12/2023', estado: 'Activo' },
-        { initials: 'AC', color: '#0B5FA5', nombre: 'Andrés Castro', email: 'andres.c@email.com', telf: '+57 317 654 3210', ciudad: 'Pereira', res: 1, gasto: '$150', registro: '7/1/2025', estado: 'Inactivo' }
-    ];
-
     const tableBody = document.getElementById('clients-body');
-
-    const renderTable = (data) => {
-        tableBody.innerHTML = data.map(c => `
-            <tr>
-                <td>
-                    <div class="client-info">
-                        <div class="client-initials" style="background: ${c.color}">${c.initials}</div>
-                        <strong>${c.nombre}</strong>
-                    </div>
-                </td>
-                <td class="contact-cell">
-                    <span>${c.email}</span>
-                    <span style="opacity: 0.6">${c.telf}</span>
-                </td>
-                <td class="city-cell"><i class="fas fa-map-marker-alt"></i> ${c.ciudad}</td>
-                <td><span class="res-badge">${c.res}</span></td>
-                <td class="amount-cell">${c.gasto}</td>
-                <td style="color: #6B7280">${c.registro}</td>
-                <td><span class="status-tag ${c.estado.toLowerCase()}">${c.estado}</span></td>
-                <td>
-                    <div class="action-btns">
-                        <div class="btn-tab view"><i class="far fa-eye"></i></div>
-                        <div class="btn-tab edit"><i class="fas fa-user-shield"></i></div>
-                        <div class="btn-tab delete"><i class="far fa-trash-alt"></i></div>
-                    </div>
-                </td>
-            </tr>
-        `).join('');
-    };
-
-    renderTable(clientes);
-
-    // Filtros
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-
-            const filter = e.target.dataset.filter;
-            const filtered = filter === 'todos' ? clientes : clientes.filter(c => c.estado.toLowerCase() === filter);
-            renderTable(filtered);
-        });
-    });
-
-    // === ELEMENTOS DEL DOM ===
     const dateElement = document.getElementById('current-date');
-    const menuToggle = document.querySelector('.menu-toggle');
-    const sidebar = document.querySelector('.sidebar');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const deleteButtons = document.querySelectorAll('.btn-delete');
-    const toggleButtons = document.querySelectorAll('.btn-toggle');
-    const viewButtons = document.querySelectorAll('.btn-view');
     const searchInput = document.querySelector('.search-input-wrapper input');
 
-    // === INICIALIZACIÓN ===
-
-    // Actualizar fecha actual
+    // === 1. INICIALIZACIÓN DE UI ===
     if (dateElement) {
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const today = new Date();
-        dateElement.textContent = today.toLocaleDateString('es-ES', options);
+        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
     }
 
-    // Crear Contenedor de Toasts si no existe
+    // Crear Contenedor de Toasts y Modal si no existen
     if (!document.querySelector('.toast-container')) {
         const container = document.createElement('div');
         container.className = 'toast-container';
         document.body.appendChild(container);
     }
-
-    // Crear Modal de Confirmación si no existe
     createConfirmationModal();
 
-    // === FUNCIONES DE UI ===
+    // === 2. CARGA DE DATOS (FETCH) ===
+    fetch('/api/usuarios/listarHuespedes')
+        .then(response => {
+            if (!response.ok) throw new Error("Error en la respuesta");
+            return response.json();
+        })
+        .then(data => {
+            window.clientesFullData = data.Lista; // Guardar para filtros y búsqueda
+            renderTable(data.Lista);
+            updateDashboardStats(data);
+        })
+        .catch(err => {
+            showToast("Error al conectar con el servidor", "error");
+            console.error(err);
+        });
 
+    // === 3. FUNCIONES PRINCIPALES ===
+
+    function updateDashboardStats(stats) {
+        const values = document.querySelectorAll('.summary-card .summary-value');
+        if (values.length >= 4) {
+            values[0].textContent = stats.Total;
+            values[1].textContent = stats.Activos;
+            values[2].textContent = stats.Inactivos;
+            values[3].textContent = stats.IngresosTotales;
+        }
+        const countLabel = document.querySelector('.results-count');
+        if (countLabel) countLabel.textContent = `${stats.Total} clientes`;
+    }
+
+    const renderTable = (data) => {
+        if (!data || data.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center">No hay datos disponibles</td></tr>';
+            return;
+        }
+
+        tableBody.innerHTML = data.map(c => `
+            <tr>
+                <td>
+                    <div class="client-cell">
+                        <div class="client-avatar" style="background: ${c.color}">${c.initials}</div>
+                        <div class="client-info"><span class="client-name">${c.nombre}</span></div>
+                    </div>
+                </td>
+                <td><div class="contact-info"><span class="email">${c.email}</span><span class="phone">${c.telf}</span></div></td>
+                <td><div class="location-cell"><i class="fas fa-location-dot"></i><span>${c.ciudad}</span></div></td>
+                <td><span class="bookings-count">${c.res}</span></td>
+                <td><span class="total-spent">${c.gasto}</span></td>
+                <td><span class="reg-date">${c.registro}</span></td>
+                <td><span class="status-badge ${c.estado.toLowerCase()}">${c.estado}</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-view" title="Ver"><i class="far fa-eye"></i></button>
+                        <button class="btn-toggle" title="Alternar Estado"><i class="fas ${c.estado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
+                        <button class="btn-delete" title="Eliminar"><i class="far fa-trash-can"></i></button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        // ¡IMPORTANTE! Re-asignar eventos a los nuevos botones creados
+        attachActionEvents();
+    };
+
+    // Función para manejar los clics en los botones de la tabla
+    function attachActionEvents() {
+        // --- LÓGICA DE ALTERNAR ESTADO ---
+        document.querySelectorAll('.btn-toggle').forEach(btn => {
+            btn.onclick = (e) => {
+                const row = e.target.closest('tr');
+                const email = row.querySelector('.email').textContent;
+                const nombre = row.querySelector('.client-name').textContent;
+                const badge = row.querySelector('.status-badge');
+                const icon = btn.querySelector('i');
+
+                const estadoActual = badge.textContent.trim();
+                const accion = estadoActual === 'Activo' ? 'desactivar' : 'activar';
+
+                const tituloUnicode = `\u00BFEst\u00E1s seguro?`;
+                const mensajeUnicode = `\u00BFEst\u00E1s seguro de que deseas ${accion} al usuario ${nombre}?`;
+
+                confirmAction(mensajeUnicode, () => {
+                    fetch('/api/usuarios/cambiarEstado', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: email })
+                    })
+                        .then(response => {
+                            if (!response.ok) throw new Error("Error");
+                            return response.json();
+                        })
+                        .then(res => {
+                            const nuevoEstado = res.nuevoEstado;
+                            badge.className = `status-badge ${nuevoEstado.toLowerCase()}`;
+                            badge.textContent = nuevoEstado;
+                            icon.className = `fas ${nuevoEstado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}`;
+
+                            const clienteData = window.clientesFullData.find(c => c.email === email);
+                            if (clienteData) clienteData.estado = nuevoEstado;
+
+                            recalculateDashboardStats();
+                            showToast(`Usuario ${nuevoEstado}`, "success");
+                        })
+                        .catch(() => showToast("Error en el proceso", "error"));
+                }, tituloUnicode);
+            };
+        });
+
+        // --- LÓGICA DE ELIMINAR ---
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.onclick = (e) => {
+                const row = e.target.closest('tr');
+                const email = row.querySelector('.email').textContent;
+                const nombre = row.querySelector('.client-name').textContent;
+
+                // Títulos y mensajes con Unicode para evitar los rombos negros
+                const tituloEliminar = `\u00BFEst\u00E1s seguro?`;
+                const mensajeEliminar = `\u00BFEst\u00E1s seguro de que deseas eliminar permanentemente a ${nombre}?`;
+
+                confirmAction(mensajeEliminar, () => {
+                    // Petición al endpoint que creamos en el controlador
+                    fetch(`/api/usuarios/eliminarUsuario?email=${email}`, {
+                        method: 'DELETE'
+                    })
+                        .then(response => {
+                            if (!response.ok) throw new Error("Error al eliminar");
+
+                            // Animación de salida: la fila se desliza y desaparece
+                            row.style.transition = 'all 0.4s ease';
+                            row.style.opacity = '0';
+                            row.style.transform = 'translateX(20px)';
+
+                            setTimeout(() => {
+                                // 1. Remover físicamente de la tabla
+                                row.remove();
+
+                                // 2. Actualizar la fuente de datos local (importante para filtros/búsqueda)
+                                window.clientesFullData = window.clientesFullData.filter(c => c.email !== email);
+
+                                // 3. Actualizar contadores del Dashboard
+                                updateDashboardAfterDelete();
+
+                                showToast("Usuario eliminado correctamente", "success");
+                            }, 400);
+                        })
+                        .catch(err => {
+                            showToast("No se pudo eliminar el usuario", "error");
+                            console.error(err);
+                        });
+                }, tituloEliminar);
+            };
+        });
+
+        document.querySelectorAll('.btn-view').forEach(btn => {
+            btn.onclick = (e) => {
+                const row = e.target.closest('tr');
+                const email = row.querySelector('.email').textContent;
+                const cliente = window.clientesFullData.find(c => c.email === email);
+                if (cliente) {
+                    abrirModalDetalles(cliente);
+                }
+            };
+        });
+
+    }
+
+    // === 4. FILTROS Y BÚSQUEDA ===
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = window.clientesFullData.filter(c =>
+                c.nombre.toLowerCase().includes(term) || c.email.toLowerCase().includes(term)
+            );
+            renderTable(filtered);
+        });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            const filtered = filter === 'todos'
+                ? window.clientesFullData
+                : window.clientesFullData.filter(c => c.estado.toLowerCase() === filter);
+            renderTable(filtered);
+        });
+    });
+
+    // === 5. FUNCIONES AUXILIARES (Toast, Modal, etc.) ===
     function showToast(message, type = 'success') {
         const container = document.querySelector('.toast-container');
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-
-        const icon = type === 'success' ? 'fa-check-circle' : (type === 'error' ? 'fa-times-circle' : 'fa-exclamation-triangle');
-
-        toast.innerHTML = `
-            <i class="fas ${icon}"></i>
-            <span>${message}</span>
-        `;
-
+        toast.innerHTML = `<i class="fas fa-info-circle"></i><span>${message}</span>`;
         container.appendChild(toast);
-
-        // Trigger reflow para la animación
         setTimeout(() => toast.classList.add('show'), 10);
-
-        // Eliminar después de 3 segundos
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
     }
 
     function createConfirmationModal() {
         if (document.getElementById('delete-modal')) return;
 
-        const modalHtml = `
-            <div class="modal-overlay" id="delete-modal">
-                <div class="modal-content">
-                    <div class="modal-icon">
-                        <i class="fas fa-trash-alt"></i>
-                    </div>
-                    <h3>¿Estás seguro?</h3>
-                    <p id="modal-message">Esta acción eliminará al cliente permanentemente de la base de datos y no se puede deshacer.</p>
-                    <div class="modal-actions">
-                        <button class="modal-btn btn-cancel" id="btn-modal-cancel">Cancelar</button>
-                        <button class="modal-btn btn-confirm-delete" id="btn-modal-confirm">Sí, eliminar</button>
-                    </div>
+        // Título inicial con Unicode para evitar errores de renderizado
+        const tituloPorDefecto = `\u00BFEst\u00E1s seguro?`;
+
+        document.body.insertAdjacentHTML('beforeend', `
+        <div class="modal-overlay" id="delete-modal">
+            <div class="modal-content">
+                <h3 id="modal-title">${tituloPorDefecto}</h3>
+                <p id="modal-message"></p>
+                <div class="modal-actions">
+                    <button class="modal-btn btn-cancel" id="btn-modal-cancel">Cancelar</button>
+                    <button class="modal-btn btn-confirm-delete" id="btn-modal-confirm">Confirmar</button>
                 </div>
             </div>
-        `;
-        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        </div>`);
 
+        document.getElementById('btn-modal-cancel').onclick = () =>
+            document.getElementById('delete-modal').classList.remove('active');
+    }
+
+    function confirmAction(message, onConfirm, customTitle = null) {
         const modal = document.getElementById('delete-modal');
-        const btnCancel = document.getElementById('btn-modal-cancel');
+        const titleElement = document.getElementById('modal-title');
 
-        btnCancel.addEventListener('click', () => {
+        // Si pasamos un título personalizado (con Unicode), lo actualizamos
+        if (customTitle) {
+            titleElement.textContent = customTitle;
+        } else {
+            titleElement.textContent = `\u00BFEst\u00E1s seguro?`;
+        }
+
+        document.getElementById('modal-message').textContent = message;
+        modal.classList.add('active');
+
+        document.getElementById('btn-modal-confirm').onclick = () => {
             modal.classList.remove('active');
-        });
-
-        // Cerrar al hacer click fuera
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) modal.classList.remove('active');
-        });
+            onConfirm();
+        };
     }
 
     function confirmAction(message, onConfirm) {
         const modal = document.getElementById('delete-modal');
-        const btnConfirm = document.getElementById('btn-modal-confirm');
-        const messageEl = document.getElementById('modal-message');
-
-        messageEl.textContent = message;
+        document.getElementById('modal-message').textContent = message;
         modal.classList.add('active');
-
-        // Clonamos el botón para limpiar eventos anteriores
-        const newBtnConfirm = btnConfirm.cloneNode(true);
-        btnConfirm.parentNode.replaceChild(newBtnConfirm, btnConfirm);
-
-        newBtnConfirm.addEventListener('click', () => {
+        document.getElementById('btn-modal-confirm').onclick = () => {
             modal.classList.remove('active');
             onConfirm();
-        });
+        };
     }
 
-    // === EVENT LISTENERS ===
+    function recalculateDashboardStats() {
+        // Obtenemos todos los badges de la tabla que están actualmente visibles
+        const allBadges = document.querySelectorAll('.status-badge');
 
-    // Toggle Sidebar
-    if (menuToggle && sidebar) {
-        menuToggle.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-                sidebar.classList.toggle('active');
+        let activos = 0;
+        let inactivos = 0;
+
+        allBadges.forEach(badge => {
+            if (badge.textContent.trim().toLowerCase() === 'activo') {
+                activos++;
             } else {
-                sidebar.classList.toggle('collapsed');
+                inactivos++;
             }
         });
+
+        // Actualizamos las tarjetas del dashboard (asumiendo el orden: Total, Activos, Inactivos)
+        const values = document.querySelectorAll('.summary-card .summary-value');
+        if (values.length >= 3) {
+            values[1].textContent = activos;
+            values[2].textContent = inactivos;
+        }
     }
 
-    // Búsqueda Rápida Automática
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            const rows = document.querySelectorAll('.clients-table tbody tr');
-            let visibleCount = 0;
+    function updateDashboardAfterDelete() {
+        const values = document.querySelectorAll('.summary-card .summary-value');
+        if (values.length > 0) {
+            // Actualiza el "Total Clientes" basándose en el array local ya filtrado
+            values[0].textContent = window.clientesFullData.length;
 
-            rows.forEach(row => {
-                const clientName = row.querySelector('.client-name').textContent.toLowerCase();
-                const email = row.querySelector('.email').textContent.toLowerCase();
-                const city = row.querySelector('.location-cell span').textContent.toLowerCase();
+            // Recalcula Activos e Inactivos basándose en lo que queda en la tabla
+            recalculateDashboardStats();
+        }
 
-                if (clientName.includes(searchTerm) || email.includes(searchTerm) || city.includes(searchTerm)) {
-                    row.style.display = '';
-                    visibleCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            const countElement = document.querySelector('.results-count');
-            if (countElement) {
-                countElement.textContent = `${visibleCount} clientes encontrados`;
-            }
-        });
+        // Actualiza la etiqueta de "X clientes" sobre la tabla
+        const countLabel = document.querySelector('.results-count');
+        if (countLabel) countLabel.textContent = `${window.clientesFullData.length} clientes`;
     }
 
-    // Filtros
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            showToast(`Filtrando clientes: ${btn.textContent}`, 'info');
-        });
-    });
+    function abrirModalDetalles(cliente) {
+        const modal = document.getElementById('delete-modal');
+        const confirmBtn = document.getElementById('btn-modal-confirm');
+        const messageBox = document.getElementById('modal-message');
+        const titleElement = document.getElementById('modal-title');
 
-    // Eliminar Cliente
-    deleteButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const row = e.target.closest('tr');
-            const clientName = row.querySelector('.client-name').textContent;
+        // "Detalles del Cliente"
+        titleElement.textContent = `Detalles del Cliente`;
 
-            confirmAction(`¿Estás seguro de que deseas eliminar permanentemente a ${clientName}?`, () => {
-                row.style.transform = 'scale(0.95)';
-                row.style.opacity = '0';
-                row.style.transition = 'all 0.5s ease';
+        messageBox.innerHTML = `
+    <div class="modal-form-grid">
+        <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" value="${cliente.nombre}" readonly class="input-readonly">
+        </div>
+        <div class="form-group">
+            <label>Correo Electr\u00F3nico</label>
+            <input type="text" value="${cliente.email}" readonly class="input-readonly">
+        </div>
+        <div class="form-divider" style="grid-column: 1 / -1; border-top: 1px solid #eee; margin: 15px 0;"></div>
+        <div class="form-group editable-field">
+            <label>Tipo de Documento</label>
+            <select id="edit-tipo-id">
+                <option value="CC" ${cliente.tipo_id === 'CC' ? 'selected' : ''}>C\u00E9dula de Ciudadan\u00EDa</option>
+                <option value="CE" ${cliente.tipo_id === 'CE' ? 'selected' : ''}>C\u00E9dula de Extranjer\u00EDa</option>
+                <option value="Pasaporte" ${cliente.tipo_id === 'Pasaporte' ? 'selected' : ''}>Pasaporte</option>
+            </select>
+        </div>
+        <div class="form-group editable-field">
+            <label>N\u00FAmero de Identificaci\u00F3n</label>
+            <input type="text" id="edit-numero-id" value="${cliente.numero_id || ''}">
+        </div>
+        <div class="form-group editable-field" style="grid-column: 1 / -1;">
+            <label>Rol en Sistema</label>
+            <select id="edit-rol">
+                <option value="Cliente" ${cliente.rol === 'Cliente' ? 'selected' : ''}>Cliente</option>
+                <option value="Administrador" ${cliente.rol === 'Administrador' || cliente.rol === 'Admin' ? 'selected' : ''}>Administrador</option>
+            </select>
+        </div>
+    </div>
+`;
 
-                setTimeout(() => {
-                    row.remove();
-                    updateClientCount();
-                    showToast(`Cliente ${clientName} eliminado correctamente`, 'success');
-                }, 500);
-            });
-        });
-    });
+        // Botones con colores actualizados (Verde para Guardar, Rojo para Cancelar)
+        confirmBtn.textContent = "Guardar Cambios";
+        confirmBtn.className = "modal-btn btn-save";
 
-    // Cambiar Estado
-    toggleButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const row = e.target.closest('tr');
-            const badge = row.querySelector('.status-badge');
-            const clientName = row.querySelector('.client-name').textContent;
-            const icon = btn.querySelector('i');
+        const cancelBtn = document.getElementById('btn-modal-cancel');
+        cancelBtn.className = "modal-btn btn-cancel";
 
-            if (badge.classList.contains('active')) {
-                badge.classList.remove('active');
-                badge.classList.add('inactive');
-                badge.textContent = 'Inactivo';
-                icon.className = 'fas fa-toggle-off';
-                showToast(`${clientName} ahora está inactivo`, 'warning');
-            } else {
-                badge.classList.remove('inactive');
-                badge.classList.add('active');
-                badge.textContent = 'Activo';
-                icon.className = 'fas fa-toggle-on';
-                showToast(`${clientName} ha sido activado`, 'success');
-            }
-        });
-    });
+        modal.classList.add('active');
 
-    // Ver Detalles
-    viewButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const row = e.target.closest('tr');
-            const clientName = row.querySelector('.client-name').textContent;
-            showToast(`Cargando información detallada de ${clientName}...`, 'info');
-        });
-    });
+        confirmBtn.onclick = () => {
+            const updatedData = {
+                email: cliente.email,
+                tipo_id: document.getElementById('edit-tipo-id').value,
+                numero_id: document.getElementById('edit-numero-id').value,
+                rol: document.getElementById('edit-rol').value
+            };
 
-    function updateClientCount() {
-        const rows = document.querySelectorAll('.clients-table tbody tr');
-        const countElement = document.querySelector('.results-count');
-        const totalClientsElement = document.querySelector('.summary-card:first-child .summary-value');
+            fetch('/api/usuarios/actualizarDetalles', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updatedData)
+            })
+                .then(res => {
+                    if (!res.ok) throw new Error();
+                    return res.json();
+                })
+                .then(() => {
+                    showToast("Cliente actualizado con \u00E9xito", "success");
+                    modal.classList.remove('active');
 
-        if (countElement) countElement.textContent = `${rows.length} clientes`;
-        if (totalClientsElement) totalClientsElement.textContent = rows.length;
+                    // Actualizar datos locales para reflejar cambios en la tabla sin recargar
+                    cliente.tipo_id = updatedData.tipo_id;
+                    cliente.numero_id = updatedData.numero_id;
+                    cliente.rol = updatedData.rol;
+
+                    // Opcional: Si el nombre se mostrara en la tabla, podrías llamar a renderTable nuevamente
+                })
+                .catch(() => showToast("Error al actualizar los datos", "error"));
+        };
     }
 });

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
@@ -144,6 +145,213 @@ namespace Hotel.Controllers
                         rol = user.rol_usuario.Trim()
                     }
                 });
+            }
+        }
+
+        // --- Dentro de UsuariosController.cs ---
+
+        public class HuespedTablaDTO
+        {
+            public string initials { get; set; }
+            public string color { get; set; }
+            public string nombre { get; set; } // Nombre completo para la tabla
+            public string nombre_pila { get; set; } // Solo nombre para el modal
+            public string apellido_pila { get; set; } // Solo apellido para el modal
+            public string email { get; set; }
+            public string telf { get; set; }
+            public string ciudad { get; set; }
+            public int res { get; set; }
+            public string gasto { get; set; }
+            public string registro { get; set; }
+            public string estado { get; set; }
+            // Campos nuevos para el modal de detalles
+            public string numero_id { get; set; }
+            public string tipo_id { get; set; }
+            public string rol { get; set; }
+        }
+
+        [HttpGet]
+        [Route("listarHuespedes")]
+        public IHttpActionResult ListarHuespedes()
+        {
+            try
+            {
+                using (var db = new HOTEL0Entities())
+                {
+                    string[] palette = { "#10B981", "#F59E0B", "#EF4444", "#8B5CF6", "#3B82F6", "#EC4899" };
+                    Random rnd = new Random();
+
+                    var usuarios = db.Usuario.Where(u => u.rol_usuario == "Cliente").ToList();
+
+                    var listaHuespedes = usuarios.Select(u => new HuespedTablaDTO
+                    {
+                        nombre = $"{u.nombre_usuario} {u.apellido_usuario}",
+                        nombre_pila = u.nombre_usuario,
+                        apellido_pila = u.apellido_usuario,
+                        initials = ((u.nombre_usuario?.Substring(0, 1) ?? "") + (u.apellido_usuario?.Substring(0, 1) ?? "")).ToUpper(),
+                        color = palette[rnd.Next(palette.Length)],
+                        email = u.correo_usuario,
+                        telf = u.telefono_usuario,
+                        ciudad = "No especificada",
+                        estado = u.estado_usuario ? "Activo" : "Inactivo",
+                        registro = "Cliente Base",
+                        // Campos adicionales para el modal
+                        numero_id = u.numero_id_usuario,
+                        tipo_id = u.tipo_id_usuario,
+                        rol = u.rol_usuario.Trim(),
+                        res = db.Reserva.Count(r => r.id_usuario == u.id_usuario),
+                        gasto = "$" + (db.Factura.Where(f => f.Reserva.id_usuario == u.id_usuario)
+                                                 .Sum(f => (decimal?)f.total_factura) ?? 0).ToString("N0")
+                    }).ToList();
+
+                    var stats = new DashboardClientesDTO
+                    {
+                        Lista = listaHuespedes,
+                        Total = usuarios.Count,
+                        Activos = usuarios.Count(u => u.estado_usuario),
+                        Inactivos = usuarios.Count(u => !u.estado_usuario),
+                        IngresosTotales = "$" + (db.Factura.Sum(f => (decimal?)f.total_factura) ?? 0).ToString("N0")
+                    };
+
+                    return Ok(stats);
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        public class DashboardClientesDTO
+        {
+            public List<HuespedTablaDTO> Lista { get; set; }
+            public int Total { get; set; }
+            public int Activos { get; set; }
+            public int Inactivos { get; set; }
+            public string IngresosTotales { get; set; }
+        }
+
+        [HttpPost]
+        [Route("cambiarEstado")]
+        public IHttpActionResult CambiarEstado([FromBody] Newtonsoft.Json.Linq.JObject data)
+        {
+            try
+            {
+                // Extraemos el email (o ID) del cuerpo de la petición
+                string email = data["email"]?.ToString();
+
+                using (var db = new HOTEL0Entities())
+                {
+                    var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == email);
+                    if (usuario == null) return NotFound();
+
+                    // Invertimos el estado actual
+                    usuario.estado_usuario = !usuario.estado_usuario;
+                    db.SaveChanges();
+
+                    return Ok(new
+                    {
+                        nuevoEstado = usuario.estado_usuario ? "Activo" : "Inactivo",
+                        mensaje = "Estado actualizado correctamente"
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [HttpDelete]
+        [Route("eliminarUsuario")]
+        public IHttpActionResult EliminarUsuario(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return BadRequest("El correo del usuario es requerido.");
+            }
+
+            try
+            {
+                using (var db = new HOTEL0Entities())
+                {
+                    // Buscamos al usuario en la base de datos
+                    var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == email);
+
+                    if (usuario == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Verificación de seguridad opcional: evitar eliminar administradores desde este endpoint
+                    if (usuario.rol_usuario.Trim() == "Admin")
+                    {
+                        return Content(HttpStatusCode.Forbidden, new { error = "No se pueden eliminar cuentas de administrador desde este módulo." });
+                    }
+
+                    // Eliminamos al usuario
+                    db.Usuario.Remove(usuario);
+                    db.SaveChanges();
+
+                    return Ok(new { mensaje = "Usuario eliminado permanentemente del sistema." });
+                }
+            }
+            catch (Exception ex)
+            {
+                // Si hay un error de llave foránea (el usuario tiene reservas), devolvemos un error controlado
+                return Content(HttpStatusCode.InternalServerError, new
+                {
+                    error = "No se pudo eliminar el usuario. Es posible que tenga registros (reservas o facturas) asociados.",
+                    detalle = ex.Message
+                });
+            }
+        }
+        public class ActualizarHuespedDTO
+        {
+            public string email { get; set; }
+            public string tipo_id { get; set; }
+            public string numero_id { get; set; }
+            public string rol { get; set; }
+        }
+
+        [HttpPost]
+        [Route("actualizarDetalles")]
+        public IHttpActionResult ActualizarDetalles([FromBody] ActualizarHuespedDTO data)
+        {
+            // 1. Validación de entrada básica
+            if (data == null || string.IsNullOrWhiteSpace(data.email))
+                return BadRequest("Los datos de entrada son insuficientes.");
+
+            try
+            {
+                using (var db = new HOTEL0Entities())
+                {
+                    // 2. Búsqueda del usuario
+                    var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == data.email);
+                    if (usuario == null) return NotFound();
+
+                    // 3. Validación de seguridad para el ROL (Evita violar el CK_RolUsuario de la DB)
+                    string rolLimpio = data.rol?.Trim();
+                    if (rolLimpio != "Cliente" && rolLimpio != "Administrador")
+                    {
+                        return BadRequest("El rol especificado no es válido.");
+                    }
+
+                    // 4. Actualización de campos
+                    usuario.tipo_id_usuario = data.tipo_id?.Trim();
+                    usuario.numero_id_usuario = data.numero_id?.Trim();
+                    usuario.rol_usuario = rolLimpio;
+
+                    // 5. Persistencia
+                    db.SaveChanges();
+
+                    return Ok(new { mensaje = "Usuario actualizado correctamente" });
+                }
+            }
+            catch (Exception ex)
+            {
+                // En desarrollo es útil ver el detalle, pero podrías loguear ex.Message
+                return InternalServerError(ex);
             }
         }
     }
