@@ -239,47 +239,34 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('delete-modal').classList.remove('active');
     }
 
-    function confirmAction(message, onConfirm, customTitle = null) {
+    function confirmAction(message, onConfirm, customTitle = null, isDelete = false) {
         const modal = document.getElementById('delete-modal');
         const titleElement = document.getElementById('modal-title');
+        const confirmBtn = document.getElementById('btn-modal-confirm');
+        const messageBox = document.getElementById('modal-message');
 
-        // Si pasamos un título personalizado (con Unicode), lo actualizamos
-        if (customTitle) {
-            titleElement.textContent = customTitle;
+        // 1. Resetear el título (si no hay custom, usa el genérico)
+        titleElement.textContent = customTitle || `\u00BFEst\u00E1s seguro?`;
+
+        // 2. Limpiar el contenido (Crucial para que no se queden restos del formulario de detalles)
+        messageBox.innerHTML = `<p>${message}</p>`;
+
+        // 3. Forzar el color del botón según la acción
+        // Si isDelete es true -> Rojo. Si es false -> Verde.
+        if (isDelete) {
+            confirmBtn.className = "modal-btn btn-confirm-delete";
         } else {
-            titleElement.textContent = `\u00BFEst\u00E1s seguro?`;
+            confirmBtn.className = "modal-btn btn-save";
         }
 
-        document.getElementById('modal-message').textContent = message;
+        confirmBtn.textContent = "Confirmar";
         modal.classList.add('active');
 
-        document.getElementById('btn-modal-confirm').onclick = () => {
+        // 4. Asignar el evento de confirmación
+        confirmBtn.onclick = () => {
             modal.classList.remove('active');
             onConfirm();
         };
-    }
-
-    function recalculateDashboardStats() {
-        // Obtenemos todos los badges de la tabla que están actualmente visibles
-        const allBadges = document.querySelectorAll('.status-badge');
-
-        let activos = 0;
-        let inactivos = 0;
-
-        allBadges.forEach(badge => {
-            if (badge.textContent.trim().toLowerCase() === 'activo') {
-                activos++;
-            } else {
-                inactivos++;
-            }
-        });
-
-        // Actualizamos las tarjetas del dashboard (asumiendo el orden: Total, Activos, Inactivos)
-        const values = document.querySelectorAll('.summary-card .summary-value');
-        if (values.length >= 3) {
-            values[1].textContent = activos;
-            values[2].textContent = inactivos;
-        }
     }
 
     function updateDashboardAfterDelete() {
