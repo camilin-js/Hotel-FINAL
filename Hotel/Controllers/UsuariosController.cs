@@ -313,14 +313,13 @@ namespace Hotel.Controllers
             public string numero_id { get; set; }
             public string rol { get; set; }
         }
-
         [HttpPost]
         [Route("actualizarDetalles")]
         public IHttpActionResult ActualizarDetalles([FromBody] ActualizarHuespedDTO data)
         {
-            // 1. Validación de entrada básica
+            // 1. Validación de entrada básica (Solo email es obligatorio para buscar)
             if (data == null || string.IsNullOrWhiteSpace(data.email))
-                return BadRequest("Los datos de entrada son insuficientes.");
+                return BadRequest("Los datos de entrada son insuficientes (Falta Email).");
 
             try
             {
@@ -330,27 +329,21 @@ namespace Hotel.Controllers
                     var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == data.email);
                     if (usuario == null) return NotFound();
 
-                    // 3. Validación de seguridad para el ROL (Evita violar el CK_RolUsuario de la DB)
-                    string rolLimpio = data.rol?.Trim();
-                    if (rolLimpio != "Cliente" && rolLimpio != "Administrador")
-                    {
-                        return BadRequest("El rol especificado no es válido.");
-                    }
-
-                    // 4. Actualización de campos
+                    // 3. Actualización de campos (SOLO identidad)
+                    // Usamos el operador ?. para evitar errores si los campos vienen nulos
                     usuario.tipo_id_usuario = data.tipo_id?.Trim();
                     usuario.numero_id_usuario = data.numero_id?.Trim();
-                    usuario.rol_usuario = rolLimpio;
 
-                    // 5. Persistencia
+                    // NOTA: No tocamos usuario.rol_usuario para que se mantenga el original de la DB
+
+                    // 4. Persistencia
                     db.SaveChanges();
 
-                    return Ok(new { mensaje = "Usuario actualizado correctamente" });
+                    return Ok(new { mensaje = "Datos de identidad actualizados correctamente" });
                 }
             }
             catch (Exception ex)
             {
-                // En desarrollo es útil ver el detalle, pero podrías loguear ex.Message
                 return InternalServerError(ex);
             }
         }
