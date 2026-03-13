@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Data.Entity;
 using Hotel;
+using System.Diagnostics;
 
 namespace Hotel.Controllers
 {
@@ -79,39 +80,89 @@ namespace Hotel.Controllers
 
         public ActionResult Pago(int id = 0)
         {
-            var reservaTemp = TempData["ReservaTemp"] as ReservaTempViewModel;
-
-            if (reservaTemp == null && id > 0)
+            try
             {
-                using (var db = new HOTEL0Entities())
+                Trace.WriteLine("Pago action started - id: " + id);
+                
+                var reservaTemp = TempData["ReservaTemp"] as ReservaTempViewModel;
+                Trace.WriteLine("ReservaTemp from TempData: " + (reservaTemp != null ? "not null" : "null"));
+
+                if (reservaTemp == null && id > 0)
                 {
-                    var habitacion = db.Habitacion.Find(id);
-                    if (habitacion != null)
+                    using (var db = new HOTEL0Entities())
                     {
-                        int noches = 1;
-                        reservaTemp = new ReservaTempViewModel
+                        var habitacion = db.Habitacion.Find(id);
+                        if (habitacion != null)
                         {
-                            id_habitacion = habitacion.id_habitacion,
-                            nombre_habitacion = habitacion.tipo_habitacion,
-                            precio_noche = habitacion.precio_habitacion,
-                            fecha_entrada = DateTime.Today.AddDays(1),
-                            fecha_salida = DateTime.Today.AddDays(1 + noches),
-                            noches = noches,
-                            total = habitacion.precio_habitacion * noches
-                        };
+                            int noches = 1;
+                            reservaTemp = new ReservaTempViewModel
+                            {
+                                id_habitacion = habitacion.id_habitacion,
+                                nombre_habitacion = habitacion.tipo_habitacion,
+                                precio_noche = habitacion.precio_habitacion,
+                                fecha_entrada = DateTime.Today.AddDays(1),
+                                fecha_salida = DateTime.Today.AddDays(1 + noches),
+                                noches = noches,
+                                total = habitacion.precio_habitacion * noches
+                            };
+                            Trace.WriteLine("Created reservaTemp from habitacion");
+                        }
                     }
                 }
-            }
 
-            if (reservaTemp == null)
+                if (reservaTemp == null)
+                {
+                    Trace.WriteLine("ReservaTemp is null, redirecting");
+                    return RedirectToAction("Habitaciones");
+                }
+
+                int idUsuario = 0;
+                try
+                {
+                    var sessionValue = Session["UsuarioId"];
+                    if (sessionValue != null)
+                    {
+                        idUsuario = Convert.ToInt32(sessionValue);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Trace.WriteLine("Error getting session: " + ex.Message);
+                }
+
+                Trace.WriteLine("UserId from session: " + idUsuario);
+
+                object usuario = null;
+                if (idUsuario > 0)
+                {
+                    try
+                    {
+                        using (var db = new HOTEL0Entities())
+                        {
+                            usuario = db.Usuario.Find(idUsuario);
+                        }
+                        Trace.WriteLine("Usuario loaded from DB");
+                    }
+                    catch (Exception ex)
+                    {
+                        Trace.WriteLine("Error loading usuario: " + ex.Message);
+                    }
+                }
+
+                TempData["ReservaTemp"] = reservaTemp;
+                TempData.Keep("ReservaTemp");
+                ViewBag.ReservaTemp = reservaTemp;
+                ViewBag.Usuario = usuario;
+                
+                Trace.WriteLine("Returning view");
+                return View("~/Views/cliente/pago.cshtml");
+            }
+            catch (Exception ex)
             {
-                return RedirectToAction("Habitaciones");
+                Trace.WriteLine("Error in Pago action: " + ex.Message);
+                Trace.WriteLine("Stack trace: " + ex.StackTrace);
+                throw;
             }
-
-            TempData["ReservaTemp"] = reservaTemp;
-            TempData.Keep("ReservaTemp");
-            ViewBag.ReservaTemp = reservaTemp;
-            return View("~/Views/cliente/pago.cshtml");
         }
 
         [HttpPost]

@@ -58,8 +58,9 @@ namespace Hotel
                     RegistrarFallo(mail);
                     return EstadoAuth.CredencialesInvalidas;
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    System.Diagnostics.Trace.WriteLine("ERROR AUTH: " + ex.Message);
                     return EstadoAuth.Error;
                 }
             }

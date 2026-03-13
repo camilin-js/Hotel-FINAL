@@ -2,6 +2,7 @@
     ViewBag.Title = "Proceso de Pago";
     var reservaTemp = ViewBag.ReservaTemp as Hotel.Controllers.ReservaTempViewModel;
     var hayReserva = reservaTemp != null;
+    var usuario = ViewBag.Usuario as Hotel.Usuario;
 }
 
 <!DOCTYPE html>
@@ -90,14 +91,14 @@
             <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
                 <button class="icon-btn avatar-btn" aria-label="Perfil">
-                    <span class="avatar-initials">MG</span>
+                    <span class="avatar-initials">@(usuario != null ? string.Join("", usuario.nombre_usuario.Split(' ').Take(2).Select(s => s[0])) : "U")</span>
                 </button>
                 <div class="dropdown perfil-dropdown" id="perfil-dropdown">
                     <div class="perfil-header">
-                        <div class="avatar-lg">MG</div>
+                        <div class="avatar-lg">@(usuario != null ? string.Join("", usuario.nombre_usuario.Split(' ').Take(2).Select(s => s[0])) : "U")</div>
                         <div>
-                            <p class="perfil-name">María García</p>
-                            <p class="perfil-email">maria.garcia@email.com</p>
+                            <p class="perfil-name">@(usuario != null ? usuario.nombre_usuario : "Usuario")</p>
+                            <p class="perfil-email">@(usuario != null ? usuario.correo_usuario : "")</p>
                         </div>
                     </div>
                     <a href="@Url.Action("perfil", "Cliente")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
@@ -154,25 +155,29 @@
                             <label for="pago-nombre" class="field-label">
                                 <i data-lucide="user"></i> Nombre completo
                             </label>
-                            <input type="text" id="pago-nombre" class="field-input" placeholder="Ej: Ronald Garc&iacute;a" required>
+                            <input type="text" id="pago-nombre" class="field-input" placeholder="Ej: Ronald Garc&iacute;a" required 
+                                   value="@(usuario != null ? usuario.nombre_usuario : "")" readonly>
                         </div>
                         <div class="form-field">
                             <label for="pago-email" class="field-label">
                                 <i data-lucide="mail"></i> Correo electr&oacute;nico
                             </label>
-                            <input type="email" id="pago-email" class="field-input" placeholder="tu@email.com" required>
+                            <input type="email" id="pago-email" class="field-input" placeholder="tu@email.com" required 
+                                   value="@(usuario != null ? usuario.correo_usuario : "")" readonly>
                         </div>
                         <div class="form-field">
                             <label for="pago-telefono" class="field-label">
                                 <i data-lucide="phone"></i> Tel&eacute;fono
                             </label>
-                            <input type="tel" id="pago-telefono" class="field-input" placeholder="+57 300 000 0000">
+                            <input type="tel" id="pago-telefono" class="field-input" placeholder="+57 300 000 0000"
+                                   value="@(usuario != null ? usuario.telefono_usuario : "")" readonly>
                         </div>
                         <div class="form-field">
                             <label for="pago-documento" class="field-label">
                                 <i data-lucide="id-card"></i> Documento de identidad
                             </label>
-                            <input type="text" id="pago-documento" class="field-input" placeholder="C&eacute;dula o pasaporte">
+                            <input type="text" id="pago-documento" class="field-input" placeholder="C&eacute;dula o pasaporte"
+                                   value="@(usuario != null ? usuario.numero_id_usuario : "")" readonly>
                         </div>
                     </div>
                     <div class="form-field form-field-full">

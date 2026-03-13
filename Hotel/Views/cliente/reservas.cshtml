@@ -1,6 +1,14 @@
 @{
     Response.Charset = "utf-8";
     ViewBag.Title = "Mis Reservas";
+    
+    string GetInitials(string name) {
+        if (string.IsNullOrEmpty(name)) return "U";
+        var parts = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0) return "U";
+        var initials = string.Join("", parts.Take(2).Select(s => s[0]));
+        return string.IsNullOrEmpty(initials) ? "U" : initials;
+    }
 }
 
 <!DOCTYPE html>
@@ -411,6 +419,224 @@
             box-shadow: 0 4px 12px rgba(11, 95, 165, 0.2);
         }
 
+        .btn-cancelar {
+            background: #fee2e2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
+        .btn-cancelar:hover {
+            background: #fecaca;
+            border-color: #ef4444;
+        }
+
+        /* Slide Panel - Factura Details */
+        .slide-panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .slide-panel-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-panel {
+            position: fixed;
+            top: 0;
+            right: -480px;
+            width: 480px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1001;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-panel.active {
+            right: 0;
+        }
+
+        .slide-panel-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-50);
+        }
+
+        .slide-panel-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .slide-panel-title i {
+            color: var(--primary);
+        }
+
+        .slide-panel-close {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: white;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .slide-panel-close:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .slide-panel-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .factura-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .factura-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .factura-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+        }
+
+        .factura-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .factura-row:last-child {
+            border-bottom: none;
+        }
+
+        .factura-label {
+            color: var(--gray-600);
+            font-size: 0.9375rem;
+        }
+
+        .factura-value {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.9375rem;
+        }
+
+        .factura-value.total {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .factura-habitacion {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .factura-habitacion-img {
+            width: 80px;
+            height: 60px;
+            border-radius: var(--radius);
+            object-fit: cover;
+        }
+
+        .factura-habitacion-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .factura-habitacion-info p {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        .factura-servicios {
+            margin-top: 1rem;
+        }
+
+        .servicio-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.9375rem;
+        }
+
+        .servicio-item span:first-child {
+            color: var(--gray-600);
+        }
+
+        .servicio-item span:last-child {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .slide-panel-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            background: white;
+        }
+
+        .btn-cancelar-reserva {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cancelar-reserva:hover {
+            background: #b91c1c;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
         @@media (max-width: 900px) {
             .res-card {
                 flex-direction: column;
@@ -475,27 +701,31 @@
                 </button>
                 <div class="dropdown notif-dropdown" id="notif-dropdown">
                     <p class="dropdown-title">Notificaciones</p>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Nueva oferta en Suite Presidencial!</p>
-                            <span>Hace 5 min</span>
+                    @{
+                        var notificaciones = ViewBag.Notificaciones as List<dynamic>;
+                    }
+                    @if (notificaciones != null && notificaciones.Count > 0)
+                    {
+                        foreach (var notif in notificaciones)
+                        {
+                            <div class="notif-item unread">
+                                <i data-lucide="@(notif.tipo == "confirmada" ? "check-circle" : notif.tipo == "pendiente" ? "clock" : "info")"></i>
+                                <div>
+                                    <p>@notif.titulo</p>
+                                    <span>@notif.fecha.ToString("dd MMM")</span>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="notif-item">
+                            <i data-lucide="bell"></i>
+                            <div>
+                                <p>No tienes notificaciones</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Tu reserva fue confirmada</p>
-                            <span>Hace 1 hora</span>
-                        </div>
-                    </div>
-                    <div class="notif-item">
-                        <i data-lucide="star"></i>
-                        <div>
-                            <p>Califícanos tu experiencia</p>
-                            <span>Ayer</span>
-                        </div>
-                    </div>
+                    }
                     <a href="#" class="dropdown-footer">Ver todas</a>
                 </div>
             </div>
@@ -503,14 +733,14 @@
             <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
                 <button class="icon-btn avatar-btn" aria-label="Perfil">
-                    <span class="avatar-initials">MG</span>
+                    <span class="avatar-initials">@GetInitials(ViewBag.NombreUsuario)</span>
                 </button>
                 <div class="dropdown perfil-dropdown" id="perfil-dropdown">
                     <div class="perfil-header">
-                        <div class="avatar-lg">MG</div>
+                        <div class="avatar-lg">@GetInitials(ViewBag.NombreUsuario)</div>
                         <div>
-                            <p class="perfil-name">María García</p>
-                            <p class="perfil-email">maria.garcia@email.com</p>
+                            <p class="perfil-name">@(ViewBag.NombreUsuario ?? "Usuario")</p>
+                            <p class="perfil-email">@(ViewBag.CorreoUsuario ?? "")</p>
                         </div>
                     </div>
                     <a href="@Url.Action("perfil", "Cliente")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
@@ -552,25 +782,17 @@
                         <i data-lucide="clipboard-list"></i>
                     </div>
                     <div class="metric-info">
-                        <span class="metric-value">4</span>
+                        <span class="metric-value">@ViewBag.TotalReservas</span>
                         <span class="metric-label">Total Reservas</span>
                     </div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-icon-box icon-pending">
-                        <i data-lucide="calendar"></i>
-                    </div>
-                    <div class="metric-info">
-                        <span class="metric-value">2</span>
-                        <span class="metric-label">Próximas Stays</span>
-                    </div>
-                </div>
+
                 <div class="metric-card">
                     <div class="metric-icon-box icon-completed">
                         <i data-lucide="check-square"></i>
                     </div>
                     <div class="metric-info">
-                        <span class="metric-value">1</span>
+                        <span class="metric-value">@ViewBag.ReservasCompletadas</span>
                         <span class="metric-label">Completadas</span>
                     </div>
                 </div>
@@ -579,7 +801,7 @@
                         <i data-lucide="x-circle"></i>
                     </div>
                     <div class="metric-info">
-                        <span class="metric-value">1</span>
+                        <span class="metric-value">@ViewBag.ReservasCanceladas</span>
                         <span class="metric-label">Canceladas</span>
                     </div>
                 </div>
@@ -607,110 +829,130 @@
         <!-- Reservation List -->
         <div class="reservation-list" id="reservation-list">
             
-            <!-- Reservation 1 -->
-            <article class="res-card" data-status="Confirmada">
-                <div class="res-img-wrapper">
-                    <img src="/hotel_presidential_suite_1772641850467.png" alt="Habitación Deluxe">
-                </div>
-                <div class="res-content">
-                    <div class="res-header">
-                        <span class="res-code">Reserva #HP-2024-001</span>
-                        <h2 class="res-title">Habitación Deluxe Ejecutiva</h2>
-                    </div>
-                    <div class="res-info-row">
-                        <div class="res-info-item">
-                            <i data-lucide="calendar"></i>
-                            <span>15 Mar - 18 Mar, 2026</span>
-                        </div>
-                        <div class="res-info-item">
-                            <i data-lucide="users"></i>
-                            <span>2 Adultos</span>
-                        </div>
-                        <div class="res-info-item highlight">
-                            <i data-lucide="moon"></i>
-                            <span>3 Noches</span>
-                        </div>
-                    </div>
-                    <div class="res-status-badge badge-confirmada">
-                        <span class="badge-dot"></span>
-                        Confirmada
-                    </div>
-                    <div class="res-actions">
-                        <button class="btn-res-action">Ver Detalles</button>
-                        <button class="btn-res-action primary">Gestionar Reserva</button>
-                    </div>
-                </div>
-            </article>
+            @if (ViewBag.Reservas != null && ((List<Hotel.Reserva>)ViewBag.Reservas).Count > 0)
+            {
+                foreach (Hotel.Reserva reserva in ViewBag.Reservas)
+                {
+                    var habitacion = reserva.Habitacion;
+                    var factura = reserva.Factura != null && reserva.Factura.Count > 0 ? System.Linq.Enumerable.FirstOrDefault(reserva.Factura) : null;
+                    var servicios = reserva.Reserva_Servicio != null ? reserva.Reserva_Servicio.ToList() : new List<Hotel.Reserva_Servicio>();
+                    var noches = (reserva.fecha_fin_reserva - reserva.fecha_ini_reserva).Days;
+                    var precioNoche = habitacion != null ? habitacion.precio_habitacion : 0;
+                    var subtotal = precioNoche * noches;
+                    var impuestos = Math.Round(subtotal * 0.18m, 2);
+                    var total = factura != null ? factura.total_factura : subtotal + impuestos;
+                    
+                    string badgeClass = "";
+                    string estadoMostrar = reserva.estado_reserva;
+                    
+                    switch (reserva.estado_reserva)
+                    {
+                            case "Confirmada":
+                                badgeClass = "badge-confirmada";
+                                break;
+                            case "Pendiente":
+                                badgeClass = "badge-pendiente";
+                                break;
+                            case "Finalizada":
+                            case "Completada":
+                                badgeClass = "badge-completada";
+                                estadoMostrar = "Completada";
+                                break;
+                            case "Cancelada":
+                                badgeClass = "badge-cancelada";
+                                break;
+                            default:
+                                badgeClass = "badge-pendiente";
+                                break;
+                        }
 
-            <!-- Reservation 2 -->
-            <article class="res-card" data-status="Confirmada">
-                <div class="res-img-wrapper">
-                    <img src="/hotel_junior_suite_1772641868771.png" alt="Junior Suite">
-                </div>
-                <div class="res-content">
-                    <div class="res-header">
-                        <span class="res-code">Reserva #JS-2024-002</span>
-                        <h2 class="res-title">Junior Suite Deluxe Vista Mar</h2>
-                    </div>
-                    <div class="res-info-row">
-                        <div class="res-info-item">
-                            <i data-lucide="calendar"></i>
-                            <span>22 Mar - 25 Mar, 2026</span>
-                        </div>
-                        <div class="res-info-item">
-                            <i data-lucide="users"></i>
-                            <span>2 Adultos</span>
-                        </div>
-                        <div class="res-info-item highlight">
-                            <i data-lucide="moon"></i>
-                            <span>3 Noches</span>
-                        </div>
-                    </div>
-                    <div class="res-status-badge badge-confirmada">
-                        <span class="badge-dot"></span>
-                        Confirmada
-                    </div>
-                    <div class="res-actions">
-                        <button class="btn-res-action">Ver Detalles</button>
-                        <button class="btn-res-action primary">Gestionar Reserva</button>
-                    </div>
-                </div>
-            </article>
+                        bool puedeCancelar = reserva.estado_reserva == "Confirmada" || reserva.estado_reserva == "Pendiente";
 
-            <!-- Reservation 3 (Completada/Finalizada) -->
-            <article class="res-card" data-status="Finalizada">
-                <div class="res-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="Habitación Estándar">
-                </div>
-                <div class="res-content">
-                    <div class="res-header">
-                        <span class="res-code">Reserva #DR-2024-003</span>
-                        <h2 class="res-title">Habitación Doble Superior</h2>
-                    </div>
-                    <div class="res-info-row">
-                        <div class="res-info-item">
-                            <i data-lucide="calendar"></i>
-                            <span>01 Feb - 04 Feb, 2026</span>
+                        string imagenHabitacion = "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80";
+                        if (habitacion != null)
+                        {
+                            switch (habitacion.tipo_habitacion)
+                            {
+                                case "Individual":
+                                case "Sencilla":
+                                    imagenHabitacion = "/images/rooms/individual.jpg";
+                                    break;
+                                case "Doble":
+                                    imagenHabitacion = "/images/rooms/doble.jpg";
+                                    break;
+                                case "Suite":
+                                    imagenHabitacion = "/images/rooms/suite.jpg";
+                                    break;
+                                case "Presidencial":
+                                    imagenHabitacion = "/images/rooms/presidencial.jpg";
+                                    break;
+                            }
+                        }
+
+                        string serviciosJson = "[]";
+                        if (servicios.Any())
+                        {
+                            var serviciosList = servicios.Select(s => new {
+                                nombre = s.Servicio?.nombre_servicio ?? "Servicio",
+                                cantidad = s.cantidad,
+                                precio = s.precio_unitario,
+                                total = s.cantidad * s.precio_unitario
+                            }).ToList();
+                            serviciosJson = "[" + string.Join(",", serviciosList.Select(s => "{\"nombre\":\"" + s.nombre + "\",\"cantidad\":" + s.cantidad + ",\"precio\":" + s.precio + ",\"total\":" + s.total + "}")) + "]";
+                        }
+                    
+                    
+                     <article class="res-card" data-status="@reserva.estado_reserva" 
+                             data-reserva-id="@reserva.id_reserva"
+                             data-codigo="HP-@(reserva.id_reserva.ToString("D3"))"
+                             data-habitacion="@(habitacion?.tipo_habitacion ?? "Habitación")"
+                             data-imagen="@imagenHabitacion"
+                             data-fecha-inicio="@reserva.fecha_ini_reserva.ToString("dd MMM yyyy")"
+                             data-fecha-fin="@reserva.fecha_fin_reserva.ToString("dd MMM yyyy")"
+                             data-adultos="@(habitacion?.capacidad_habitacion ?? 0)"
+                             data-noches="@noches"
+                             data-precio-habitacion="@precioNoche"
+                             data-subtotal="@subtotal"
+                             data-impuestos="@impuestos"
+                             data-total="@(factura?.total_factura ?? total)"
+                             data-servicios='@Html.Raw(serviciosJson)'>
+                        <div class="res-img-wrapper">
+                            <img src="@imagenHabitacion" alt="@(habitacion?.tipo_habitacion ?? "Habitación")">
                         </div>
-                        <div class="res-info-item">
-                            <i data-lucide="users"></i>
-                            <span>2 Adultos</span>
+                        <div class="res-content">
+                            <div class="res-header">
+                                <span class="res-code">Reserva #HP-@(reserva.id_reserva.ToString("D3"))</span>
+                                <h2 class="res-title">@(habitacion?.tipo_habitacion ?? "Habitación")</h2>
+                            </div>
+                            <div class="res-info-row">
+                                <div class="res-info-item">
+                                    <i data-lucide="calendar"></i>
+                                    <span>@reserva.fecha_ini_reserva.ToString("dd MMM") - @reserva.fecha_fin_reserva.ToString("dd MMM, yyyy")</span>
+                                </div>
+                                <div class="res-info-item">
+                                    <i data-lucide="users"></i>
+                                    <span>@(habitacion?.capacidad_habitacion ?? 0) Adultos</span>
+                                </div>
+                                <div class="res-info-item highlight">
+                                    <i data-lucide="moon"></i>
+                                    <span>@noches Noche@(noches != 1 ? "s" : "")</span>
+                                </div>
+                            </div>
+                            <div class="res-status-badge @badgeClass">
+                                <span class="badge-dot"></span>
+                                @estadoMostrar
+                            </div>
+                            <div class="res-actions">
+                                <button class="btn-res-action btn-ver-detalles">Ver Detalles</button>
+                                @if (puedeCancelar)
+                                {
+                                    <button class="btn-res-action btn-cancelar" data-id="@reserva.id_reserva">Cancelar Reserva</button>
+                                }
+                            </div>
                         </div>
-                        <div class="res-info-item highlight">
-                            <i data-lucide="moon"></i>
-                            <span>3 Noches</span>
-                        </div>
-                    </div>
-                    <div class="res-status-badge badge-completada">
-                        <span class="badge-dot"></span>
-                        Completada
-                    </div>
-                    <div class="res-actions">
-                        <button class="btn-res-action">Ver Factura</button>
-                        <button class="btn-res-action">Volver a Reservar</button>
-                    </div>
-                </div>
-            </article>
+                    </article>
+                }
+            }
 
         </div>
 
@@ -825,12 +1067,232 @@
         </div>
     </div>
 
+    <!-- Slide Panel - Detalles de Factura -->
+    <div class="slide-panel-overlay" id="slide-panel-overlay"></div>
+    <div class="slide-panel" id="slide-panel">
+        <div class="slide-panel-header">
+            <div class="slide-panel-title">
+                <i data-lucide="file-text"></i>
+                <span>Detalles de Factura</span>
+            </div>
+            <button class="slide-panel-close" id="slide-panel-close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="slide-panel-body">
+            <div class="factura-section">
+                <div class="factura-section-title">Información de la Reserva</div>
+                <div class="factura-card">
+                    <div class="factura-row">
+                        <span class="factura-label">Código de Reserva</span>
+                        <span class="factura-value" id="factura-codigo">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Estado</span>
+                        <span class="factura-value" id="factura-estado">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Fecha de Entrada</span>
+                        <span class="factura-value" id="factura-fecha-inicio">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Fecha de Salida</span>
+                        <span class="factura-value" id="factura-fecha-fin">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Huéspedes</span>
+                        <span class="factura-value" id="factura-adultos">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Noches</span>
+                        <span class="factura-value" id="factura-noches">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="factura-section">
+                <div class="factura-section-title">Habitación</div>
+                <div class="factura-card">
+                    <div class="factura-habitacion">
+                        <img src="" alt="Habitación" class="factura-habitacion-img" id="factura-imagen">
+                        <div class="factura-habitacion-info">
+                            <h4 id="factura-habitacion">-</h4>
+                            <p>Habitación reservada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="factura-section">
+                <div class="factura-section-title">Desglose de Pago</div>
+                <div class="factura-card">
+                    <div class="factura-row">
+                        <span class="factura-label">Precio por Noche</span>
+                        <span class="factura-value" id="factura-precio">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Subtotal</span>
+                        <span class="factura-value" id="factura-subtotal">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Impuestos (18%)</span>
+                        <span class="factura-value" id="factura-impuestos">-</span>
+                    </div>
+                    <div class="factura-row">
+                        <span class="factura-label">Total</span>
+                        <span class="factura-value total" id="factura-total">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="factura-section" id="factura-servicios-section" style="display: none;">
+                <div class="factura-section-title">Servicios Adicionales</div>
+                <div class="factura-card" id="factura-servicios-container">
+                    <!-- Servicios se insertarán dinámicamente -->
+                </div>
+            </div>
+        </div>
+        <div class="slide-panel-footer">
+            <button class="btn-cancelar-reserva" id="btn-cancelar-reserva-panel">
+                <i data-lucide="x-circle"></i>
+                Cancelar Reserva
+            </button>
+        </div>
+    </div>
+
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
+
+            // Slide Panel - Factura Details
+            const slidePanel = document.getElementById('slide-panel');
+            const slidePanelOverlay = document.getElementById('slide-panel-overlay');
+            const slidePanelClose = document.getElementById('slide-panel-close');
+            const verDetallesBtns = document.querySelectorAll('.btn-ver-detalles');
+            const btnCancelarReservaPanel = document.getElementById('btn-cancelar-reserva-panel');
+            let currentReservaId = null;
+
+            function openSlidePanel() {
+                slidePanel.classList.add('active');
+                slidePanelOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSlidePanel() {
+                slidePanel.classList.remove('active');
+                slidePanelOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            slidePanelOverlay.addEventListener('click', closeSlidePanel);
+            slidePanelClose.addEventListener('click', closeSlidePanel);
+
+            verDetallesBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.res-card');
+                    currentReservaId = card.dataset.reservaId;
+
+                    document.getElementById('factura-codigo').textContent = '#' + card.dataset.codigo;
+                    document.getElementById('factura-estado').textContent = card.dataset.status;
+                    document.getElementById('factura-fecha-inicio').textContent = card.dataset.fechaInicio;
+                    document.getElementById('factura-fecha-fin').textContent = card.dataset.fechaFin;
+                    document.getElementById('factura-adultos').textContent = card.dataset.adultos + ' Adultos';
+                    document.getElementById('factura-noches').textContent = card.dataset.noches + ' Noches';
+                    document.getElementById('factura-habitacion').textContent = card.dataset.habitacion;
+                    document.getElementById('factura-imagen').src = card.dataset.imagen;
+                    document.getElementById('factura-precio').textContent = '$' + parseFloat(card.dataset.precioHabitacion).toLocaleString();
+                    document.getElementById('factura-subtotal').textContent = '$' + parseFloat(card.dataset.subtotal).toLocaleString();
+                    document.getElementById('factura-impuestos').textContent = '$' + parseFloat(card.dataset.impuestos).toLocaleString();
+                    document.getElementById('factura-total').textContent = '$' + parseFloat(card.dataset.total).toLocaleString();
+
+                    // Mostrar servicios adicionales
+                    const serviciosSection = document.getElementById('factura-servicios-section');
+                    const serviciosContainer = document.getElementById('factura-servicios-container');
+                    try {
+                        const servicios = JSON.parse(card.dataset.servicios || '[]');
+                        if (servicios && servicios.length > 0) {
+                            serviciosSection.style.display = 'block';
+                            serviciosContainer.innerHTML = servicios.map(s => `
+                                <div class="servicio-item">
+                                    <span>${s.nombre} x${s.cantidad}</span>
+                                    <span>$${parseFloat(s.total).toLocaleString()}</span>
+                                </div>
+                            `).join('');
+                        } else {
+                            serviciosSection.style.display = 'none';
+                        }
+                    } catch (e) {
+                        serviciosSection.style.display = 'none';
+                    }
+
+                    openSlidePanel();
+                    lucide.createIcons();
+                });
+            });
+
+            // Cancelar Reserva - Botón en el panel lateral
+            btnCancelarReservaPanel.addEventListener('click', function() {
+                if (currentReservaId) {
+                    if (confirm('¿Estás seguro de que deseas cancelar esta reserva?')) {
+                        fetch('@Url.Action("Cancelar", "Reservas")', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ id: currentReservaId })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert('Reserva cancelada correctamente. El proceso de reembolso será procesado en 3-5 días hábiles.');
+                                closeSlidePanel();
+                                location.reload();
+                            } else {
+                                alert(data.message || 'Error al cancelar la reserva');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error al procesar la solicitud');
+                        });
+                    }
+                }
+            });
+
+            // Cancelar Reserva - Botones en las tarjetas
+            document.querySelectorAll('.btn-cancelar').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.res-card');
+                    const reservaId = card.dataset.reservaId;
+                    const codigo = card.dataset.codigo;
+                    
+                    if (confirm('¿Estás seguro de que deseas cancelar la reserva #' + codigo + '?')) {
+                        fetch('@Url.Action("Cancelar", "Reservas")', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ id: reservaId })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert('Reserva cancelada correctamente. El proceso de reembolso será procesado en 3-5 días hábiles.');
+                                location.reload();
+                            } else {
+                                alert(data.message || 'Error al cancelar la reserva');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('Error al procesar la solicitud');
+                        });
+                    }
+                });
+            });
 
             // Filtering Logic
             const searchInput = document.querySelector('.search-box input');

@@ -16,18 +16,61 @@ namespace Hotel.Controllers
 
         public ActionResult MisReservas()
         {
-            int idUsuario = 1;
+            int idUsuario = 0;
+            string nombreUsuario = "";
+            string correoUsuario = "";
+            
+            if (Session["UsuarioId"] != null)
+            {
+                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
+            }
+
+            if (idUsuario == 0)
+            {
+                return RedirectToAction("Login", "Home");
+            }
 
             using (var db = new HOTEL0Entities())
             {
+                var usuario = db.Usuario.Find(idUsuario);
+                if (usuario != null)
+                {
+                    nombreUsuario = usuario.nombre_usuario;
+                    correoUsuario = usuario.correo_usuario;
+                }
+                
                 var reservas = db.Reserva
                     .Where(r => r.id_usuario == idUsuario)
                     .Include(r => r.Habitacion)
                     .Include(r => r.Factura)
+                    .Include(r => r.Reserva_Servicio.Select(rs => rs.Servicio))
                     .OrderByDescending(r => r.fecha_ini_reserva)
                     .ToList();
 
+                var reservasActivas = reservas.Where(r => r.estado_reserva != "Finalizada" && r.estado_reserva != "Completada").ToList();
+                ViewBag.TotalReservas = reservasActivas.Count;
+                ViewBag.ReservasConfirmadas = reservasActivas.Count(r => r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente");
+                ViewBag.ReservasCompletadas = reservas.Count(r => r.estado_reserva == "Finalizada" || r.estado_reserva == "Completada");
+                ViewBag.ReservasCanceladas = reservas.Count(r => r.estado_reserva == "Cancelada");
+
+                var reservasRecientes = reservas
+                    .Where(r => r.fecha_ini_reserva >= DateTime.Now.AddDays(-7))
+                    .OrderByDescending(r => r.fecha_ini_reserva)
+                    .Take(5)
+                    .Select(r => new {
+                        titulo = r.estado_reserva == "Confirmada" ? "Reserva #" + r.id_reserva + " confirmada" :
+                                r.estado_reserva == "Pendiente" ? "Reserva #" + r.id_reserva + " pendiente de confirmación" :
+                                "Reserva #" + r.id_reserva + " " + r.estado_reserva.ToLower(),
+                        tipo = r.estado_reserva == "Confirmada" ? "confirmada" :
+                               r.estado_reserva == "Pendiente" ? "pendiente" : "info",
+                        fecha = r.fecha_ini_reserva
+                    })
+                    .ToList();
+                ViewBag.Notificaciones = reservasRecientes;
+
                 ViewBag.Reservas = reservas;
+                ViewBag.NombreUsuario = nombreUsuario;
+                ViewBag.CorreoUsuario = correoUsuario;
             }
 
             return View("~/Views/cliente/reservas.cshtml");
@@ -35,7 +78,16 @@ namespace Hotel.Controllers
 
         public ActionResult Detalle(int id)
         {
-            int idUsuario = 1;
+            int idUsuario = 0;
+            if (Session["UsuarioId"] != null)
+            {
+                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
+            }
+
+            if (idUsuario == 0)
+            {
+                return RedirectToAction("Login", "Home");
+            }
 
             using (var db = new HOTEL0Entities())
             {
@@ -71,7 +123,16 @@ namespace Hotel.Controllers
                     return Json(new { success = false, message = "Datos de reserva incompletos" });
                 }
 
-                int idUsuario = 1;
+                int idUsuario = 0;
+                if (Session["UsuarioId"] != null)
+                {
+                    idUsuario = Convert.ToInt32(Session["UsuarioId"]);
+                }
+
+                if (idUsuario == 0)
+                {
+                    return Json(new { success = false, message = "Debe iniciar sesión para realizar una reserva" });
+                }
 
                 DateTime fechaEntrada = DateTime.Parse(request.fecha_entrada);
                 DateTime fechaSalida = DateTime.Parse(request.fecha_salida);
@@ -159,7 +220,16 @@ namespace Hotel.Controllers
         {
             try
             {
-                int idUsuario = 1;
+                int idUsuario = 0;
+                if (Session["UsuarioId"] != null)
+                {
+                    idUsuario = Convert.ToInt32(Session["UsuarioId"]);
+                }
+
+                if (idUsuario == 0)
+                {
+                    return Json(new { success = false, message = "Debe iniciar sesión para cancelar una reserva" });
+                }
 
                 using (var db = new HOTEL0Entities())
                 {
@@ -195,7 +265,16 @@ namespace Hotel.Controllers
 
         public ActionResult Factura(int id)
         {
-            int idUsuario = 1;
+            int idUsuario = 0;
+            if (Session["UsuarioId"] != null)
+            {
+                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
+            }
+
+            if (idUsuario == 0)
+            {
+                return RedirectToAction("Login", "Home");
+            }
 
             using (var db = new HOTEL0Entities())
             {
