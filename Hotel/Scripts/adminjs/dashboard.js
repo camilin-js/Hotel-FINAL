@@ -57,6 +57,7 @@ async function loadDashboardData() {
         handleDashboardError();
     }
 }
+
 // 3. Componentes de UI: Estadísticas y Tablas
 function updateStatsCards(stats) {
     if (!stats) return;
