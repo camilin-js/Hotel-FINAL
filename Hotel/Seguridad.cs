@@ -36,6 +36,7 @@ namespace Hotel
             {
                 try
                 {
+                    // Validar que existe un solo usuario con ese correo
                     if (db.Usuario.Count(u => u.correo_usuario.ToLower() == mail) > 1)
                         return EstadoAuth.Ambiguo;
 
@@ -45,6 +46,12 @@ namespace Hotel
                     {
                         RegistrarFallo(mail);
                         return EstadoAuth.CredencialesInvalidas;
+                    }
+
+                    // NUEVO: Verificar si el usuario está inactivo
+                    if (!user.estado_usuario)
+                    {
+                        return EstadoAuth.Bloqueado; // Reutilizamos Bloqueado para inactivos
                     }
 
                     if (ValidarYMigrar(user, clave, db))
@@ -65,6 +72,7 @@ namespace Hotel
                 }
             }
         }
+
 
         private bool ValidarYMigrar(Usuario u, string clave, HOTEL0Entities db)
         {

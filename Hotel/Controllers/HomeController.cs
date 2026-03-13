@@ -52,12 +52,10 @@ namespace Hotel.Controllers
                                 return Json(new { error = "Usuario no encontrado." });
                             }
 
-                            // Guardar sesión desde MVC (funciona correctamente a diferencia del ApiController)
-                            Session["UsuarioId"]     = user.id_usuario;
-                            Session["UsuarioRol"]    = user.rol_usuario.Trim();
+                            Session["UsuarioId"] = user.id_usuario;
+                            Session["UsuarioRol"] = user.rol_usuario.Trim();
                             Session["UsuarioNombre"] = user.nombre_usuario;
 
-                            // Determinar redirección según el rol
                             string rolNormalizado = user.rol_usuario.Trim().ToLower();
                             string redirectUrl;
 
@@ -69,8 +67,8 @@ namespace Hotel.Controllers
                             return Json(new
                             {
                                 success = true,
-                                nombre  = user.nombre_usuario,
-                                rol     = user.rol_usuario.Trim(),
+                                nombre = user.nombre_usuario,
+                                rol = user.rol_usuario.Trim(),
                                 redirect = redirectUrl
                             });
                         }
@@ -80,6 +78,17 @@ namespace Hotel.Controllers
                         return Json(new { error = "Las credenciales ingresadas son incorrectas." });
 
                     case EstadoAuth.Bloqueado:
+                        // Verificar si es usuario inactivo o por intentos fallidos
+                        using (var db = new HOTEL0Entities())
+                        {
+                            var mail = correo_usuario.Trim().ToLower();
+                            var user = db.Usuario.FirstOrDefault(u => u.correo_usuario.ToLower() == mail);
+                            if (user != null && !user.estado_usuario)
+                            {
+                                Response.StatusCode = 403;
+                                return Json(new { error = "Tu cuenta está inactiva. Contacta al administrador." });
+                            }
+                        }
                         Response.StatusCode = 403;
                         return Json(new { error = "Cuenta bloqueada temporalmente por seguridad." });
 
@@ -97,6 +106,22 @@ namespace Hotel.Controllers
                 Response.StatusCode = 500;
                 return Json(new { error = "Error del servidor: " + ex.Message });
             }
+        }
+
+        // GET: Cerrar sesión
+        public ActionResult Logout()
+        {
+            Session.Clear();
+            Session.Abandon();
+            Session.RemoveAll();
+
+            // Opcional: limpiar cookies de sesión
+            if (Request.Cookies["ASP.NET_SessionId"] != null)
+            {
+                Response.Cookies["ASP.NET_SessionId"].Expires = DateTime.Now.AddDays(-1);
+            }
+
+            return RedirectToAction("Login", "Home");
         }
 
         public ActionResult Bienvenido()
