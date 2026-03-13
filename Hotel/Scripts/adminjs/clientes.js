@@ -259,16 +259,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    function confirmAction(message, onConfirm) {
-        const modal = document.getElementById('delete-modal');
-        document.getElementById('modal-message').textContent = message;
-        modal.classList.add('active');
-        document.getElementById('btn-modal-confirm').onclick = () => {
-            modal.classList.remove('active');
-            onConfirm();
-        };
-    }
-
     function recalculateDashboardStats() {
         // Obtenemos todos los badges de la tabla que están actualmente visibles
         const allBadges = document.querySelectorAll('.status-badge');
