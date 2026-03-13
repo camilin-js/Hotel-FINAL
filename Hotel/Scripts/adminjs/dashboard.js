@@ -50,6 +50,7 @@ async function loadDashboardData() {
             renderMonthlyChart(data.mensual);
             renderTypeChart(data.porTipo);
             updateReservasTable(data.ultimasReservas);
+            renderClientesFrecuentes(data.clientesFrecuentes);
             setupTableInteractivity();
         }
     } catch (error) {
@@ -98,24 +99,22 @@ function updateReservasTable(reservas) {
         return;
     }
 
-    tableBody.innerHTML = ''; // Limpiar placeholders
+    tableBody.innerHTML = '';
 
     reservas.forEach(reserva => {
-        // Normalización de estados para CSS
         const estadoRaw = reserva.Estado || 'Pendiente';
         const badgeClass = estadoRaw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td><span class="res-id">${reserva.Id}</span></td>
+            <td><span class="res-id">#${reserva.Id}</span></td> 
             <td><strong>${reserva.Huesped}</strong></td>
-            <td>${reserva.Habitacion}</td>
+            <td><i class="fas fa-bed" style="margin-right:8px; opacity:0.5;"></i>${reserva.Habitacion}</td>
             <td><span class="badge ${badgeClass}">${estadoRaw}</span></td>
         `;
         tableBody.appendChild(tr);
     });
 }
-
 // 4. Lógica de Gráficos (Chart.js)
 function renderMonthlyChart(mensualData) {
     const ctx = document.getElementById('monthlyReservesChart')?.getContext('2d');
@@ -150,7 +149,33 @@ function renderMonthlyChart(mensualData) {
         }
     });
 }
+function renderClientesFrecuentes(clientes) {
+    const contenedor = document.getElementById('clientes-frecuentes-body');
+    if (!contenedor) return;
 
+    contenedor.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th style="text-align: center;">Res.</th>
+                    <th style="text-align: right;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${clientes.map(c => `
+                    <tr>
+                        <td><strong>${c.Nombre}</strong></td>
+                        <td style="text-align: center;">${c.TotalReservas}</td>
+                        <td style="text-align: right; font-weight: 600; color: var(--color-primary);">
+                            ${window.hotelApp.formatCOP(c.GastoTotal)}
+                        </td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+    `;
+}
 function renderTypeChart(porTipoData) {
     const ctx = document.getElementById('destinosTipoChart')?.getContext('2d');
     if (!ctx) return;

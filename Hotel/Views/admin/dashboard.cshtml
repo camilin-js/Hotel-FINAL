@@ -12,58 +12,30 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
-
-
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
     <div class="container-fluid">
         <aside class="sidebar">
-            <div class="logo-section"
-                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="logo-icon"
-                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                     <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
-                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
-                        HotelApp
-                    </h2>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
                     <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Administrativa</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
-                    Módulos
-                </p>
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Módulos</p>
                 <ul>
-                    <li>
-                        <a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
-                            <i class="fas fa-th-large"></i> <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Habitaciones", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Habitaciones" ? "active" : "")">
-                            <i class="fas fa-bed"></i> <span>Habitaciones</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Clientes", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Clientes" ? "active" : "")">
-                            <i class="fas fa-user-friends"></i> <span>Huéspedes</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Reservas", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reservas" ? "active" : "")">
-                            <i class="fas fa-calendar-alt"></i> <span>Reservas</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Servicios", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Servicios" ? "active" : "")">
-                            <i class="fas fa-tools"></i> <span>Servicios</span>
-                        </a>
-                    </li>
+                    <li><a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="@Url.Action("Habitaciones", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Habitaciones" ? "active" : "")"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
+                    <li><a href="@Url.Action("Clientes", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Clientes" ? "active" : "")"><i class="fas fa-user-friends"></i> <span>Huéspedes</span></a></li>
+                    <li><a href="@Url.Action("Reservas", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reservas" ? "active" : "")"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
+                    <li><a href="@Url.Action("Servicios", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Servicios" ? "active" : "")"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
                 </ul>
             </nav>
 
@@ -75,9 +47,7 @@
                         <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
                     </div>
                 </div>
-                <a href="javascript:void(0)"
-                   data-logout-url="@Url.Action("Login", "Home")"
-                   class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
+                <a href="javascript:void(0)" data-logout-url="@Url.Action("Login", "Home")" class="logout-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 100%; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 600; text-decoration: none;">
                     <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
                 </a>
             </div>
@@ -104,90 +74,86 @@
                         <h1 class="texto-blanco">¡Bienvenido al Control de HotelApp! 👋</h1>
                         <p class="texto-blanco">Resumen operativo de hoy: Habitaciones, huéspedes y estado de inventario.</p>
                     </div>
-                    <div class="welcome-stats" style="display: none;">
-                        <div class="stat-item">
-                            <span class="stat-number">--</span>
-                            <span class="stat-label">Check-ins Hoy</span>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-door-open"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value loading-state" id="total-hab"></span>
+                            <span class="stat-value loading-state" id="total-hab">--</span>
                             <span class="stat-name">Total Habitaciones</span>
-                            <span class="stat-change" id="ocupacion-val">Calculando...</span>
+                            <div class="stat-extra">
+                                <span class="stat-change" id="ocupacion-val">Calculando...</span>
+                            </div>
                         </div>
-                    </div> <div class="stat-card">
+                    </div>
+
+                    <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-user-check"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value loading-state" id="huespedes-act"></span>
+                            <span class="stat-value loading-state" id="huespedes-act">--</span>
                             <span class="stat-name">Huéspedes Activos</span>
-                            <span class="stat-change">En el hotel ahora</span>
+                            <div class="stat-extra">
+                                <span class="stat-change" id="huespedes-val">En alojamiento</span>
+                            </div>
                         </div>
-                    </div> <div class="stat-card">
+                    </div>
+
+                    <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-broom"></i></div>
                         <div class="stat-content">
-                            <span class="stat-value loading-state" id="mantenimiento-count"></span>
+                            <span class="stat-value loading-state" id="mantenimiento-count">--</span>
                             <span class="stat-name">En Mantenimiento</span>
-                            <span class="stat-change">Requieren atención</span>
+                            <div class="stat-extra">
+                                <span class="stat-change" id="mantenimiento-val">Fuera de servicio</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                        <div class="charts-container">
-                            <div class="chart-card">
-                                <div class="chart-header">
-                                    <h3>Ocupación Mensual</h3>
-                                    <span class="chart-period">Temporada 2026</span>
-                                </div>
-                                <div class="chart-content">
-                                    <canvas id="monthlyReservesChart"></canvas>
-                                </div>
-                            </div>
-
-                            <div class="chart-card">
-                                <div class="chart-header">
-                                    <h3>Habitaciones por Tipo</h3>
-                                    <span class="chart-period">Distribución de inventario</span>
-                                </div>
-                                <div class="chart-content chart-pie">
-                                    <canvas id="destinosTipoChart"></canvas>
-                                </div>
-                            </div>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Ocupación Mensual</h3>
                         </div>
+                        <div class="chart-content"><canvas id="monthlyReservesChart"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Habitaciones por Tipo</h3>
+                        </div>
+                        <div class="chart-content chart-pie"><canvas id="destinosTipoChart"></canvas></div>
+                    </div>
+                </div>
 
-                        <div class="tables-container">
-                            <div class="table-card" style="width: 100%;">
-                                <div class="table-header">
-                                    <h3>Últimas Reservas</h3>
-                                    <a href="@Url.Action("Reservas", "Admin")" class="ver-todas">Gestionar Reservas →</a>
-                                </div>
-                                <div class="table-content">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>ID</th>
-                                                <th>HUÉSPED</th>
-                                                <th>HABITACIÓN</th>
-                                                <th>ESTADO</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="reservas-table-body">
-                                            <tr>
-                                                <td colspan="4" style="text-align:center; padding:30px; opacity:0.6;">
-                                                    <i class="fas fa-satellite-dish fa-pulse" style="color: var(--color-secondary);"></i>
-                                                    Esperando sincronización de base de datos...
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+                <div class="tables-container" style="display: flex; gap: 20px; align-items: flex-start; margin-top: 20px;">
+                    <div class="table-card" style="flex: 2;">
+                        <div class="table-header">
+                            <h3>Últimas Reservas</h3>
+                            <a href="@Url.Action("Reservas", "Admin")" class="ver-todas">Gestionar Reservas →</a>
+                        </div>
+                        <div class="table-content">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>HUÉSPED</th>
+                                        <th>HABITACIÓN</th>
+                                        <th>ESTADO</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservas-table-body">
+                                    <tr><td colspan="4" style="text-align:center; padding:30px; opacity:0.6;"><i class="fas fa-satellite-dish fa-pulse"></i> Esperando datos...</td></tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
+                    <div class="table-card" style="flex: 1;">
+                        <div class="table-header"><h3>Clientes Frecuentes</h3></div>
+                        <div class="table-content" id="clientes-frecuentes-body" style="padding: 15px;"></div>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>

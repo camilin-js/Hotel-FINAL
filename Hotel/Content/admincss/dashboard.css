@@ -23,6 +23,115 @@
     --shadow-md: 0 4px 20px rgba(11, 95, 165, 0.08);
     --shadow-lg: 0 10px 30px rgba(11, 95, 165, 0.12);
 }
+/* Contenedor padre de las dos tablas */
+.tables-container {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+}
+/* --- MEJORA PARA TABLA 1 (Últimas Reservas) --- */
+.stat-content {
+    display: flex;
+    flex-direction: column; /* Asegura que todo apile verticalmente */
+    justify-content: center;
+}
+
+.stat-extra {
+    display: block;
+    margin-top: 5px; /* Espacio entre el nombre y el porcentaje */
+    font-size: 0.85rem; /* Un poco más pequeño para que no compita con el título */
+    color: var(--color-text-muted); /* Ajusta el color a tu paleta */
+}
+/* 1. Encabezados más imponentes */
+.table-content th {
+    font-size: 0.9rem; /* Un poco más grande */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 20px 15px; /* Más espacio arriba y abajo */
+    color: var(--color-text-light);
+    border-bottom: 2px solid var(--color-bg); /* Línea divisoria más clara */
+}
+
+/* 2. Filas mucho más anchas y altas */
+.table-content td {
+    padding: 24px 15px; /* Aumentamos significativamente el padding vertical */
+    font-size: 1rem; /* Texto base a tamaño completo */
+    color: var(--color-text);
+    vertical-align: middle;
+    border-bottom: 1px solid #f4f6f9;
+}
+
+/* 3. Estilo para el ID (el círculo azul que se ve en dashboards pro) */
+.res-id {
+    background: var(--color-accent-light);
+    color: var(--color-primary);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: 'Monaco', monospace; /* Estilo técnico */
+}
+
+/* 4. Nombre del huésped en negrita para resaltar */
+.table-content td strong {
+    font-weight: 600;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 2px;
+}
+/* Estilo unificado para tarjetas más altas y con mejor tipografía */
+.table-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    /* Nueva altura dinámica */
+    min-height: 450px;
+    height: 550px;
+    overflow: hidden;
+}
+
+/* Encabezado ajustado */
+.table-header {
+    padding: 24px 20px; /* Un poco más de aire arriba */
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .table-header h3 {
+        font-size: 1.1rem; /* Título ligeramente más grande para equilibrar */
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+/* Cuerpo de la tabla con tipografía más legible */
+.table-content {
+    overflow-y: auto;
+    flex-grow: 1; /* Fuerza a llenar el espacio disponible */
+    padding: 0 20px 20px 20px;
+}
+
+    /* Ajuste de la tabla interna */
+    .table-content table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem; /* Letra un poco más grande para mejor lectura */
+    }
+
+    .table-content th {
+        font-size: 0.85rem; /* Encabezados de columna legibles */
+        color: var(--color-text-light);
+        padding: 16px 12px;
+    }
+
+    .table-content td {
+        padding: 18px 12px; /* Más espaciado entre filas para que no se vea apretado */
+        border-bottom: 1px solid #f9f9f9;
+    }
 /* Clase específica para forzar texto blanco en áreas de fondo oscuro o si lo deseas así */
 .texto-blanco {
     color: #ffffff !important;
@@ -430,6 +539,7 @@ body {
     gap: 15px;
     box-shadow: var(--shadow-md);
     transition: all 0.3s ease;
+    align-items: flex-start; /* Esto evita que el icono se centre si la tarjeta es muy alta */
 }
 
     .stat-card:hover {
@@ -438,6 +548,7 @@ body {
     }
 
 .stat-icon {
+    margin-top: 5px; /* Ajuste fino si el icono queda muy arriba */
     width: 50px;
     height: 50px;
     border-radius: 10px;

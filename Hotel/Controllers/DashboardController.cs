@@ -62,6 +62,21 @@ public class DashboardController : Controller
                         Estado = r.estado_reserva
                     })
                     .ToList();
+                // 5. Clientes Frecuentes (Ranking) - Actualizado
+                var clientesFrecuentes = db.Reserva
+                    .Include(r => r.Usuario)
+                    .Include(r => r.Factura)
+                    .GroupBy(r => new { r.id_usuario, r.Usuario.nombre_usuario, r.Usuario.apellido_usuario })
+                    .Select(g => new {
+                        Nombre = g.Key.nombre_usuario + " " + g.Key.apellido_usuario,
+                        TotalReservas = g.Count(),
+                        // Usamos Sum en lugar de SelectMany para evitar errores de referencia nula
+                        GastoTotal = g.Sum(r => r.Factura.Select(f => f.total_factura).DefaultIfEmpty(0).Sum())
+                    })
+                    .OrderByDescending(x => x.TotalReservas)
+                    .ThenByDescending(x => x.GastoTotal)
+                    .Take(5)
+                    .ToList();
 
                 return Json(new
                 {
@@ -69,7 +84,8 @@ public class DashboardController : Controller
                     stats,
                     mensual,
                     porTipo,
-                    ultimasReservas
+                    ultimasReservas,
+                    clientesFrecuentes
                 }, JsonRequestBehavior.AllowGet);
             }
             catch(Exception ex)
