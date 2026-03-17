@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Data.Entity;
 using Hotel;
+using Hotel.Helpers;
 using System.Diagnostics;
 
 namespace Hotel.Controllers
@@ -111,19 +112,7 @@ namespace Hotel.Controllers
                     return RedirectToAction("Habitaciones");
                 }
 
-                int idUsuario = 0;
-                try
-                {
-                    var sessionValue = Session["UsuarioId"];
-                    if (sessionValue != null)
-                    {
-                        idUsuario = Convert.ToInt32(sessionValue);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Trace.WriteLine("Error getting session: " + ex.Message);
-                }
+                int idUsuario = SesionUsuario.ObtenerId(Session);
 
                 Trace.WriteLine("UserId from session: " + idUsuario);
 

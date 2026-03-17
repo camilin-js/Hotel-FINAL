@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Data.Entity;
 using Hotel;
+using Hotel.Helpers;
 
 namespace Hotel.Controllers
 {
@@ -16,14 +17,9 @@ namespace Hotel.Controllers
 
         public ActionResult MisReservas()
         {
-            int idUsuario = 0;
+            int idUsuario = SesionUsuario.ObtenerId(Session);
             string nombreUsuario = "";
             string correoUsuario = "";
-            
-            if (Session["UsuarioId"] != null)
-            {
-                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
-            }
 
             if (idUsuario == 0)
             {
@@ -78,11 +74,7 @@ namespace Hotel.Controllers
 
         public ActionResult Detalle(int id)
         {
-            int idUsuario = 0;
-            if (Session["UsuarioId"] != null)
-            {
-                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
-            }
+            int idUsuario = SesionUsuario.ObtenerId(Session);
 
             if (idUsuario == 0)
             {
@@ -123,11 +115,7 @@ namespace Hotel.Controllers
                     return Json(new { success = false, message = "Datos de reserva incompletos" });
                 }
 
-                int idUsuario = 0;
-                if (Session["UsuarioId"] != null)
-                {
-                    idUsuario = Convert.ToInt32(Session["UsuarioId"]);
-                }
+                int idUsuario = SesionUsuario.ObtenerId(Session);
 
                 if (idUsuario == 0)
                 {
@@ -219,19 +207,15 @@ namespace Hotel.Controllers
         public ActionResult Cancelar(int id)
         {
             try
+        {
+            int idUsuario = SesionUsuario.ObtenerId(Session);
+
+            if (idUsuario == 0)
             {
-                int idUsuario = 0;
-                if (Session["UsuarioId"] != null)
-                {
-                    idUsuario = Convert.ToInt32(Session["UsuarioId"]);
-                }
+                return RedirectToAction("Login", "Home");
+            }
 
-                if (idUsuario == 0)
-                {
-                    return Json(new { success = false, message = "Debe iniciar sesión para cancelar una reserva" });
-                }
-
-                using (var db = new HOTEL0Entities())
+            using (var db = new HOTEL0Entities())
                 {
                     var reserva = db.Reserva
                         .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
@@ -265,11 +249,7 @@ namespace Hotel.Controllers
 
         public ActionResult Factura(int id)
         {
-            int idUsuario = 0;
-            if (Session["UsuarioId"] != null)
-            {
-                idUsuario = Convert.ToInt32(Session["UsuarioId"]);
-            }
+            int idUsuario = SesionUsuario.ObtenerId(Session);
 
             if (idUsuario == 0)
             {
