@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -10,11 +10,6 @@ namespace Hotel.Controllers
 {
     public class HabitacionesController : Controller
     {
-        public ActionResult Index()
-        {
-            return RedirectToAction("Habitaciones", "Habitaciones");
-        }
-
         public ActionResult Habitaciones()
         {
             List<HabitacionViewModel> habitaciones = new List<HabitacionViewModel>();
@@ -83,7 +78,7 @@ namespace Hotel.Controllers
             try
             {
                 Trace.WriteLine("Pago action started - id: " + id);
-                
+
                 var reservaTemp = TempData["ReservaTemp"] as ReservaTempViewModel;
                 Trace.WriteLine("ReservaTemp from TempData: " + (reservaTemp != null ? "not null" : "null"));
 
@@ -153,7 +148,7 @@ namespace Hotel.Controllers
                 TempData.Keep("ReservaTemp");
                 ViewBag.ReservaTemp = reservaTemp;
                 ViewBag.Usuario = usuario;
-                
+
                 Trace.WriteLine("Returning view");
                 return View("~/Views/cliente/pago.cshtml");
             }

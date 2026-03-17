@@ -68,14 +68,25 @@
         markActiveLink();
     }
 
-    /**
-     * TOGGLE SIDEBAR
-     */
     function toggleSidebar(container, btn) {
-        if (isSidebarOpen) {
-            closeSidebar(container, btn);
+        const sidebar = document.getElementById('sidebar');
+
+        if (isMobile()) {
+            // Mobile: usar overlay
+            if (isSidebarOpen) {
+                closeSidebar(container, btn);
+            } else {
+                openSidebar(container, btn);
+            }
         } else {
-            openSidebar(container, btn);
+            // Desktop: collapse con clase
+            if (sidebar.classList.contains('collapsed')) {
+                sidebar.classList.remove('collapsed');
+                container.classList.remove('expanded');
+            } else {
+                sidebar.classList.add('collapsed');
+                container.classList.add('expanded');
+            }
         }
     }
 

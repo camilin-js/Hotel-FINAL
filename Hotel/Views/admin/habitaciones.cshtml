@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
-    <link rel="stylesheet" href="~/Content/admincss/dashboard.css">
     <link rel="stylesheet" href="~/Content/admincss/habitaciones.css">
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -20,21 +19,19 @@
     <div class="container-fluid" id="container-fluid">
         <aside class="sidebar" id="sidebar">
             <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-hotel"></i>
-                </div>
+                <div class="logo-icon"><i class="fas fa-hotel"></i></div>
                 <div class="logo-text">
                     <h2>HotelApp</h2>
-                    <p>Gestion Administrativa</p>
+                    <p>Gestión Administrativa</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p>Modulos</p>
+                <p>Módulos</p>
                 <ul>
-                    <li><a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="@Url.Action("Dashboard", "Admin")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
                     <li><a href="@Url.Action("Habitaciones", "Admin")" class="active"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
-                    <li><a href="@Url.Action("Clientes", "Admin")"><i class="fas fa-user-friends"></i> <span>Huespedes</span></a></li>
+                    <li><a href="@Url.Action("Clientes", "Admin")"><i class="fas fa-user-friends"></i> <span>Huéspedes</span></a></li>
                     <li><a href="@Url.Action("Reservas", "Admin")"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
                     <li><a href="@Url.Action("Servicios", "Admin")"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
                 </ul>
@@ -49,16 +46,16 @@
                     </div>
                 </div>
                 <a href="javascript:void(0)" data-logout-url="@Url.Action("Login", "Home")" class="logout-btn" id="logout-btn">
-                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesion</span>
+                    <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
                 </a>
             </div>
         </aside>
 
         <main class="main-content" id="main-content">
             <div class="top-navbar">
-                <button class="hamburger-btn" id="hamburger-btn"><i class="fas fa-bars"></i></button>
                 <div class="navbar-left">
-                    <span class="page-title">Gestion de Habitaciones</span>
+                    <button class="hamburger-btn" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <span class="page-title">Gestión de Habitaciones</span>
                     <span class="date" id="current-date"></span>
                 </div>
                 <div class="navbar-right">
@@ -74,28 +71,28 @@
                     <div class="summary-card">
                         <div class="summary-icon icon-blue"><i class="fas fa-bed"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value" id="total-hab-summary">--</span>
+                            <span class="summary-value" id="total-hab-val">--</span>
                             <span class="summary-label">Total Habitaciones</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-green"><i class="fas fa-check-circle"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value" id="disponibles-summary">--</span>
+                            <span class="summary-value" id="disponibles-val">--</span>
                             <span class="summary-label">Disponibles</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-yellow"><i class="fas fa-door-open"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value" id="ocupadas-summary">--</span>
+                            <span class="summary-value" id="ocupadas-val">--</span>
                             <span class="summary-label">Ocupadas</span>
                         </div>
                     </div>
                     <div class="summary-card">
                         <div class="summary-icon icon-purple"><i class="fas fa-tools"></i></div>
                         <div class="summary-info">
-                            <span class="summary-value" id="mantenimiento-summary">--</span>
+                            <span class="summary-value" id="mantenimiento-val">--</span>
                             <span class="summary-label">En Mantenimiento</span>
                         </div>
                     </div>
@@ -106,77 +103,55 @@
                         <div class="search-filters">
                             <div class="search-box">
                                 <i class="fas fa-search"></i>
-                                <input type="text" id="search-input" placeholder="Buscar habitacion...">
+                                <input type="text" id="search-input" placeholder="Buscar por número o tipo...">
                             </div>
                             <div class="filter-chips" id="filter-chips">
-                                <!-- Filtros dinamicos -->
+                                <button class="filter-btn active" data-filter="all">Todas</button>
+                                <button class="filter-btn" data-filter="disponible">Disponibles</button>
+                                <button class="filter-btn" data-filter="mantenimiento">Mantenimiento</button>
                             </div>
                         </div>
-                        <button class="btn-register">
-                            <i class="fas fa-plus"></i> Nueva Habitacion
+                        <button class="btn-register" id="btn-nueva-hab">
+                            <i class="fas fa-plus"></i> Nueva Habitación
                         </button>
                     </div>
                 </div>
 
-                <!-- Grid de tarjetas dinamicas -->
-                <div class="rooms-grid" id="rooms-grid">
-                    <!-- Las tarjetas se generan desde JavaScript -->
-                </div>
+                <div class="rooms-grid" id="rooms-grid"></div>
             </div>
         </main>
     </div>
 
-    <!-- Modal para ver/editar habitacion -->
     <div class="modal-overlay" id="habitacion-modal">
         <div class="modal-card">
-            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" id="modal-close-btn"><i class="fas fa-times"></i></button>
             <div class="modal-image-wrapper">
-                <img id="modal-img" src="" alt="">
+                <img id="modal-img" src="" alt="Vista de habitación">
                 <span id="modal-badge" class="category-badge"></span>
             </div>
             <div class="modal-body">
                 <div class="modal-title-row">
-                    <h2 id="modal-title">Habitacion #--</h2>
+                    <h2 id="modal-title">Habitación #--</h2>
                     <span id="modal-status" class="status-badge"></span>
                 </div>
                 <div class="modal-info-grid">
-                    <div class="info-item">
-                        <i class="fas fa-bed"></i>
-                        <div>
-                            <span class="info-label">Tipo</span>
-                            <span class="info-value" id="modal-tipo">--</span>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-users"></i>
-                        <div>
-                            <span class="info-label">Capacidad</span>
-                            <span class="info-value" id="modal-capacidad">--</span>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-dollar-sign"></i>
-                        <div>
-                            <span class="info-label">Precio/Noche</span>
-                            <span class="info-value" id="modal-precio">--</span>
-                        </div>
-                    </div>
+                    <div class="info-item"><i class="fas fa-bed"></i><div><span class="info-label">Tipo</span><span class="info-value" id="modal-tipo">--</span></div></div>
+                    <div class="info-item"><i class="fas fa-users"></i><div><span class="info-label">Capacidad</span><span class="info-value" id="modal-capacidad">--</span></div></div>
+                    <div class="info-item"><i class="fas fa-dollar-sign"></i><div><span class="info-label">Precio</span><span class="info-value" id="modal-precio">--</span></div></div>
                 </div>
                 <div class="form-group">
-                    <label>Descripcion</label>
+                    <label>Descripción</label>
                     <p id="modal-desc" class="description">--</p>
                 </div>
                 <div class="form-group">
-                    <label>Estado</label>
+                    <label for="modal-estado">Estado</label>
                     <select id="modal-estado" class="form-control">
                         <option value="true">Activa / Disponible</option>
                         <option value="false">Mantenimiento</option>
                     </select>
                 </div>
                 <div class="modal-actions">
-                    <button class="btn btn-primary" id="btn-guardar">
-                        <i class="fas fa-save"></i> Guardar Cambios
-                    </button>
+                    <button class="btn btn-primary" id="btn-guardar"><i class="fas fa-save"></i> Guardar Cambios</button>
                 </div>
             </div>
         </div>
