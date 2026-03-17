@@ -1,11 +1,9 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HotelApp - Gestión de Servicios</title>
-    <link rel="stylesheet" href="css/servicios.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="~/Content/css/design-system.css">
@@ -17,51 +15,25 @@
 
 <body>
     <div class="container-fluid">
-        <aside class="sidebar">
-            <div class="logo-section"
-                 style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <div class="logo-icon"
-                     style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                     <i class="fas fa-hotel"></i>
                 </div>
                 <div class="logo-text">
-                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">
-                        HotelApp
-                    </h2>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; margin:0;">HotelApp</h2>
                     <p style="font-size: 11px; opacity: 0.8; color: #fff; margin:0;">Gestión Administrativa</p>
                 </div>
             </div>
 
             <nav class="menu">
-                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">
-                    Módulos
-                </p>
+                <p style="padding: 0 20px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Módulos</p>
                 <ul>
-                    <li>
-                        <a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
-                            <i class="fas fa-th-large"></i> <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Habitaciones", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Habitaciones" ? "active" : "")">
-                            <i class="fas fa-bed"></i> <span>Habitaciones</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Clientes", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Clientes" ? "active" : "")">
-                            <i class="fas fa-user-friends"></i> <span>Huéspedes</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Reservas", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reservas" ? "active" : "")">
-                            <i class="fas fa-calendar-alt"></i> <span>Reservas</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="@Url.Action("Servicios", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Servicios" ? "active" : "")">
-                            <i class="fas fa-tools"></i> <span>Servicios</span>
-                        </a>
-                    </li>
+                    <li><a href="@Url.Action("Dashboard", "Admin")"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="@Url.Action("Habitaciones", "Admin")"><i class="fas fa-bed"></i> <span>Habitaciones</span></a></li>
+                    <li><a href="@Url.Action("Clientes", "Admin")"><i class="fas fa-user-friends"></i> <span>Huéspedes</span></a></li>
+                    <li><a href="@Url.Action("Reservas", "Admin")"><i class="fas fa-calendar-alt"></i> <span>Reservas</span></a></li>
+                    <li><a href="@Url.Action("Servicios", "Admin")" class="active"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
                 </ul>
             </nav>
 
@@ -82,13 +54,13 @@
         <main class="main-content">
             <header class="top-navbar" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;">
                 <div class="navbar-left">
-                    <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <button class="hamburger-btn" id="toggleBtn"><i class="fas fa-bars"></i></button>
                 </div>
 
                 <div class="navbar-center" style="text-align: center;">
                     <div class="breadcrumb">
-                        <h1 class="page-title" style="margin: 0; font-size: 1.25rem; font-weight: 700;">Catálogo de Servicios Adicionales</h1>
-                        <p class="date" id="current-date" style="margin: 0; font-size: 0.85rem; opacity: 0.7;">viernes, 6 de marzo de 2026</p>
+                        <h1 class="page-title" style="margin: 0; font-size: 1.25rem; font-weight: 700;">Gestión de Servicios</h1>
+                        <p class="date" id="current-date" style="margin: 0; font-size: 0.85rem; opacity: 0.7;">--</p>
                     </div>
                 </div>
 
@@ -105,28 +77,23 @@
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="fas fa-concierge-bell"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">12</span>
+                            <span class="stat-number" id="stat-total-servicios">0</span>
                             <span class="stat-label">Servicios Registrados</span>
                         </div>
                     </div>
+
                     <div class="stat-card">
-                        <div class="stat-icon green"><i class="fas fa-tag"></i></div>
+                        <div class="stat-icon green"><i class="fas fa-tags"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">4</span>
+                            <span class="stat-number" id="stat-categorias">0</span>
                             <span class="stat-label">Categorías Activas</span>
                         </div>
                     </div>
+
                     <div class="stat-card">
-                        <div class="stat-icon yellow"><i class="fas fa-star"></i></div>
+                        <div class="stat-icon yellow"><i class="fas fa-hand-holding-usd"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">Gimnasio</span>
-                            <span class="stat-label">Servicio Premium</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon purple"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="stat-data">
-                            <span class="stat-number">$250.00</span>
+                            <span class="stat-number" id="stat-costo-promedio">$0.00</span>
                             <span class="stat-label">Costo Promedio</span>
                         </div>
                     </div>
@@ -135,54 +102,33 @@
                 <div class="table-actions">
                     <div class="search-service">
                         <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Buscar por nombre o tipo de servicio...">
+                        <input type="text" id="service-search" placeholder="Buscar por nombre o tipo de servicio...">
                     </div>
-                    <button class="btn-primary"><i class="fas fa-plus"></i> Registrar Nuevo Servicio</button>
+                    <button class="btn-primary" id="btn-new-service">
+                        <i class="fas fa-plus"></i> Registrar Nuevo Servicio
+                    </button>
                 </div>
 
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
-                                <th>ID SERVICIO</th>
-                                <th>NOMBRE SERVICIO</th>
-                                <th>TIPO SERVICIO</th>
-                                <th>DESCRIPCIÓN SERVICIO</th>
-                                <th>COSTE SERVICIO</th>
-                                <th>ACCIONES</th>
+                                <th>ID</th>
+                                <th>NOMBRE</th>
+                                <th>TIPO / CATEGORÍA</th>
+                                <th>DESCRIPCIÓN</th>
+                                <th>COSTE</th>
+                                <th style="text-align: center;">ACCIONES</th>
                             </tr>
                         </thead>
-                        <tbody id="services-body">
-                            <tr>
-                                <td>1</td>
-                                <td><strong>Servicio de Lavandería</strong></td>
-                                <td>Lavandería</td>
-                                <td>Lavado y planchado de prendas por unidad.</td>
-                                <td>15.00</td>
-                                <td>
-                                    <button class="btn-action edit" title="Editar"><i class="fas fa-edit"></i></button>
-                                    <button class="btn-action delete" title="Eliminar"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td><strong>Spa y Masajes</strong></td>
-                                <td>Bienestar</td>
-                                <td>Sesión de masajes terapéuticos de 60 min.</td>
-                                <td>120.00</td>
-                                <td>
-                                    <button class="btn-action edit" title="Editar"><i class="fas fa-edit"></i></button>
-                                    <button class="btn-action delete" title="Eliminar"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody id="services-body"></tbody>
                     </table>
                 </div>
             </section>
         </main>
     </div>
+
     <script src="~/Scripts/js/sweetalert-config.js"></script>
-    <script src="~/Scripts/adminjs/dashboard.js"></script>
     <script src="~/Scripts/adminjs/servicios.js"></script>
 </body>
 </html>

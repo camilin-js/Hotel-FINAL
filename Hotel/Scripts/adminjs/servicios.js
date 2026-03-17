@@ -1,44 +1,122 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const servicesData = [
-        { name: 'Tour en Lancha por Islas', cat: 'acuatico', price: '$85', duration: '4 horas', capacity: '15 pers.', bookings: 156, rating: 4.8, status: 'Activo' },
-        { name: 'Trekking Sierra Nevada', cat: 'aventura', price: '$120', duration: '8 horas', capacity: '12 pers.', bookings: 98, rating: 4.9, status: 'Activo' },
-        { name: 'City Tour Cultural Cartagena', cat: 'cultural', price: '$45', duration: '3 horas', capacity: '20 pers.', bookings: 234, rating: 4.7, status: 'Activo' },
-        { name: 'Observación de Aves - Eje Cafetero', cat: 'naturaleza', price: '$65', duration: '5 horas', capacity: '10 pers.', bookings: 67, rating: 4.6, status: 'Activo' },
-        { name: 'Rafting Río Fonce', cat: 'aventura', price: '$55', duration: '3 horas', capacity: '8 pers.', bookings: 143, rating: 4.8, status: 'Activo' }
-    ];
-
+    // Referencias al DOM
     const tbody = document.getElementById('services-body');
+    const searchInput = document.getElementById('service-search');
+    let allServices = []; // Almacén para los datos de la BD
 
+    // 1. Función para obtener datos de la Base de Datos
+    const fetchServices = async () => {
+        try {
+            const response = await fetch('/Servicios/GetServiciosData');
+            const result = await response.json();
+
+            if (result.success) {
+                allServices = result.data;
+                renderTable(allServices);
+
+                document.getElementById('stat-total-servicios').textContent = result.stats.TotalServicios;
+                document.getElementById('stat-categorias').textContent = result.stats.CategoriasUnicas;
+                document.getElementById('stat-costo-promedio').textContent = `$ ${result.stats.CostoPromedio.toFixed(2)}`;
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">${error.message}</td></tr>`;
+        }
+    };
+
+    // 2. Renderizado de la tabla
     const renderTable = (data) => {
+        if (data.length === 0) {
+            // Unicode: "No se encontraron servicios registrados."
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; opacity:0.6;">No se encontraron servicios registrados.</td></tr>`;
+            return;
+        }
+
         tbody.innerHTML = data.map(item => `
             <tr>
-                <td style="font-weight: 500;">${item.name}</td>
-                <td><span class="badge-cat ${item.cat}">${item.cat.charAt(0).toUpperCase() + item.cat.slice(1)}</span></td>
-                <td class="text-price">${item.price}</td>
-                <td><i class="far fa-clock"></i> ${item.duration}</td>
-                <td>${item.capacity}</td>
-                <td style="color: var(--color-primary); font-weight: 600;">${item.bookings}</td>
-                <td><i class="fas fa-star rating-star"></i> ${item.rating}</td>
-                <td><span class="status-active">${item.status}</span></td>
+                <td style="color: var(--color-text-muted); font-size: 0.85rem;">#${item.idServicio || item.id}</td>
+                <td><strong style="color: var(--color-text-main);">${item.nombre}</strong></td>
+                <td><span class="badge-cat ${item.tipo.toLowerCase()}">${item.tipo}</span></td>
+                <td class="text-truncate" title="${item.descripcion}">${item.descripcion}</td>
+                <td class="text-price">$ ${parseFloat(item.coste).toFixed(2)}</td>
                 <td>
-                    <div class="action-icons">
-                        <i class="far fa-eye btn-view"></i>
-                        <i class="far fa-edit btn-edit"></i>
-                        <i class="far fa-trash-alt btn-delete"></i>
+                    <div class="action-icons" style="justify-content: center;">
+                        <i class="far fa-edit btn-edit" onclick="openEditModal(${item.idServicio || item.id})" title="Editar"></i>
+                        <i class="far fa-trash-alt btn-delete" onclick="deleteService(${item.idServicio || item.id})" title="Eliminar"></i>
                     </div>
                 </td>
             </tr>
         `).join('');
+
+        updateStats(data);
     };
 
-    renderTable(servicesData);
+    // 3. Actualizar estadísticas dinámicamente
+    const updateStats = (data) => {
+        const total = data.length;
+        const categorias = [...new Set(data.map(s => s.tipo))].length;
+        const sumaCoste = data.reduce((acc, curr) => acc + parseFloat(curr.coste), 0);
+        const promedio = total > 0 ? sumaCoste / total : 0;
 
-    // Sidebar Toggle
-    const toggleBtn = document.getElementById('toggleBtn');
-    const sidebar = document.getElementById('sidebar');
+        document.getElementById('stat-total-servicios').textContent = total;
+        document.getElementById('stat-categorias').textContent = categorias;
+        document.getElementById('stat-costo-promedio').textContent = `$ ${promedio.toFixed(2)}`;
+    };
 
-    toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('collapsed');
-        // El CSS para .collapsed debe ocultar textos, similar a tu código inicial
+    // 4. Filtro de búsqueda en tiempo real
+    searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = allServices.filter(s =>
+            s.nombre.toLowerCase().includes(term) ||
+            s.tipo.toLowerCase().includes(term)
+        );
+        renderTable(filtered);
     });
+
+    // Sidebar logic
+    const toggleBtn = document.getElementById('toggleBtn');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+    }
+
+    // Carga inicial
+    fetchServices();
 });
+
+// 5. Funciones Globales para Acciones (Con Unicode en Mensajes)
+async function deleteService(id) {
+    const result = await Swal.fire({
+        // "¿Eliminar servicio?" -> \u00bfEliminar servicio\u003f
+        title: '\u00bfEliminar servicio\u003f',
+        // "Esta acción no se puede deshacer." -> Esta acci\u00f3n no se puede deshacer.
+        text: "Esta acci\u00f3n no se puede deshacer.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        // "Sí, borrarlo" -> S\u00ed, borrarlo
+        confirmButtonText: 'S\u00ed, borrarlo'
+    });
+
+    if (result.isConfirmed) {
+        try {
+            // Nota: Ajustada la ruta a /Servicios/ para coincidir con el controlador creado anteriormente
+            const response = await fetch(`/Servicios/EliminarServicio/${id}`, { method: 'POST' });
+            const data = await response.json();
+
+            if (data.success) {
+                // "Eliminado" -> Eliminado, "El servicio ha sido removido." -> El servicio ha sido removido.
+                Swal.fire('Eliminado', 'El servicio ha sido removido.', 'success');
+                location.reload();
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            // "Error" -> Error, "No se pudo eliminar el servicio." -> No se pudo eliminar el servicio.
+            Swal.fire('Error', 'No se pudo eliminar el servicio.', 'error');
+        }
+    }
+}
