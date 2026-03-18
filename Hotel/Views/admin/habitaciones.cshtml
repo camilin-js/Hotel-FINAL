@@ -17,6 +17,8 @@
 </head>
 <body>
     <div class="container-fluid" id="container-fluid">
+
+        <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
             <div class="logo-section">
                 <div class="logo-icon"><i class="fas fa-hotel"></i></div>
@@ -25,7 +27,6 @@
                     <p>Gestión Administrativa</p>
                 </div>
             </div>
-
             <nav class="menu">
                 <p>Módulos</p>
                 <ul>
@@ -36,7 +37,6 @@
                     <li><a href="@Url.Action("Servicios", "Admin")"><i class="fas fa-tools"></i> <span>Servicios</span></a></li>
                 </ul>
             </nav>
-
             <div class="sidebar-footer">
                 <div class="user-info">
                     <div class="avatar">A</div>
@@ -51,10 +51,15 @@
             </div>
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="main-content" id="main-content">
+
+            <!-- TOP NAVBAR -->
             <div class="top-navbar">
                 <div class="navbar-left">
                     <button class="hamburger-btn" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+                </div>
+                <div class="navbar-center">
                     <span class="page-title">Gestión de Habitaciones</span>
                     <span class="date" id="current-date"></span>
                 </div>
@@ -66,7 +71,10 @@
                 </div>
             </div>
 
+            <!-- CONTENIDO -->
             <div class="content">
+
+                <!-- SUMMARY CARDS -->
                 <div class="summary-grid">
                     <div class="summary-card">
                         <div class="summary-icon icon-blue"><i class="fas fa-bed"></i></div>
@@ -98,6 +106,7 @@
                     </div>
                 </div>
 
+                <!-- BARRA DE ACCIONES -->
                 <div class="action-bar-card">
                     <div class="management-header">
                         <div class="search-filters">
@@ -117,11 +126,14 @@
                     </div>
                 </div>
 
+                <!-- GRID DE HABITACIONES -->
                 <div class="rooms-grid" id="rooms-grid"></div>
+
             </div>
         </main>
     </div>
 
+    <!-- MODAL -->
     <div class="modal-overlay" id="habitacion-modal">
         <div class="modal-card">
             <button class="modal-close" id="modal-close-btn"><i class="fas fa-times"></i></button>
@@ -134,25 +146,39 @@
                     <h2 id="modal-title">Habitación #--</h2>
                     <span id="modal-status" class="status-badge"></span>
                 </div>
-                <div class="modal-info-grid">
-                    <div class="info-item"><i class="fas fa-bed"></i><div><span class="info-label">Tipo</span><span class="info-value" id="modal-tipo">--</span></div></div>
-                    <div class="info-item"><i class="fas fa-users"></i><div><span class="info-label">Capacidad</span><span class="info-value" id="modal-capacidad">--</span></div></div>
-                    <div class="info-item"><i class="fas fa-dollar-sign"></i><div><span class="info-label">Precio</span><span class="info-value" id="modal-precio">--</span></div></div>
-                </div>
-                <div class="form-group">
-                    <label>Descripción</label>
-                    <p id="modal-desc" class="description">--</p>
-                </div>
-                <div class="form-group">
-                    <label for="modal-estado">Estado</label>
-                    <select id="modal-estado" class="form-control">
-                        <option value="true">Activa / Disponible</option>
-                        <option value="false">Mantenimiento</option>
-                    </select>
-                </div>
-                <div class="modal-actions">
-                    <button class="btn btn-primary" id="btn-guardar"><i class="fas fa-save"></i> Guardar Cambios</button>
-                </div>
+                <form id="form-habitacion">
+                    <input type="hidden" id="modal-id-hidden">
+                    <div class="modal-info-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Tipo</label>
+                            <input type="text" id="modal-input-tipo" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Capacidad</label>
+                            <input type="number" id="modal-input-capacidad" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-dollar-sign"></i> Precio</label>
+                            <input type="number" id="modal-input-precio" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="modal-input-desc" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-estado">Estado de Disponibilidad</label>
+                        <select id="modal-estado" class="form-control">
+                            <option value="true">Activa / Disponible</option>
+                            <option value="false">Mantenimiento</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-primary" id="btn-guardar">
+                            <i class="fas fa-save"></i> <span id="text-btn-save">Guardar Cambios</span>
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

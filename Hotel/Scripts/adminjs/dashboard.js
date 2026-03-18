@@ -231,17 +231,21 @@ function renderTypeChart(porTipoData) {
 function setupMenuToggle() {
     const toggleBtn = document.querySelector('.hamburger-btn');
     const sidebar = document.querySelector('.sidebar');
-    if (!toggleBtn || !sidebar) return;
+    const mainContent = document.querySelector('.main-content');
+
+    if (!toggleBtn || !sidebar || !mainContent) return;
 
     toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('active');
-        // Para pantallas grandes, alterna colapso
-        if (window.innerWidth > 768) {
+        if (window.innerWidth <= 768) {
+            // Móvil: mostrar/ocultar sidebar
+            sidebar.classList.toggle('active');
+        } else {
+            // Escritorio: colapsar sidebar y expandir main-content
             sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
         }
     });
 }
-
 function setupLogout() {
     const logoutBtn = document.querySelector('.logout-btn');
     if (!logoutBtn) return;

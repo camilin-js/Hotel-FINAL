@@ -1,15 +1,13 @@
-/* ═════════════════════════════════════════════════════════════════════════════════
-   HABITACIONES - Admin Panel
-   Sistema de Diseno HotelApp
-    ═════════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   HABITACIONES - Admin Panel | HotelApp
+   ═══════════════════════════════════════════════════════ */
 
-/* Variables de Color */
+/* Variables */
 :root {
     --color-primary: #0B5FA5;
     --color-secondary: #3FB3FF;
     --color-primary-light: #2d7cbd;
     --color-accent: #3FB3FF;
-    --color-accent-light: rgba(63, 179, 255, 0.1);
     --color-success: #10b981;
     --color-warning: #f59e0b;
     --color-danger: #ef4444;
@@ -38,21 +36,65 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
 }
+/* ═══════════════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════════════ */
 
-/* ═════════════════════════════════════════════════════════════════════════════════
-   MAIN CONTENT
-   ═════════════════════════════════════════════════════════════════════════════════ */
+/* El container debe ser flex para que funcione el layout */
+.container-fluid {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
 .main-content {
     flex: 1;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    min-width: 0; /* ✅ Permite que flex reduzca el ancho correctamente */
+    transition: all 0.3s ease;
 }
 
-/* Top Navigation Bar */
+/* Colapso escritorio — el sidebar se oculta con margin negativo */
+@media (min-width: 769px) {
+    .container-fluid.sidebar-collapsed .sidebar {
+        margin-left: -250px;
+    }
+    /* main-content ya ocupa el espacio porque es flex:1 y el sidebar desaparece */
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        height: 100vh;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .container-fluid.sidebar-mobile-open .sidebar {
+        left: 0;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOP NAVBAR
+   ═══════════════════════════════════════════════════════ */
 .top-navbar {
-    padding: 15px 30px;
+    padding: 10px 30px;
     background: white;
     border-bottom: 1px solid var(--color-border);
     display: flex;
@@ -63,11 +105,34 @@ body {
     z-index: 100;
 }
 
-.navbar-left {
+.navbar-left,
+.navbar-right {
+    flex: 1;
     display: flex;
     align-items: center;
-    gap: 20px;
 }
+
+.navbar-right {
+    justify-content: flex-end;
+}
+
+.navbar-center {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+    .navbar-center .page-title {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .navbar-center .date {
+        display: block;
+        text-transform: capitalize;
+    }
 
 .hamburger-btn {
     background: none;
@@ -95,28 +160,24 @@ body {
     color: var(--color-text-light);
 }
 
-/* Navbar Right - Contenedor Principal */
-.navbar-right {
+.user-profile {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
-/* User Profile - El que contiene la campana y el avatar */
-.user-profile {
-    display: flex; /* ESTO CORRIGE EL ERROR: Alinea hijos horizontalmente */
-    align-items: center; /* Centra verticalmente la campana con el avatar */
-    gap: 15px; /* Da espacio entre la campana y el avatar */
-}
-    .user-profile i:hover {
-        color: var(--color-accent);
-    }
+
     .user-profile i {
         cursor: pointer;
         font-size: 18px;
         color: var(--color-text-light);
         transition: color 0.3s;
-        line-height: 1; /* Evita que el icono tome alturas extrañas */
+        line-height: 1;
     }
+
+        .user-profile i:hover {
+            color: var(--color-accent);
+        }
+
 .avatar {
     width: 35px;
     height: 35px;
@@ -127,17 +188,21 @@ body {
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    flex-shrink: 0; /* Evita que el avatar se deforme */
+    flex-shrink: 0;
 }
 
-/* Content Area */
+/* ═══════════════════════════════════════════════════════
+   CONTENT
+   ═══════════════════════════════════════════════════════ */
 .content {
     flex: 1;
     overflow-y: auto;
     padding: 30px;
 }
 
-/* Summary Cards */
+/* ═══════════════════════════════════════════════════════
+   SUMMARY CARDS
+   ═══════════════════════════════════════════════════════ */
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -211,7 +276,9 @@ body {
     font-weight: 500;
 }
 
-/* Action Bar Card */
+/* ═══════════════════════════════════════════════════════
+   ACTION BAR
+   ═══════════════════════════════════════════════════════ */
 .action-bar-card {
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
@@ -294,7 +361,6 @@ body {
         border-color: var(--color-primary);
     }
 
-/* Botón Nueva Habitación */
 .btn-register {
     display: inline-flex;
     align-items: center;
@@ -315,20 +381,21 @@ body {
         transform: translateY(-2px);
     }
 
-/* Grid de habitaciones */
+/* ═══════════════════════════════════════════════════════
+   ROOM CARDS
+   ═══════════════════════════════════════════════════════ */
 .rooms-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
 }
 
-/* Tarjeta de habitacion */
 .room-card {
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(11, 95, 165, 0.05);
+    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
 }
 
@@ -425,44 +492,52 @@ body {
         overflow: hidden;
     }
 
-    .room-card .card-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+/* Botones de acción triple */
+.card-actions-triple {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.btn-action-new {
+    padding: 8px 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+    .btn-action-new.view {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
     }
 
-    .room-card .btn-action {
-        padding: 10px 4px;
-        border: none;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        transition: all 0.2s ease;
+    .btn-action-new.edit {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
     }
 
-        .room-card .btn-action.view {
-            background: rgba(59, 130, 246, 0.1);
-            color: #3b82f6;
-        }
+    .btn-action-new.delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
 
-        .room-card .btn-action.edit {
-            background: rgba(245, 158, 11, 0.1);
-            color: #f59e0b;
-        }
+    .btn-action-new:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.9);
+    }
 
-        .room-card .btn-action:hover {
-            transform: translateY(-2px);
-            filter: brightness(0.95);
-        }
-
-/* ═════════════════════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    MODAL
-   ═════════════════════════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════ */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -567,37 +642,6 @@ body {
     margin-bottom: 16px;
 }
 
-.info-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px;
-    background: var(--color-bg);
-    border-radius: 8px;
-}
-
-    .info-item i {
-        color: var(--color-secondary);
-        font-size: 14px;
-    }
-
-    .info-item div {
-        display: flex;
-        flex-direction: column;
-    }
-
-.info-label {
-    font-size: 10px;
-    color: #9CA3AF;
-    text-transform: uppercase;
-}
-
-.info-value {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-text);
-}
-
 .form-group {
     margin-bottom: 12px;
 }
@@ -608,13 +652,6 @@ body {
         margin-bottom: 6px;
         color: var(--color-text);
         font-size: 13px;
-    }
-
-    .form-group .description {
-        font-size: 13px;
-        color: var(--color-text-light);
-        line-height: 1.5;
-        margin: 0;
     }
 
 .form-control {
@@ -632,6 +669,18 @@ body {
         border-color: var(--color-secondary);
         box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.1);
     }
+
+    .form-control:disabled {
+        background-color: #f9fafb;
+        border-color: transparent;
+        color: var(--color-text);
+        cursor: default;
+    }
+
+textarea.form-control {
+    resize: none;
+    font-family: inherit;
+}
 
 .modal-actions {
     margin-top: 16px;
@@ -657,10 +706,10 @@ body {
         .modal-actions .btn:hover {
             background: var(--color-primary-light);
         }
-            
-/* ═════════════════════════════════════════════════════════════════════════════════
+
+/* ═══════════════════════════════════════════════════════
    SCROLLBAR
-   ═════════════════════════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════ */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -679,14 +728,10 @@ body {
         background: var(--color-text-light);
     }
 
-/* ═════════════════════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    RESPONSIVE
-   ═════════════════════════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .main-content {
-        margin-left: 0;
-    }
-
     .content {
         padding: 20px;
     }
@@ -719,10 +764,6 @@ body {
     .modal-info-grid {
         grid-template-columns: 1fr 1fr;
     }
-
-    .room-card .card-actions {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 480px) {
@@ -734,113 +775,3 @@ body {
         grid-template-columns: 1fr;
     }
 }
-.sidebar.collapsed ~ .main-content {
-    margin-left: 0;
-}
-/* Transiciones y comportamiento del Sidebar */
-.sidebar {
-    width: 250px;
-    min-width: 250px;
-    flex-shrink: 0;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s;
-}
-
-/* Colapso en Escritorio */
-@media (min-width: 769px) {
-    .sidebar.collapsed {
-        transform: translateX(-100%) !important;
-        position: absolute;
-    }
-
-        .sidebar.collapsed ~ .main-content {
-            margin-left: 0 !important;
-        }
-}
-/* ═════════════════════════════════════════════════════════════════════════════════
-   SISTEMA DE COLAPSO INDEPENDIENTE
-   ═════════════════════════════════════════════════════════════════════════════════ */
-.sidebar {
-    width: 250px;
-    transition: all 0.3s ease;
-    z-index: 1000;
-}
-
-.main-content {
-    flex: 1;
-    transition: all 0.3s ease;
-    width: calc(100% - 250px); /* Asegura que el contenido no se desborde */
-}
-
-/* Lógica para Escritorio (> 768px) */
-@media (min-width: 769px) {
-    .container-fluid.sidebar-collapsed .sidebar {
-        margin-left: -250px; /* Oculta el sidebar moviéndolo a la izquierda */
-    }
-
-    .container-fluid.sidebar-collapsed .main-content {
-        width: 100%; /* El contenido principal ocupa todo el espacio */
-    }
-}
-
-/* Lógica para Móvil (<= 768px) */
-@media (max-width: 768px) {
-    .sidebar {
-        position: fixed;
-        left: -250px; /* Oculto por defecto en móvil */
-        height: 100vh;
-    }
-
-    .main-content {
-        width: 100%;
-    }
-
-    .container-fluid.sidebar-mobile-open .sidebar {
-        left: 0; /* Muestra el sidebar en móvil */
-        box-shadow: 0 0 15px rgba(0,0,0,0.5);
-    }
-}
-
-/* Ajuste de la barra superior para centrado perfecto */
-.top-navbar {
-    padding: 10px 30px;
-    background: white;
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-/* Los laterales ocupan el mismo espacio disponible */
-.navbar-left,
-.navbar-right {
-    flex: 1;
-    display: flex;
-    align-items: center;
-}
-
-.navbar-right {
-    justify-content: flex-end; /* Alinea el perfil a la derecha */
-}
-
-/* Contenedor central */
-.navbar-center {
-    flex: 2; /* Ocupa más espacio para asegurar el centrado */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-    .navbar-center .page-title {
-        display: block;
-        margin-bottom: 2px;
-    }
-
-    .navbar-center .date {
-        display: block;
-        text-transform: capitalize; /* Para que el día empiece en mayúscula */
-    }
-

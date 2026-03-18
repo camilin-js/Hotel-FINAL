@@ -4,10 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const gridContainer = document.getElementById('rooms-grid');
     const filterChips = document.getElementById('filter-chips');
     const modal = document.getElementById('habitacion-modal');
-    const modalCloseBtn = document.getElementById('modal-close-btn') || document.getElementById('modal-close');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
     const btnGuardar = document.getElementById('btn-guardar');
     const logoutBtn = document.getElementById('logout-btn');
-    const currentDate = document.getElementById('current-date');
+    const btnNuevaHab = document.getElementById('btn-nueva-hab');
 
     let todasLasHabitaciones = [];
     let habitacionActual = null;
@@ -18,9 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
         updateDate();
         setupSidebar();
         setupLogout();
-        loadHabitacionesData();
-        setupModal();
+        loadHabitacionesData(true); // Se pasa "true" para mostrar errores visuales en la primera carga
+        setupModalListeners();
         setupSearchAndFilters();
+
+        // --- ACTUALIZACIÓN AUTOMÁTICA (CADA 60 SEGUNDOS) ---
+        setInterval(() => {
+            // Solo actualiza si el modal NO está abierto (para no interrumpir al usuario si está editando)
+            if (!modal.classList.contains('active')) {
+                console.log("HotelApp: Sincronizando estado de habitaciones...");
+                loadHabitacionesData(false); // "false" para que si hay un microcorte de internet, no llene la pantalla de alertas
+            }
+        }, 60000);
     }
 
     // ---------------- 1. UTILIDADES DE UI ----------------
@@ -28,41 +37,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentDateElement = document.getElementById('current-date');
         if (currentDateElement) {
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            let fecha = new Date().toLocaleDateString('es-ES', options);
-            currentDateElement.textContent = fecha;
+            currentDateElement.textContent = new Date().toLocaleDateString('es-ES', options);
         }
     }
 
     function setupSidebar() {
         const hamburgerBtn = document.getElementById('hamburger-btn');
         const sidebar = document.getElementById('sidebar');
-        const containerFluid = document.getElementById('container-fluid');
+        const mainContent = document.getElementById('main-content');
 
-        if (!hamburgerBtn || !sidebar || !containerFluid) return;
-
-        hamburgerBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (window.innerWidth <= 768) {
-                sidebar.classList.toggle('active');
-                containerFluid.classList.toggle('sidebar-mobile-open');
-                containerFluid.classList.toggle('sidebar-open'); // Compatibilidad con ambos CSS
-            } else {
-                sidebar.classList.toggle('collapsed');
-                containerFluid.classList.toggle('sidebar-collapsed');
-            }
-        });
-
-        // Cerrar sidebar en móvil si se hace clic fuera
-        document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && (containerFluid.classList.contains('sidebar-mobile-open') || sidebar.classList.contains('active'))) {
-                if (!sidebar.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-                    sidebar.classList.remove('active');
-                    containerFluid.classList.remove('sidebar-mobile-open', 'sidebar-open');
+        if (hamburgerBtn && sidebar && mainContent) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (window.innerWidth <= 768) {
+                    // Móvil: toggle clase 'active' igual que dashboard
+                    sidebar.classList.toggle('active');
+                } else {
+                    // Escritorio: toggle 'collapsed' en sidebar y 'expanded' en main-content
+                    sidebar.classList.toggle('collapsed');
+                    mainContent.classList.toggle('expanded');
                 }
-            }
-        });
+            });
+        }
     }
-
     function setupLogout() {
         if (!logoutBtn) return;
         logoutBtn.addEventListener('click', (e) => {
@@ -74,8 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showCancelButton: true,
                 confirmButtonText: 'SALIR',
                 cancelButtonText: 'VOLVER',
-                confirmButtonColor: '#ef4444',
-                customClass: { confirmButton: 'btn btn-primary', cancelButton: 'btn btn-outline' }
+                confirmButtonColor: '#ef4444'
             }).then((result) => {
                 if (result.isConfirmed) {
                     window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
@@ -84,40 +80,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ---------------- 2. CARGA Y GESTIÓN DE DATOS ----------------
-    async function loadHabitacionesData() {
+    // ---------------- 2. CARGA DE DATOS ----------------
+    async function loadHabitacionesData(mostrarErrores = true) {
         try {
-            const response = await fetch('/Habiadmin/GetHabitacionesData');
+            // Añadimos ?t= para evitar que el navegador guarde la respuesta en caché (obtiene datos siempre frescos)
+            const response = await fetch('/Habiadmin/GetHabitacionesData?t=' + new Date().getTime());
             const result = await response.json();
 
             if (result.success) {
                 todasLasHabitaciones = result.data;
                 updateSummary(result.summary);
-                renderCards(result.data);
+                // Usamos aplicarFiltros() en lugar de renderCards() para que, si el usuario tiene un filtro activo,
+                // la actualización automática no le reinicie la vista a "Todas"
+                aplicarFiltros();
             } else {
-                showToast(result.message, 'error');
+                if (mostrarErrores) showToast(result.message, 'error');
+                console.error("Error al actualizar:", result.message);
             }
         } catch (error) {
-            console.error("Error cargando habitaciones:", error);
-            showToast('No se pudo conectar con el servidor.', 'error');
+            console.error("Error:", error);
+            if (mostrarErrores) showToast('No se pudo conectar con el servidor.', 'error');
         }
     }
 
     function updateSummary(summary) {
         if (!summary) return;
-        const ids = {
+        const mapping = {
             'total-hab-val': summary.Total,
             'disponibles-val': summary.Disponibles,
             'ocupadas-val': summary.Ocupadas,
             'mantenimiento-val': summary.Mantenimiento
         };
-        for (const [id, val] of Object.entries(ids)) {
+        for (const [id, val] of Object.entries(mapping)) {
             const el = document.getElementById(id);
             if (el) el.textContent = val;
         }
     }
 
-    // ---------------- 3. RENDERIZADO Y LÓGICA VISUAL ----------------
+    // ---------------- 3. RENDERIZADO ----------------
     function getEstadoHabitacion(hab) {
         if (!hab.EstadoFisico) {
             return { texto: 'Mantenimiento', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', icon: 'fas fa-tools', key: 'mantenimiento' };
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gridContainer.innerHTML = '';
 
         if (habitaciones.length === 0) {
-            gridContainer.innerHTML = '<p class="text-center w-100 py-5" style="grid-column: 1/-1;">No se encontraron habitaciones.</p>';
+            gridContainer.innerHTML = '<p class="text-center w-100 py-5">No se encontraron habitaciones.</p>';
             return;
         }
 
@@ -185,46 +185,70 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span><i class="fas fa-dollar-sign"></i> $${hab.Precio?.toLocaleString('es-CO')}</span>
                     </div>
                     <p class="card-desc">${hab.Descripcion || 'Sin descripción'}</p>
-                    <div class="card-actions">
-                        <button class="btn-action view" onclick="abrirDetalleHab(${hab.Id})"><i class="fas fa-eye"></i> Ver / Editar</button>
+                    <div class="card-actions-triple">
+                        <button class="btn-action-new view" onclick="abrirModalHab(${hab.Id}, 'ver')">
+                            <i class="fas fa-eye"></i> Ver
+                        </button>
+                        <button class="btn-action-new edit" onclick="abrirModalHab(${hab.Id}, 'editar')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn-action-new delete" onclick="eliminarHabitacion(${hab.Id})">
+                            <i class="fas fa-trash"></i> Del
+                        </button>
                     </div>
-                </div>
-            `;
+                </div>`;
             gridContainer.appendChild(card);
         });
     }
 
-    // ---------------- 4. MODAL Y ACCIONES ----------------
-    function setupModal() {
-        if (modalCloseBtn) modalCloseBtn.addEventListener('click', cerrarModal);
-        if (btnGuardar) btnGuardar.addEventListener('click', guardarCambios);
-        window.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
-    }
+    // ---------------- 4. LÓGICA DEL MODAL (GLOBALES) ----------------
+    window.abrirModalHab = function (id, modo) {
+        const esCrear = modo === 'crear';
+        let hab = null;
 
-    window.abrirDetalleHab = function (id) {
-        const hab = todasLasHabitaciones.find(h => h.Id === id);
-        if (!hab) return;
+        if (!esCrear) {
+            hab = todasLasHabitaciones.find(h => h.Id === id);
+            if (!hab) return;
+        }
 
         habitacionActual = hab;
-        const estado = getEstadoHabitacion(hab);
 
-        // Actualizar elementos del modal
-        const img = document.getElementById('modal-img');
-        if (img) img.src = getImagenPorTipo(hab.Tipo);
+        // Configuración visual según el modo
+        document.getElementById('modal-id-hidden').value = esCrear ? '' : hab.Id;
+        document.getElementById('modal-img').src = esCrear ?
+            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80' :
+            getImagenPorTipo(hab.Tipo);
 
-        document.getElementById('modal-badge').textContent = hab.Tipo;
-        document.getElementById('modal-title').textContent = `Habitación #${hab.Id}`;
+        document.getElementById('modal-badge').textContent = esCrear ? 'Nueva' : hab.Tipo;
+        document.getElementById('modal-title').textContent = esCrear ? 'Registrar Habitación' : `Habitación #${hab.Id}`;
 
         const statusEl = document.getElementById('modal-status');
-        statusEl.textContent = estado.texto;
-        statusEl.style.background = estado.bg;
-        statusEl.style.color = estado.color;
+        if (esCrear) {
+            statusEl.textContent = 'Nuevo Registro';
+            statusEl.style.background = 'rgba(11, 95, 165, 0.1)';
+            statusEl.style.color = '#0B5FA5';
+        } else {
+            const estado = getEstadoHabitacion(hab);
+            statusEl.textContent = estado.texto;
+            statusEl.style.background = estado.bg;
+            statusEl.style.color = estado.color;
+        }
 
-        document.getElementById('modal-tipo').textContent = hab.Tipo;
-        document.getElementById('modal-capacidad').textContent = `${hab.Capacidad} personas`;
-        document.getElementById('modal-precio').textContent = `$${hab.Precio?.toLocaleString('es-CO')}`;
-        document.getElementById('modal-desc').textContent = hab.Descripcion || 'Sin descripción';
-        document.getElementById('modal-estado').value = hab.EstadoFisico.toString();
+        // Llenar o Limpiar campos
+        document.getElementById('modal-input-tipo').value = esCrear ? '' : hab.Tipo;
+        document.getElementById('modal-input-capacidad').value = esCrear ? '' : hab.Capacidad;
+        document.getElementById('modal-input-precio').value = esCrear ? '' : hab.Precio;
+        document.getElementById('modal-input-desc').value = esCrear ? '' : (hab.Descripcion || '');
+        document.getElementById('modal-estado').value = esCrear ? 'true' : hab.EstadoFisico.toString();
+
+        // Bloquear/Desbloquear según modo
+        const inputs = ['modal-input-tipo', 'modal-input-capacidad', 'modal-input-precio', 'modal-input-desc', 'modal-estado'];
+        inputs.forEach(idInput => {
+            const el = document.getElementById(idInput);
+            if (el) el.disabled = (modo === 'ver');
+        });
+
+        if (btnGuardar) btnGuardar.style.display = (modo === 'ver') ? 'none' : 'flex';
 
         modal.classList.add('active');
     };
@@ -233,35 +257,154 @@ document.addEventListener('DOMContentLoaded', () => {
         if (modal) modal.classList.remove('active');
         habitacionActual = null;
     }
+    // ---- CREAR nueva habitación ----
+    async function crearHabitacion() {
+        const btnSave = document.getElementById('btn-guardar');
+        const originalText = btnSave.innerHTML;
+        btnSave.disabled = true;
+        btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
 
-    async function guardarCambios() {
-        if (!habitacionActual) return;
-        const nuevoEstado = document.getElementById('modal-estado').value === 'true';
+        const tipo = document.getElementById('modal-input-tipo').value.trim();
+        const capacidad = parseInt(document.getElementById('modal-input-capacidad').value) || 0;
+        const precio = parseFloat(document.getElementById('modal-input-precio').value) || 0;
+        const desc = document.getElementById('modal-input-desc').value.trim();
+        const estado = document.getElementById('modal-estado').value; // "true" o "false" como string
+
+        if (!tipo) {
+            showToast('El tipo de habitación es obligatorio.', 'warning');
+            btnSave.disabled = false;
+            btnSave.innerHTML = originalText;
+            return;
+        }
+
+        const params = new URLSearchParams({ tipo_habitacion: tipo, capacidad_habitacion: capacidad, precio_habitacion: precio, descripcion_habitacion: desc, estado_habitacion: estado });
 
         try {
-            const response = await fetch('/Habiadmin/ActualizarEstado', {
+            const response = await fetch('/Habiadmin/CrearHabitacion', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: habitacionActual.Id, nuevoEstado: nuevoEstado })
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
             });
             const data = await response.json();
-
             if (data.success) {
-                showToast('Estado actualizado correctamente', 'success');
+                showToast('Habitación creada exitosamente', 'success');
                 cerrarModal();
-                loadHabitacionesData();
+                loadHabitacionesData(true);
             } else {
                 showToast(data.message, 'error');
             }
         } catch (error) {
-            showToast('Error al conectar con el servidor', 'error');
+            console.error(error);
+            showToast('Error de conexión con el servidor', 'error');
+        } finally {
+            btnSave.disabled = false;
+            btnSave.innerHTML = originalText;
         }
     }
 
-    // ---------------- 5. FILTROS Y BÚSQUEDA ----------------
+    // ---- ACTUALIZAR habitación existente ----
+    async function actualizarHabitacion() {
+        const btnSave = document.getElementById('btn-guardar');
+        const originalText = btnSave.innerHTML;
+        btnSave.disabled = true;
+        btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+
+        const id = parseInt(document.getElementById('modal-id-hidden').value);
+        const tipo = document.getElementById('modal-input-tipo').value.trim();
+        const capacidad = parseInt(document.getElementById('modal-input-capacidad').value) || 0;
+        const precio = parseFloat(document.getElementById('modal-input-precio').value) || 0;
+        const desc = document.getElementById('modal-input-desc').value.trim();
+        const estado = document.getElementById('modal-estado').value;
+
+        const params = new URLSearchParams({ id_habitacion: id, tipo_habitacion: tipo, capacidad_habitacion: capacidad, precio_habitacion: precio, descripcion_habitacion: desc, estado_habitacion: estado });
+
+        try {
+            const response = await fetch('/Habiadmin/ActualizarHabitacion', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            });
+            const data = await response.json();
+            if (data.success) {
+                showToast('Datos actualizados correctamente', 'success');
+                cerrarModal();
+                loadHabitacionesData(true);
+            } else {
+                showToast(data.message, 'error');
+            }
+        } catch (error) {
+            console.error(error);
+            showToast('Error de conexión con el servidor', 'error');
+        } finally {
+            btnSave.disabled = false;
+            btnSave.innerHTML = originalText;
+        }
+    }
+
+    // ---- DISPATCHER: decide cuál llamar según el modo ----
+    async function guardarCambios() {
+        const esNueva = document.getElementById('modal-id-hidden').value === '';
+        if (esNueva) {
+            await crearHabitacion();
+        } else {
+            await actualizarHabitacion();
+        }
+    }
+    window.eliminarHabitacion = function (id) {
+        Swal.fire({
+            title: '¿ELIMINAR HABITACIÓN?',
+            text: `Estás a punto de borrar la habitación #${id}. Esta acción es irreversible.`,
+            icon: 'warning',
+            showCancelButton: true,
+
+            // --- COLORES PERSONALIZADOS ---
+            confirmButtonColor: '#ef4444', // Rojo (Danger) para la acción de borrar
+            cancelButtonColor: '#15bd34',  // Verde (Primary) para volver/cancelar
+
+            confirmButtonText: 'SÍ, ELIMINAR',
+            cancelButtonText: 'CANCELAR',
+            reverseButtons: true, // Pone el botón de cancelar a la izquierda
+
+            // Estilo adicional para que se vea más profesional
+            customClass: {
+                confirmButton: 'btn-swal-confirm',
+                cancelButton: 'btn-swal-cancel'
+            }
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                try {
+                    // Cuidado: asegúrate de usar '?id=' si tu backend lo recibe como parámetro query, o usa '/id' si lo configuraste así.
+                    const response = await fetch(`/Habiadmin/EliminarHabitacion?id=${id}`, { method: 'DELETE' });
+                    const data = await response.json();
+
+                    if (data.success) {
+                        showToast('Habitación eliminada correctamente', 'success');
+                        loadHabitacionesData(true); // Recarga la cuadrícula
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                } catch (error) {
+                    showToast('Error al procesar la solicitud', 'error');
+                }
+            }
+        });
+    };
+
+    function setupModalListeners() {
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', cerrarModal);
+        if (btnGuardar) btnGuardar.addEventListener('click', guardarCambios);
+
+        // Vincular el botón de "Nueva Habitación"
+        if (btnNuevaHab) {
+            btnNuevaHab.addEventListener('click', () => abrirModalHab(null, 'crear'));
+        }
+
+        window.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
+    }
+
+    // ---------------- 5. FILTROS ----------------
     function setupSearchAndFilters() {
         if (searchInput) searchInput.addEventListener('input', aplicarFiltros);
-
         if (filterChips) {
             filterChips.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -275,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function aplicarFiltros() {
         const texto = searchInput.value.toLowerCase();
-        const filtroEstado = filterChips.querySelector('.filter-btn.active')?.dataset.filter || 'todos';
+        const filtroEstado = filterChips.querySelector('.filter-btn.active')?.dataset.filter || 'all';
 
         const filtrados = todasLasHabitaciones.filter(hab => {
             const estado = getEstadoHabitacion(hab);
@@ -287,7 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return matchesTexto && matchesEstado;
         });
-
         renderCards(filtrados);
     }
 

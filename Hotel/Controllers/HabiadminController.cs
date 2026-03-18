@@ -73,6 +73,107 @@ namespace Hotel.Controllers
         }
 
         [HttpPost]
+        public JsonResult CrearHabitacion(string tipo_habitacion, int capacidad_habitacion, decimal precio_habitacion, string descripcion_habitacion, string estado_habitacion)
+        {
+            using (var db = new HOTEL0Entities())
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(tipo_habitacion))
+                        return Json(new { success = false, message = "El tipo es obligatorio." });
+
+                    // ✅ Obtener el ID del admin desde la sesión (guardado en HomeController.ProcesarLogin)
+                    int adminId = Convert.ToInt32(Session["UsuarioId"] ?? 1);
+
+                    var nuevaHab = new Habitacion
+                    {
+                        tipo_habitacion = tipo_habitacion,
+                        capacidad_habitacion = capacidad_habitacion,
+                        precio_habitacion = precio_habitacion,
+                        descripcion_habitacion = descripcion_habitacion ?? "",
+                        estado_habitacion = estado_habitacion == "true",
+                        id_admin_creador = adminId  
+                    };
+
+                    db.Habitacion.Add(nuevaHab);
+                    db.SaveChanges();
+
+                    return Json(new { success = true, message = "Habitación creada exitosamente." });
+                }
+                catch (Exception ex)
+                {
+                    var inner = ex.InnerException?.InnerException?.Message
+                             ?? ex.InnerException?.Message
+                             ?? ex.Message;
+                    return Json(new { success = false, message = "Error al crear: " + inner });
+                }
+            }
+        }
+
+        [HttpPost]
+        public JsonResult ActualizarHabitacion(int id_habitacion, string tipo_habitacion, int capacidad_habitacion, decimal precio_habitacion, string descripcion_habitacion, string estado_habitacion)
+        {
+            using (var db = new HOTEL0Entities())
+            {
+                try
+                {
+                    var hab = db.Habitacion.Find(id_habitacion);
+                    if (hab == null)
+                        return Json(new { success = false, message = "Habitación no encontrada." });
+
+                    hab.tipo_habitacion = tipo_habitacion;
+                    hab.capacidad_habitacion = capacidad_habitacion;
+                    hab.precio_habitacion = precio_habitacion;
+                    hab.descripcion_habitacion = descripcion_habitacion ?? "";
+                    hab.estado_habitacion = estado_habitacion == "true";
+
+                    db.SaveChanges();
+                    return Json(new { success = true, message = "Cambios guardados correctamente." });
+                }
+                catch (Exception ex)
+                {
+                    var inner = ex.InnerException?.InnerException?.Message
+                             ?? ex.InnerException?.Message
+                             ?? ex.Message;
+                    return Json(new { success = false, message = "Error al actualizar: " + inner });
+                }
+            }
+        }
+
+
+        [HttpDelete] // O [HttpPost] si prefieres, pero debe coincidir con el fetch
+        public JsonResult EliminarHabitacion(int id)
+        {
+            using (var db = new HOTEL0Entities())
+            {
+                try
+                {
+                    var hab = db.Habitacion.Find(id);
+                    if (hab == null)
+                    {
+                        return Json(new { success = false, message = "La habitación no existe." });
+                    }
+
+                    // Opcional: Verificar si tiene reservas antes de eliminar para evitar error de llave foránea
+                    bool tieneReservas = db.Reserva.Any(r => r.id_habitacion == id);
+                    if (tieneReservas)
+                    {
+                        return Json(new { success = false, message = "No se puede eliminar: La habitación tiene reservas asociadas." });
+                    }
+
+                    db.Habitacion.Remove(hab);
+                    db.SaveChanges();
+
+                    return Json(new { success = true, message = "Habitación eliminada correctamente." });
+                }
+                catch (Exception ex)
+                {
+                    return Json(new { success = false, message = "Error al eliminar: " + ex.Message });
+                }
+            }
+        }
+
+        [HttpPost]
         public JsonResult ActualizarEstado(int id, bool nuevoEstado)
         {
             using (var db = new HOTEL0Entities())

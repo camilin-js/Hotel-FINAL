@@ -1,168 +1,36 @@
-﻿/* Variables de Color */
+﻿/* ============================================================
+   DASHBOARD - Admin Panel | HotelApp
+   ============================================================ */
+
+/* Variables */
 :root {
     --color-primary: #0B5FA5;
     --color-secondary: #3FB3FF;
     --color-primary-light: #2d7cbd;
-    --color-primary-lighter: #3FB3FF;
     --color-accent: #3FB3FF;
     --color-accent-light: rgba(63, 179, 255, 0.1);
     --color-success: #10b981;
-    --color-success-light: #e8f5f0;
     --color-warning: #f59e0b;
-    --color-warning-light: #fff5e8;
     --color-danger: #ef4444;
-    --color-danger-light: #ffe8f0;
     --color-bg: #F5F7FA;
     --color-bg-light: #ffffff;
     --color-border: #E6EAF0;
     --color-text: #1F2937;
     --color-text-light: #667085;
     --gradient-primary: linear-gradient(135deg, #0B5FA5 0%, #3FB3FF 100%);
-    --gradient-hover: linear-gradient(135deg, #094d8a 0%, #299ce8 100%);
     --shadow-sm: 0 2px 10px rgba(11, 95, 165, 0.05);
     --shadow-md: 0 4px 20px rgba(11, 95, 165, 0.08);
     --shadow-lg: 0 10px 30px rgba(11, 95, 165, 0.12);
 }
-/* Contenedor padre de las dos tablas */
-.tables-container {
-    display: flex;
-    gap: 20px;
-    align-items: stretch;
-}
-/* --- MEJORA PARA TABLA 1 (Últimas Reservas) --- */
-.stat-content {
-    display: flex;
-    flex-direction: column; /* Asegura que todo apile verticalmente */
-    justify-content: center;
-}
 
-.stat-extra {
-    display: block;
-    margin-top: 5px; /* Espacio entre el nombre y el porcentaje */
-    font-size: 0.85rem; /* Un poco más pequeño para que no compita con el título */
-    color: var(--color-text-muted); /* Ajusta el color a tu paleta */
-}
-/* 1. Encabezados más imponentes */
-.table-content th {
-    font-size: 0.9rem; /* Un poco más grande */
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 20px 15px; /* Más espacio arriba y abajo */
-    color: var(--color-text-light);
-    border-bottom: 2px solid var(--color-bg); /* Línea divisoria más clara */
-}
-
-/* 2. Filas mucho más anchas y altas */
-.table-content td {
-    padding: 24px 15px; /* Aumentamos significativamente el padding vertical */
-    font-size: 1rem; /* Texto base a tamaño completo */
-    color: var(--color-text);
-    vertical-align: middle;
-    border-bottom: 1px solid #f4f6f9;
-}
-
-/* 3. Estilo para el ID (el círculo azul que se ve en dashboards pro) */
-.res-id {
-    background: var(--color-accent-light);
-    color: var(--color-primary);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    font-family: 'Monaco', monospace; /* Estilo técnico */
-}
-
-/* 4. Nombre del huésped en negrita para resaltar */
-.table-content td strong {
-    font-weight: 600;
-    color: #1a1a1a;
-    display: block;
-    margin-bottom: 2px;
-}
-/* Estilo unificado para tarjetas más altas y con mejor tipografía */
-.table-card {
-    flex: 1;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    /* Nueva altura dinámica */
-    min-height: 450px;
-    height: 550px;
-    overflow: hidden;
-}
-
-/* Encabezado ajustado */
-.table-header {
-    padding: 24px 20px; /* Un poco más de aire arriba */
-    border-bottom: 1px solid #f0f0f0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-    .table-header h3 {
-        font-size: 1.1rem; /* Título ligeramente más grande para equilibrar */
-        font-weight: 600;
-        color: var(--color-primary);
-    }
-
-/* Cuerpo de la tabla con tipografía más legible */
-.table-content {
-    overflow-y: auto;
-    flex-grow: 1; /* Fuerza a llenar el espacio disponible */
-    padding: 0 20px 20px 20px;
-}
-
-    /* Ajuste de la tabla interna */
-    .table-content table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.95rem; /* Letra un poco más grande para mejor lectura */
-    }
-
-    .table-content th {
-        font-size: 0.85rem; /* Encabezados de columna legibles */
-        color: var(--color-text-light);
-        padding: 16px 12px;
-    }
-
-    .table-content td {
-        padding: 18px 12px; /* Más espaciado entre filas para que no se vea apretado */
-        border-bottom: 1px solid #f9f9f9;
-    }
-/* Clase específica para forzar texto blanco en áreas de fondo oscuro o si lo deseas así */
-.texto-blanco {
-    color: #ffffff !important;
-}
-/* Esto fuerza a que todo lo que esté dentro de la tarjeta de bienvenida sea blanco */
-.welcome-card,
-.welcome-card h1,
-.welcome-card p,
-.welcome-card .stat-number,
-.welcome-card .stat-label {
-    color: #ffffff !important;
-}
-
-/* Y esta clase extra por si quieres usarla en otros lados */
-.texto-blanco {
-    color: #ffffff !important;
-}
-/* Aplicación directa a los elementos que mencionaste */
-.welcome-content h1,
-.welcome-content p {
-    color: #ffffff !important;
-}
-/* Reset y Estilos Globales */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     height: 100%;
 }
 
@@ -174,174 +42,59 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Container Fluid */
+/* ═══════════════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════════════ */
+
+/* El container debe ser flex para que funcione el layout */
 .container-fluid {
     display: flex;
     height: 100vh;
     overflow: hidden;
-    padding: 0 !important;
 }
 
-/* ============================================================
-   SIDEBAR
-   ============================================================ */
 .sidebar {
     width: 250px;
     min-width: 250px;
     flex-shrink: 0;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-    .sidebar.collapsed {
-        width: 80px;
-        min-width: 80px;
-    }
-
-.logo-text,
-.menu span,
-.sidebar-footer span,
-.logo-section h2,
-.logo-section p {
-    transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.sidebar.collapsed .logo-text,
-.sidebar.collapsed .menu span,
-.sidebar.collapsed .sidebar-footer span,
-.sidebar.collapsed .logo-section h2,
-.sidebar.collapsed .logo-section p {
-    opacity: 0;
-    transform: translateX(-10px);
-    pointer-events: none;
-}
-
-.sidebar.collapsed ~ .main-content {
-    margin-left: 0;
-}
-
-.sidebar.collapsed .menu a {
-    justify-content: center;
-    padding: 12px;
-}
-
-.sidebar.collapsed .menu i {
-    font-size: 20px;
-    margin: 0;
-}
-
-.sidebar.collapsed .logo-section {
-    padding: 20px 10px;
-    justify-content: center;
-}
-
-.sidebar.collapsed .logout-btn {
-    padding: 10px;
-}
-
-    .sidebar.collapsed .logout-btn span {
-        display: none;
-    }
-
-.logo-section {
-    display: flex;
-    align-items: center;
-    padding: 30px 20px;
-    gap: 15px;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.sidebar.collapsed .logo-section {
-    padding: 20px 10px;
-    justify-content: center;
-}
-
-    .sidebar.collapsed .logo-section .logo-text {
-        display: none;
-    }
-
-.logo-text h2 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 2px;
-}
-
-.logo-text p {
-    font-size: 12px;
-    opacity: 0.8;
-}
-
-/* Menu Navigation */
-.menu {
-    flex: 1;
-    padding: 20px 0;
-}
-
-    .menu ul {
-        list-style: none;
-    }
-
-    .menu li {
-        margin: 0;
-    }
-
-    .menu a {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 20px;
-        color: rgba(255, 255, 255, 0.7);
-        text-decoration: none;
-        transition: all 0.2s ease;
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-        .menu a:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-        }
-
-        .menu a.active {
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-            border-left: 4px solid var(--color-secondary);
-            padding-left: 16px;
-            font-weight: 600;
-        }
-
-    .menu i {
-        font-size: 16px;
-        width: 20px;
-    }
-
-/* Sidebar Footer */
-.sidebar-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 15px 20px;
-}
-
-.logout-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 15px;
-    background: #fff;
-    color: var(--color-danger);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    border-radius: 8px;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
     transition: all 0.3s ease;
-    width: 100%;
-    justify-content: center;
+    z-index: 1000;
 }
 
-    .logout-btn:hover {
-        background: rgba(239, 68, 68, 0.05);
-        border-color: var(--color-danger);
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* ✅ Permite que flex reduzca el ancho correctamente */
+    transition: all 0.3s ease;
+}
+
+/* Colapso escritorio — el sidebar se oculta con margin negativo */
+@media (min-width: 769px) {
+    .container-fluid.sidebar-collapsed .sidebar {
+        margin-left: -250px;
     }
+    /* main-content ya ocupa el espacio porque es flex:1 y el sidebar desaparece */
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        height: 100vh;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .container-fluid.sidebar-mobile-open .sidebar {
+        left: 0;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+}
 
 /* ============================================================
    MAIN CONTENT
@@ -351,10 +104,17 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: padding-left 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.3s ease;
+    min-width: 0;
 }
 
-/* Top Navigation Bar */
+    .main-content.expanded {
+        margin-left: 0 !important;
+    }
+
+/* ============================================================
+   TOP NAVBAR
+   ============================================================ */
 .top-navbar {
     background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(12px);
@@ -410,20 +170,6 @@ body {
     align-items: center;
     gap: 20px;
 }
-
-.search-input {
-    padding: 8px 15px;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    font-size: 13px;
-    width: 200px;
-}
-
-    .search-input:focus {
-        outline: none;
-        border-color: var(--color-accent);
-        box-shadow: 0 0 0 3px var(--color-accent-light);
-    }
 
 .user-profile {
     display: flex;
@@ -486,8 +232,14 @@ body {
         right: -10%;
         width: 300px;
         height: 300px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
         border-radius: 50%;
+    }
+
+    .welcome-card, .welcome-card h1, .welcome-card p,
+    .welcome-content h1, .welcome-content p,
+    .texto-blanco {
+        color: #ffffff !important;
     }
 
 .welcome-content h1 {
@@ -501,27 +253,7 @@ body {
     opacity: 0.9;
 }
 
-.welcome-stats {
-    display: flex;
-    gap: 30px;
-}
-
-.stat-item {
-    text-align: center;
-}
-
-.stat-number {
-    font-size: 28px;
-    font-weight: 700;
-    display: block;
-}
-
-.stat-label {
-    font-size: 12px;
-    opacity: 0.9;
-}
-
-/* Statistics Grid */
+/* Stats Grid */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -535,11 +267,10 @@ body {
     border-radius: 12px;
     padding: 20px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 15px;
     box-shadow: var(--shadow-md);
     transition: all 0.3s ease;
-    align-items: flex-start; /* Esto evita que el icono se centre si la tarjeta es muy alta */
 }
 
     .stat-card:hover {
@@ -548,7 +279,7 @@ body {
     }
 
 .stat-icon {
-    margin-top: 5px; /* Ajuste fino si el icono queda muy arriba */
+    margin-top: 5px;
     width: 50px;
     height: 50px;
     border-radius: 10px;
@@ -558,11 +289,13 @@ body {
     font-size: 24px;
     color: var(--color-primary);
     background-color: rgba(11, 95, 165, 0.1) !important;
+    flex-shrink: 0;
 }
 
 .stat-content {
     display: flex;
     flex-direction: column;
+    justify-content: center;
 }
 
 .stat-value {
@@ -581,6 +314,13 @@ body {
     font-size: 12px;
     color: var(--color-text-light);
     margin-top: 3px;
+}
+
+.stat-extra {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
 }
 
 /* ============================================================
@@ -614,14 +354,6 @@ body {
         font-weight: 600;
     }
 
-.chart-period {
-    font-size: 12px;
-    color: var(--color-accent);
-    background: var(--color-accent-light);
-    padding: 4px 12px;
-    border-radius: 20px;
-}
-
 .chart-content {
     position: relative;
     height: 250px;
@@ -635,32 +367,36 @@ body {
    TABLES
    ============================================================ */
 .tables-container {
-    display: grid;
-    grid-template-columns: 1fr 350px;
+    display: flex;
     gap: 20px;
+    align-items: stretch;
+    margin-top: 20px;
 }
 
 .table-card {
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    padding: 25px;
     box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    min-height: 450px;
+    height: 550px;
+    overflow: hidden;
 }
 
 .table-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid #f0f0f0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--color-border);
 }
 
     .table-header h3 {
-        font-size: 16px;
-        color: var(--color-primary);
+        font-size: 1.1rem;
         font-weight: 600;
+        color: var(--color-primary);
     }
 
 .ver-todas {
@@ -674,10 +410,41 @@ body {
         color: var(--color-primary-light);
     }
 
-/* Table Styles */
 .table-content {
-    overflow-x: auto;
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 0 20px 20px 20px;
 }
+
+    .table-content table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    .table-content th {
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+        padding: 16px 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 2px solid var(--color-bg);
+    }
+
+    .table-content td {
+        padding: 18px 12px;
+        font-size: 1rem;
+        color: var(--color-text);
+        vertical-align: middle;
+        border-bottom: 1px solid #f4f6f9;
+    }
+
+        .table-content td strong {
+            font-weight: 600;
+            color: #1a1a1a;
+            display: block;
+            margin-bottom: 2px;
+        }
 
 table {
     width: 100%;
@@ -712,7 +479,18 @@ table {
             background-color: var(--color-bg);
         }
 
-/* Badges */
+/* ID badge */
+.res-id {
+    background: var(--color-accent-light);
+    color: var(--color-primary);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: 'Monaco', monospace;
+}
+
+/* Status Badges */
 .badge {
     display: inline-block;
     padding: 4px 12px;
@@ -736,178 +514,13 @@ table {
         color: var(--color-danger);
     }
 
-/* ============================================================
-   TOP DESTINOS
-   ============================================================ */
-.top-destinos {
-    padding: 20px !important;
-}
-
-.destinos-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.destino-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    background: var(--color-bg);
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-    .destino-item:hover {
-        background: var(--color-accent-light);
-        transform: translateX(5px);
-    }
-
-.destino-rank {
-    width: 32px;
-    height: 32px;
-    background: var(--color-accent);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.destino-imagen img {
-    width: 45px;
-    height: 45px;
-    border-radius: 6px;
-    object-fit: cover;
-}
-
-.destino-info {
-    flex: 1;
-}
-
-    .destino-info h4 {
-        font-size: 13px;
-        color: var(--color-primary);
-        margin-bottom: 3px;
-        font-weight: 600;
-    }
-
-.destino-visitas {
-    font-size: 12px;
-    color: var(--color-text-light);
-}
-
-.destino-rating {
-    font-size: 12px;
-    color: #fbbf24;
-    font-weight: 600;
-    min-width: 40px;
-}
-
-    .destino-rating i {
-        margin-right: 2px;
+    .badge.error-state {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
     }
 
 /* ============================================================
-   RESPONSIVIDAD
-   ============================================================ */
-@media (max-width: 1200px) {
-    .charts-container {
-        grid-template-columns: 1fr;
-    }
-
-    .tables-container {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome-stats {
-        gap: 20px;
-    }
-}
-
-@media (max-width: 768px) {
-    .sidebar {
-        width: 250px;
-        position: fixed;
-        left: -250px;
-        height: 100vh;
-        z-index: 1001;
-    }
-
-        .sidebar.active {
-            left: 0;
-        }
-
-        .sidebar.collapsed {
-            left: -250px;
-        }
-
-        .sidebar.active.collapsed {
-            left: 0;
-        }
-
-    .main-content {
-        margin-left: 0;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
-
-    .content {
-        padding: 20px;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    .welcome-stats {
-        width: 100%;
-        justify-content: space-around;
-    }
-
-    .table-content {
-        font-size: 12px;
-    }
-
-    table th,
-    table td {
-        padding: 8px;
-    }
-}
-
-@media (max-width: 480px) {
-    .navbar-right {
-        gap: 10px;
-    }
-
-    .search-input {
-        width: 150px;
-        padding: 6px 10px;
-    }
-
-    .chart-content {
-        height: 180px;
-    }
-
-    .tables-container {
-        display: flex;
-        flex-direction: column;
-    }
-}
-
-/* ============================================================
-   SCROLLBAR PERSONALIZADA
+   SCROLLBAR
    ============================================================ */
 ::-webkit-scrollbar {
     width: 8px;
@@ -927,7 +540,89 @@ table {
         background: var(--color-text-light);
     }
 
-/* Animación de pulso para cuando los datos están cargando */
+/* ============================================================
+   ANIMACIONES
+   ============================================================ */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes loading-pulse {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes pulse-sync {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: 8px;
+}
+
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(11, 95, 165, 0.15);
+    }
+
 .stat-value.loading-state::before {
     content: '';
     display: inline-block;
@@ -944,100 +639,68 @@ table {
     animation: pulse-sync 2s infinite;
 }
 
-@keyframes pulse-sync {
-    0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-
-    50% {
-        transform: scale(1.2);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-}
-@keyframes loading-pulse {
-    0% {
-        background-position: 200% 0;
-    }
-
-    100% {
-        background-position: -200% 0;
-    }
-}
-
-.badge.error-state {
-    background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
-}
 /* ============================================================
-   ANIMACIONES Y EFECTOS DE MOVIMIENTO (Nuevos)
+   RESPONSIVE
    ============================================================ */
-
-/* Animación de entrada para elementos */
-@keyframes fadeInUp {
-    from {
-        transform: translateY(20px);
-        opacity: 0;
+@media (max-width: 1200px) {
+    .charts-container {
+        grid-template-columns: 1fr;
     }
 
-    to {
-        transform: translateY(0);
-        opacity: 1;
+    .tables-container {
+        grid-template-columns: 1fr;
     }
 }
 
-/* Efecto de brillo tipo "shimmer" (útil para skeletons) */
-@keyframes shimmer {
-    0% {
-        background-position: -1000px 0;
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        height: 100vh;
+        z-index: 1001;
     }
 
-    100% {
-        background-position: 1000px 0;
+        .sidebar.active {
+            left: 0;
+        }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .table-content {
+        font-size: 12px;
+    }
+
+    table th, table td {
+        padding: 8px;
     }
 }
 
-/* Animación de entrada lateral */
-@keyframes slideInLeft {
-    from {
-        transform: translateX(-30px);
-        opacity: 0;
+@media (max-width: 480px) {
+    .navbar-right {
+        gap: 10px;
     }
 
-    to {
-        transform: translateX(0);
-        opacity: 1;
+    .chart-content {
+        height: 180px;
+    }
+
+    .tables-container {
+        flex-direction: column;
     }
 }
-
-/* Clases de utilidad para aplicar las animaciones */
-.animate-fadeInUp {
-    animation: fadeInUp 0.5s ease-out forwards;
-}
-
-.animate-slideInLeft {
-    animation: slideInLeft 0.5s ease-out forwards;
-}
-
-/* Estilo para el estado de carga (Skeleton) */
-.skeleton {
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 1000px 100%;
-    animation: shimmer 2s infinite;
-    border-radius: 8px;
-}
-
-/* Efecto hover global para botones y tarjetas */
-.hover-lift {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-    .hover-lift:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 20px rgba(11, 95, 165, 0.15);
-    }
