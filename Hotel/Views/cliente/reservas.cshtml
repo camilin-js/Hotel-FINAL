@@ -743,11 +743,11 @@
                             <p class="perfil-email">@(ViewBag.CorreoUsuario ?? "")</p>
                         </div>
                     </div>
-                    <a href="@Url.Action("perfil", "Cliente")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
                     <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
-                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                    <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión
                     </a>
                 </div>
@@ -765,8 +765,8 @@
         <a href="@Url.Action("habitaciones", "Cliente")" class="mobile-link">Inicio</a>
         <a href="@Url.Action("reservas", "Cliente")" class="mobile-link active">Mis reservas</a>
         <hr>
-        <a href="@Url.Action("perfil", "Cliente")" class="mobile-link">Mi Perfil</a>
-        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
+        <a href="@Url.Action("Index", "Perfil")" class="mobile-link">Mi Perfil</a>
+        <a href="@Url.Action("Logout", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 
     <!-- DASHBOARD BANNER -->
@@ -868,26 +868,7 @@
 
                         bool puedeCancelar = reserva.estado_reserva == "Confirmada" || reserva.estado_reserva == "Pendiente";
 
-                        string imagenHabitacion = "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80";
-                        if (habitacion != null)
-                        {
-                            switch (habitacion.tipo_habitacion)
-                            {
-                                case "Individual":
-                                case "Sencilla":
-                                    imagenHabitacion = "/images/rooms/individual.jpg";
-                                    break;
-                                case "Doble":
-                                    imagenHabitacion = "/images/rooms/doble.jpg";
-                                    break;
-                                case "Suite":
-                                    imagenHabitacion = "/images/rooms/suite.jpg";
-                                    break;
-                                case "Presidencial":
-                                    imagenHabitacion = "/images/rooms/presidencial.jpg";
-                                    break;
-                            }
-                        }
+                        string tipoHab = habitacion?.tipo_habitacion ?? "standard";
 
                         string serviciosJson = "[]";
                         if (servicios.Any())
@@ -906,7 +887,7 @@
                              data-reserva-id="@reserva.id_reserva"
                              data-codigo="HP-@(reserva.id_reserva.ToString("D3"))"
                              data-habitacion="@(habitacion?.tipo_habitacion ?? "Habitación")"
-                             data-imagen="@imagenHabitacion"
+                             data-tipo="@tipoHab"
                              data-fecha-inicio="@reserva.fecha_ini_reserva.ToString("dd MMM yyyy")"
                              data-fecha-fin="@reserva.fecha_fin_reserva.ToString("dd MMM yyyy")"
                              data-adultos="@(habitacion?.capacidad_habitacion ?? 0)"
@@ -917,7 +898,7 @@
                              data-total="@(factura?.total_factura ?? total)"
                              data-servicios='@Html.Raw(serviciosJson)'>
                         <div class="res-img-wrapper">
-                            <img src="@imagenHabitacion" alt="@(habitacion?.tipo_habitacion ?? "Habitación")">
+                            <img src="" alt="@(habitacion?.tipo_habitacion ?? "Habitación")" data-tipo="@tipoHab">
                         </div>
                         <div class="res-content">
                             <div class="res-header">
@@ -1160,12 +1141,18 @@
         </div>
     </div>
 
+    <script src="~/Scripts/shared/imagenes-habitacion.js"></script>
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
+
+            // Asignar imágenes dinámicamente según el tipo de habitación
+            document.querySelectorAll('.res-card img[data-tipo]').forEach(function(img) {
+                img.src = window.getImagenPorTipo(img.dataset.tipo);
+            });
 
             // Slide Panel - Factura Details
             const slidePanel = document.getElementById('slide-panel');
@@ -1202,7 +1189,7 @@
                     document.getElementById('factura-adultos').textContent = card.dataset.adultos + ' Adultos';
                     document.getElementById('factura-noches').textContent = card.dataset.noches + ' Noches';
                     document.getElementById('factura-habitacion').textContent = card.dataset.habitacion;
-                    document.getElementById('factura-imagen').src = card.dataset.imagen;
+                    document.getElementById('factura-imagen').src = window.getImagenPorTipo(card.dataset.tipo);
                     document.getElementById('factura-precio').textContent = '$' + parseFloat(card.dataset.precioHabitacion).toLocaleString();
                     document.getElementById('factura-subtotal').textContent = '$' + parseFloat(card.dataset.subtotal).toLocaleString();
                     document.getElementById('factura-impuestos').textContent = '$' + parseFloat(card.dataset.impuestos).toLocaleString();

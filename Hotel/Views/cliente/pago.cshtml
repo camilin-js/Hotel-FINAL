@@ -101,11 +101,11 @@
                             <p class="perfil-email">@(usuario != null ? usuario.correo_usuario : "")</p>
                         </div>
                     </div>
-                    <a href="@Url.Action("perfil", "Cliente")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                    <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                     <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
                     <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                     <hr class="dropdown-divider">
-                    <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                    <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión
                     </a>
                 </div>
@@ -123,8 +123,8 @@
         <a href="@Url.Action("habitaciones", "Cliente")" class="mobile-link">Inicio</a>
         <a href="@Url.Action("reservas", "Cliente")" class="mobile-link">Mis reservas</a>
         <hr>
-        <a href="@Url.Action("perfil", "Cliente")" class="mobile-link">Mi Perfil</a>
-        <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
+        <a href="@Url.Action("Index", "Perfil")" class="mobile-link">Mi Perfil</a>
+        <a href="@Url.Action("Logout", "Home")" class="mobile-link danger">Cerrar Sesion</a>
     </div>
 
     <!-- ═══════════════════════════ CONTENIDO PAGO ═══════════════════════════ -->

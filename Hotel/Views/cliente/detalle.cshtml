@@ -106,11 +106,11 @@
                                 <p class="perfil-email">maria.garcia@email.com</p>
                             </div>
                         </div>
-                        <a href="@Url.Action("perfil", "Home")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
+                        <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
                         <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
                         <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
                         <hr class="dropdown-divider">
-                        <a href="@Url.Action("login", "Home")" class="dropdown-item danger">
+                        <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                             <i data-lucide="log-out"></i> Cerrar Sesión
                         </a>
                     </div>
@@ -128,13 +128,13 @@
             <a href="@Url.Action("habitaciones", "Home")" class="mobile-link">Inicio</a>
             <a href="@Url.Action("reservas", "Home")" class="mobile-link">Mis reservas</a>
             <hr>
-            <a href="@Url.Action("perfil", "Home")" class="mobile-link">Mi Perfil</a>
-            <a href="@Url.Action("login", "Home")" class="mobile-link danger">Cerrar Sesion</a>
+            <a href="@Url.Action("Index", "Perfil")" class="mobile-link">Mi Perfil</a>
+            <a href="@Url.Action("Logout", "Home")" class="mobile-link danger">Cerrar Sesion</a>
         </div>
 
         <!-- ═══════════════════════════ HERO – IMAGEN ═══════════════════════════ -->
         <section class="dest-hero" id="dest-hero">
-            <img id="hero-img" src="/hotel_standard_double_1772641887020.png" alt="@habitacion.nombre" class="hero-img">
+            <img id="hero-img" src="" alt="@habitacion.nombre" class="hero-img" data-categoria="@habitacion.categoria">
             <div class="hero-overlay">
                 <div class="hero-content">
                     <div class="hero-badges">
@@ -571,7 +571,15 @@
             </div>
         </div>
 
+        <script src="~/Scripts/shared/imagenes-habitacion.js"></script>
         <script src="~/Scripts/clientejs/cliente.js"></script>
+        <script>
+            // Asignar imagen del hero según la categoría de la habitación
+            var heroImg = document.getElementById('hero-img');
+            if (heroImg && heroImg.dataset.categoria) {
+                heroImg.src = window.getImagenPorTipo(heroImg.dataset.categoria);
+            }
+        </script>
     </body>
 
     </html>
