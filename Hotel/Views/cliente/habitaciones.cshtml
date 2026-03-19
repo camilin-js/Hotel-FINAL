@@ -10,7 +10,7 @@
     <title>Hotelapp – Reserva de Habitaciones</title>
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
-    <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
+    <link rel="stylesheet" href="~/Content/clientecss/busqueda.css?v=@DateTime.Now.Ticks">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
           rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -173,7 +173,7 @@
                     <i data-lucide="search" class="search-icon-input"></i>
                     <input type="text" id="search-input"
                            placeholder="¿Qué buscas? Suite, doble, cama extra..." class="search-input-main"
-                           autocomplete="off">
+                           autocomplete="off" maxlength="20">
                     <button class="search-clear" id="search-clear" aria-label="Limpiar búsqueda" style="display:none;">
                         <i data-lucide="x"></i>
                     </button>
@@ -256,9 +256,6 @@
                                  alt="@habitacion.nombre" loading="lazy">
                             <span class="badge category">@Html.Raw(nombreEmoji) @habitacion.nombre</span>
                             <span class="badge status @(habitacion.presupuesto == "lujo" ? "premium" : "available")">@statusText</span>
-                            <button class="favorite-btn" data-id="@habitacion.id" aria-label="Agregar a favoritos">
-                                <i data-lucide="heart"></i>
-                            </button>
                         </div>
                         <div class="card-body">
                             <div class="card-title-row">
@@ -269,24 +266,6 @@
                             <p class="description">
                                 @habitacion.descripcion
                             </p>
-                            <div class="card-tags">
-                                @if (habitacion.servicios == "wifi")
-                                {
-                                    <span class="tag">📶 WiFi Premium</span>
-                                }
-                                else if (habitacion.servicios == "mini")
-                                {
-                                    <span class="tag">🥂 Minibar</span>
-                                }
-                                else if (habitacion.servicios == "spa")
-                                {
-                                    <span class="tag">🛁 Jacuzzi</span>
-                                }
-                                else
-                                {
-                                    <span class="tag">💼 Office Zone</span>
-                                }
-                            </div>
                             <div class="card-footer">
                                 <p class="price"><strong>$@habitacion.precio</strong> <span>/ noche</span></p>
                                 <a href="@Url.Action("Detalle", "Habitaciones", new { id = habitacion.id })" class="btn-details">Ver disponibilidad</a>
@@ -454,9 +433,10 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="~/Scripts/shared/imagenes-habitacion.js"></script>
+    <script src="~/Scripts/Global/imagenes-habitacion.js"></script>
+    <script src="~/Scripts/Global/validaciones.js"></script>
     <script src="~/Scripts/clientejs/cliente.js"></script>
-    <script src="~/Scripts/clientejs/busqueda.js"></script>
+    <script src="~/Scripts/clientejs/busqueda.js?v=@DateTime.Now.Ticks"></script>
     <script>
         // Asignar imágenes dinámicamente según la categoría
         document.querySelectorAll('.card').forEach(function(card) {

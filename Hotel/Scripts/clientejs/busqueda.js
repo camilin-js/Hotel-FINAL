@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('search-input');
     const searchClear = document.getElementById('search-clear');
     const searchBtn = document.getElementById('search-btn');
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const filtersPanel = document.getElementById('filters-panel');
 
     if (filterToggle && filtersPanel) {
-        filterToggle.addEventListener('click', function(e) {
+        filterToggle.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
             filtersPanel.classList.toggle('active');
@@ -43,20 +43,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function initChips() {
         const filterGroups = ['filter-categoria', 'filter-presupuesto', 'filter-clima', 'filter-actividad'];
-        
+
         filterGroups.forEach(groupId => {
             const group = document.getElementById(groupId);
             if (!group) return;
-            
+
             const chips = group.querySelectorAll('.chip');
             chips.forEach(chip => {
-                chip.addEventListener('click', function() {
+                chip.addEventListener('click', function () {
                     chips.forEach(c => c.classList.remove('active'));
                     this.classList.add('active');
-                    
+
                     const filterType = groupId.replace('filter-', '');
                     activeFilters[filterType] = this.dataset.value;
-                    
+
                     applyFilters();
                     updateActiveFiltersUI();
                 });
@@ -68,19 +68,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const activeFiltersContainer = document.getElementById('active-filters');
         const activeChipsContainer = document.getElementById('active-chips');
         const clearAllBtn = document.getElementById('clear-all-btn');
-        
+
         if (!activeFiltersContainer || !activeChipsContainer) return;
-        
+
         const filterLabels = {
             categoria: 'Tipo',
             presupuesto: 'Precio',
             clima: 'Vista',
             actividad: 'Servicios'
         };
-        
+
         let hasActiveFilters = false;
         let html = '';
-        
+
         Object.keys(filterLabels).forEach(key => {
             if (activeFilters[key] && activeFilters[key] !== 'todos' && activeFilters[key] !== 'todas') {
                 hasActiveFilters = true;
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 `;
             }
         });
-        
+
         if (activeFilters.search) {
             hasActiveFilters = true;
             html += `
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </span>
             `;
         }
-        
+
         if (hasActiveFilters) {
             activeFiltersContainer.style.display = 'flex';
             activeChipsContainer.innerHTML = html;
@@ -121,23 +121,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 count++;
             }
         });
-        
+
         if (filterToggle) {
             const countBadge = count > 0 ? `<span class="filter-count">${count}</span>` : '';
             filterToggle.innerHTML = `<i data-lucide="sliders-horizontal"></i> Filtros ${countBadge}`;
         }
-        
+
         initLucide();
     }
 
-    window.removeFilter = function(filterKey) {
+    window.removeFilter = function (filterKey) {
         if (filterKey === 'search') {
             activeFilters.search = '';
             if (searchInput) searchInput.value = '';
             if (searchClear) searchClear.style.display = 'none';
         } else {
             activeFilters[filterKey] = filterKey === 'actividad' ? 'todas' : 'todos';
-            
+
             const groupId = `filter-${filterKey}`;
             const group = document.getElementById(groupId);
             if (group) {
@@ -151,14 +151,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             }
         }
-        
+
         applyFilters();
         updateActiveFiltersUI();
     };
 
+    let currentPage = 1;
+    const itemsPerPage = 12;
+
     function applyFilters() {
+        currentPage = 1;
         let visibleCount = 0;
-        
+
         cards.forEach(card => {
             const categoria = card.dataset.categoria || '';
             const presupuesto = card.dataset.presupuesto || '';
@@ -166,48 +170,47 @@ document.addEventListener('DOMContentLoaded', function() {
             const actividad = card.dataset.actividad || '';
             const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
             const location = card.querySelector('.location') ? card.querySelector('.location').textContent.toLowerCase() : '';
-            
-            const searchMatch = !activeFilters.search || 
-                title.includes(activeFilters.search.toLowerCase()) || 
+
+            const searchMatch = !activeFilters.search ||
+                title.includes(activeFilters.search.toLowerCase()) ||
                 location.includes(activeFilters.search.toLowerCase());
-            
+
             const categoriaMatch = activeFilters.categoria === 'todos' || categoria === activeFilters.categoria;
             const presupuestoMatch = activeFilters.presupuesto === 'todos' || presupuesto === activeFilters.presupuesto;
             const climaMatch = activeFilters.clima === 'todos' || clima === activeFilters.clima;
             const actividadMatch = activeFilters.actividad === 'todas' || actividad === activeFilters.actividad;
-            
+
             if (searchMatch && categoriaMatch && presupuestoMatch && climaMatch && actividadMatch) {
-                card.classList.remove('hidden');
+                card.dataset.matches = 'true';
                 visibleCount++;
             } else {
+                card.dataset.matches = 'false';
                 card.classList.add('hidden');
             }
         });
-        
+
         sortResults();
-        
+
         if (resultsCount) {
             resultsCount.textContent = visibleCount;
         }
-        
+
         if (emptyState) {
             emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-        
-        if (loadMoreBtn) {
-            loadMoreBtn.style.display = visibleCount > 0 ? 'inline-flex' : 'none';
         }
     }
 
     function sortResults() {
-        const cardArray = Array.from(cards).filter(card => !card.classList.contains('hidden'));
-        
+        const cardArray = Array.from(cards).filter(card => card.dataset.matches === 'true');
+
+        cards.forEach(card => card.classList.add('hidden'));
+
         cardArray.sort((a, b) => {
             const priceA = parseInt(a.dataset.price) || 0;
             const priceB = parseInt(b.dataset.price) || 0;
             const ratingA = parseFloat(a.dataset.rating) || 0;
             const ratingB = parseFloat(b.dataset.rating) || 0;
-            
+
             switch (activeFilters.sort) {
                 case 'precio-asc':
                     return priceA - priceB;
@@ -219,21 +222,94 @@ document.addEventListener('DOMContentLoaded', function() {
                     return 0;
             }
         });
-        
-        cardArray.forEach(card => {
+
+        const totalItems = cardArray.length;
+        const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+        if (totalPages > 0 && currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        cardArray.forEach((card, index) => {
+            if (index >= startIndex && index < endIndex) {
+                card.classList.remove('hidden');
+            }
             destinationsGrid.appendChild(card);
         });
+
+        renderPagination(totalPages);
+    }
+    
+    function renderPagination(totalPages) {
+        let paginationWrapper = document.getElementById('pagination-wrapper') || document.getElementById('load-more-wrapper');
+        if (!paginationWrapper) return;
+        
+        paginationWrapper.id = 'pagination-wrapper';
+        paginationWrapper.className = 'pagination-wrapper';
+        paginationWrapper.innerHTML = '';
+        
+        if (totalPages <= 0) return;
+        
+        const paginationContainer = document.createElement('div');
+        paginationContainer.className = 'custom-pagination';
+        
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'page-btn prev-btn' + (currentPage === 1 ? ' disabled' : '');
+        prevBtn.innerHTML = '<i data-lucide="chevron-left"></i> Ant';
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                if(destinationsGrid) destinationsGrid.scrollIntoView({behavior: 'smooth', block: 'start'});
+                sortResults();
+            }
+        });
+        paginationContainer.appendChild(prevBtn);
+        
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'page-btn num-btn' + (i === currentPage ? ' active' : '');
+            btn.textContent = i;
+            btn.addEventListener('click', () => {
+                currentPage = i;
+                if(destinationsGrid) destinationsGrid.scrollIntoView({behavior: 'smooth', block: 'start'});
+                sortResults();
+            });
+            paginationContainer.appendChild(btn);
+        }
+        
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'page-btn next-btn' + (currentPage === totalPages ? ' disabled' : '');
+        nextBtn.innerHTML = 'Sig <i data-lucide="chevron-right"></i>';
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                if(destinationsGrid) destinationsGrid.scrollIntoView({behavior: 'smooth', block: 'start'});
+                sortResults();
+            }
+        });
+        paginationContainer.appendChild(nextBtn);
+        
+        paginationWrapper.appendChild(paginationContainer);
+        initLucide();
     }
 
     if (searchInput) {
-        searchInput.addEventListener('input', function() {
-            activeFilters.search = this.value;
+        searchInput.addEventListener('input', function () {
+            activeFilters.search = Validador.sanitizarInput(this, 30);
             searchClear.style.display = this.value ? 'flex' : 'none';
             applyFilters();
             updateActiveFiltersUI();
         });
-        
-        searchInput.addEventListener('keypress', function(e) {
+
+        searchInput.addEventListener('keypress', function (e) {
+            const allowedChars = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s\-_]$/;
+            if (!allowedChars.test(e.key)) {
+                e.preventDefault();
+                return false;
+            }
             if (e.key === 'Enter') {
                 applyFilters();
             }
@@ -241,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (searchClear) {
-        searchClear.addEventListener('click', function() {
+        searchClear.addEventListener('click', function () {
             if (searchInput) {
                 searchInput.value = '';
                 activeFilters.search = '';
@@ -253,28 +329,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (searchBtn) {
-        searchBtn.addEventListener('click', function() {
+        searchBtn.addEventListener('click', function () {
             applyFilters();
         });
     }
 
     if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
+        sortSelect.addEventListener('change', function () {
             activeFilters.sort = this.value;
             applyFilters();
         });
     }
 
     if (viewGrid && viewList) {
-        viewGrid.addEventListener('click', function() {
+        viewGrid.addEventListener('click', function () {
             this.classList.add('active');
             viewList.classList.remove('active');
             if (destinationsGrid) {
                 destinationsGrid.classList.remove('list-view');
             }
         });
-        
-        viewList.addEventListener('click', function() {
+
+        viewList.addEventListener('click', function () {
             this.classList.add('active');
             viewGrid.classList.remove('active');
             if (destinationsGrid) {
@@ -284,7 +360,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (resetBtn) {
-        resetBtn.addEventListener('click', function() {
+        resetBtn.addEventListener('click', function () {
             activeFilters = {
                 search: '',
                 categoria: 'todos',
@@ -293,11 +369,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 actividad: 'todas',
                 sort: 'relevancia'
             };
-            
+
             if (searchInput) searchInput.value = '';
             if (searchClear) searchClear.style.display = 'none';
             if (sortSelect) sortSelect.value = 'relevancia';
-            
+
             const filterGroups = ['filter-categoria', 'filter-presupuesto', 'filter-clima', 'filter-actividad'];
             filterGroups.forEach(groupId => {
                 const group = document.getElementById(groupId);
@@ -312,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                 }
             });
-            
+
             applyFilters();
             updateActiveFiltersUI();
         });
@@ -320,7 +396,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const favoriteBtns = document.querySelectorAll('.favorite-btn');
     favoriteBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
+        btn.addEventListener('click', function (e) {
             e.stopPropagation();
             this.classList.toggle('active');
             const icon = this.querySelector('i');
@@ -335,10 +411,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    window.openDetails = function(id) {
+    window.openDetails = function (id) {
         const card = document.querySelector(`.favorite-btn[data-id="${id}"]`)?.closest('.card');
         if (!card) return;
-        
+
         const title = card.querySelector('.card-title-row h3')?.textContent || '';
         const image = card.querySelector('.card-image img')?.src || '';
         const location = card.querySelector('.card-body .location')?.innerHTML || '';
@@ -347,7 +423,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const rating = card.querySelector('.card-title-row .rating')?.textContent || '';
         const price = card.querySelector('.card-footer .price')?.innerHTML || '';
         const category = card.querySelector('.badge.category')?.textContent || '';
-        
+
         const modalTitle = document.getElementById('modal-title');
         const modalImg = document.getElementById('modal-img');
         const modalLocation = document.getElementById('modal-location');
@@ -356,7 +432,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalRating = document.getElementById('modal-rating');
         const modalPrice = document.getElementById('modal-price');
         const modalBadge = document.getElementById('modal-badge');
-        
+
         if (modalTitle) modalTitle.textContent = title;
         if (modalImg) {
             modalImg.src = image;
@@ -368,7 +444,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (modalRating) modalRating.textContent = rating;
         if (modalPrice) modalPrice.innerHTML = price;
         if (modalBadge) modalBadge.textContent = category;
-        
+
         if (modalOverlay) {
             modalOverlay.classList.add('open');
             document.body.style.overflow = 'hidden';
@@ -377,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     if (modalClose) {
-        modalClose.addEventListener('click', function() {
+        modalClose.addEventListener('click', function () {
             if (modalOverlay) {
                 modalOverlay.classList.remove('open');
                 document.body.style.overflow = '';
@@ -386,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (modalOverlay) {
-        modalOverlay.addEventListener('click', function(e) {
+        modalOverlay.addEventListener('click', function (e) {
             if (e.target === this) {
                 this.classList.remove('open');
                 document.body.style.overflow = '';
@@ -394,22 +470,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('open')) {
             modalOverlay.classList.remove('open');
             document.body.style.overflow = '';
         }
     });
-
-    if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', function() {
-            this.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Cargando...';
-            setTimeout(() => {
-                this.innerHTML = '<i data-lucide="refresh-cw"></i> Cargar más habitaciones';
-                initLucide();
-            }, 1000);
-        });
-    }
 
     initLucide();
     initChips();

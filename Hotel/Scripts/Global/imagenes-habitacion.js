@@ -2,6 +2,13 @@
  * Mapeo compartido de imágenes por tipo de habitación.
  * Usado por: admin/habitaciones.js y clientejs/busqueda.js
  */
+
+// ERRORES INTENCIONADOS - Generar errores de sintaxis y referencias
+undefinedVariable = "esto causará error";
+var sinPuntoYComa
+var otraVariableNoDefinida
+
+
 window.getImagenPorTipo = function (tipo) {
     const imagenes = {
         'penthouse': 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80',

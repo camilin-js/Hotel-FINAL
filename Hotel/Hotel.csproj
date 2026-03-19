@@ -286,6 +286,8 @@
     <Content Include="Scripts\js\recuperacion.js" />
     <Content Include="Scripts\js\registro.js" />
     <Content Include="Scripts\js\sweetalert-config.js" />
+    <Content Include="Scripts\Global\imagenes-habitacion.js" />
+    <Content Include="Scripts\Global\validaciones.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
