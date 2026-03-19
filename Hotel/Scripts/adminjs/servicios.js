@@ -2,14 +2,60 @@
 let allServices = [];
 let serviceIdToDelete = null;
 
+// --- FUNCIONES DE APERTURA/CIERRE (DEBEN SER GLOBALES) ---
+
+window.openModal = function () {
+    const modal = document.getElementById('modal-service');
+    if (modal) modal.classList.add('active');
+};
+
+window.closeModal = function () {
+    const modal = document.getElementById('modal-service');
+    if (modal) modal.classList.remove('active');
+};
+
+window.openEditModal = function (id) {
+    const service = allServices.find(s => (s.idServicio || s.id) == id);
+    if (service) {
+        document.getElementById('modal-title').textContent = "Editar Servicio";
+        document.getElementById('service-id').value = service.idServicio || service.id;
+        document.getElementById('service-name').value = service.nombre;
+        document.getElementById('service-type').value = service.tipo;
+        document.getElementById('service-cost').value = service.coste;
+        document.getElementById('service-description').value = service.descripcion || '';
+        window.openModal();
+    }
+};
+
+window.deleteService = function (id) {
+    serviceIdToDelete = id;
+    const modalDelete = document.getElementById('delete-confirm-modal');
+    if (modalDelete) modalDelete.classList.add('active');
+};
+
+window.closeDeleteModal = function () {
+    serviceIdToDelete = null;
+    const modalDelete = document.getElementById('delete-confirm-modal');
+    if (modalDelete) modalDelete.classList.remove('active');
+};
+
+// --- LÓGICA PRINCIPAL AL CARGAR EL DOM ---
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Referencias al DOM
+    const dateElement = document.getElementById('current-date');
     const tbody = document.getElementById('services-body');
     const searchInput = document.getElementById('service-search');
     const btnNewService = document.getElementById('btn-new-service');
     const formService = document.getElementById('form-service-data');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
 
-    // 1. Obtener datos de la Base de Datos
+    // 0. Inicializar Fecha
+    if (dateElement) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
+    }
+
+    // 1. Obtener datos
     const fetchServices = async () => {
         try {
             const response = await fetch('/Servicios/GetServiciosData');
@@ -19,165 +65,268 @@ document.addEventListener('DOMContentLoaded', () => {
                 allServices = result.data;
                 renderTable(allServices);
 
-                document.getElementById('stat-total-servicios').textContent = result.stats.TotalServicios;
-                document.getElementById('stat-categorias').textContent = result.stats.CategoriasUnicas;
-                document.getElementById('stat-costo-promedio').textContent = `$ ${result.stats.CostoPromedio.toFixed(2)}`;
+                if (document.getElementById('stat-total-servicios'))
+                    document.getElementById('stat-total-servicios').textContent = result.stats.TotalServicios;
+                if (document.getElementById('stat-categorias'))
+                    document.getElementById('stat-categorias').textContent = result.stats.CategoriasUnicas;
+                if (document.getElementById('stat-costo-promedio'))
+                    document.getElementById('stat-costo-promedio').textContent = `$ ${result.stats.CostoPromedio.toFixed(2)}`;
             } else {
-                throw new Error(result.message);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'Error al cargar los datos',
+                    confirmButtonColor: '#ef4444',
+                    confirmButtonText: 'Aceptar',
+                    allowOutsideClick: false
+                });
             }
         } catch (error) {
-            console.error("Error:", error);
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">${error.message}</td></tr>`;
+            console.error("Error al cargar servicios:", error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor',
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Aceptar',
+                allowOutsideClick: false
+            });
         }
     };
 
-    // 2. Renderizado de la tabla
+    // 2. Renderizar Tabla
     const renderTable = (data) => {
+        if (!tbody) return;
         if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; opacity:0.6;">No se encontraron servicios registrados.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:40px; opacity:0.6;">No se encontraron servicios.</td></tr>`;
             return;
         }
 
-        tbody.innerHTML = data.map(item => `
+        tbody.innerHTML = data.map(item => {
+            const id = item.idServicio || item.id;
+            const tipoClase = (item.tipo || 'otros').toLowerCase().replace(/\s+/g, '-');
+            return `
             <tr>
-                <td style="color: var(--color-text-muted); font-size: 0.85rem;">#${item.idServicio || item.id}</td>
-                <td><strong style="color: var(--color-text-main);">${item.nombre}</strong></td>
-                <td><span class="badge-cat ${item.tipo.toLowerCase()}">${item.tipo}</span></td>
-                <td class="text-truncate" title="${item.descripcion}">${item.descripcion}</td>
-                <td class="text-price">$ ${parseFloat(item.coste).toFixed(2)}</td>
+                <td style="color: var(--color-text-muted); font-size: 0.85rem;">#${id}</td>
+                <td><strong style="color: var(--color-text-main);">${item.nombre || ''}</strong></td>
+                <td><span class="badge-cat ${tipoClase}">${item.tipo || 'Sin categoría'}</span></td>
+                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${item.descripcion || ''}">${item.descripcion || 'Sin descripción'}</td>
+                <td class="text-price">$ ${parseFloat(item.coste || 0).toFixed(2)}</td>
                 <td>
-                    <div class="action-icons" style="justify-content: center;">
-                        <i class="far fa-edit btn-edit" onclick="openEditModal(${item.idServicio || item.id})" title="Editar"></i>
-                        <i class="far fa-trash-alt btn-delete" onclick="deleteService(${item.idServicio || item.id})" title="Eliminar"></i>
+                    <div class="action-icons" style="justify-content: center; display: flex; gap: 8px;">
+                        <i class="far fa-edit btn-edit" style="cursor:pointer;" onclick="openEditModal(${id})" title="Editar"></i>
+                        <i class="far fa-trash-alt btn-delete" style="cursor:pointer;" onclick="deleteService(${id})" title="Eliminar"></i>
                     </div>
                 </td>
-            </tr>
-        `).join('');
+            </tr>`;
+        }).join('');
     };
 
-    // 3. Filtro de búsqueda
-    searchInput.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase();
-        const filtered = allServices.filter(s =>
-            s.nombre.toLowerCase().includes(term) ||
-            s.tipo.toLowerCase().includes(term)
-        );
-        renderTable(filtered);
-    });
+    // 3. Buscador
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allServices.filter(s =>
+                (s.nombre || '').toLowerCase().includes(term) ||
+                (s.tipo || '').toLowerCase().includes(term)
+            );
+            renderTable(filtered);
+        });
+    }
 
-    // 4. Lógica de Modal (Nuevo Registro)
+    // 4. Botón Nuevo Servicio
     if (btnNewService) {
         btnNewService.addEventListener('click', () => {
             document.getElementById('modal-title').textContent = "Registrar Nuevo Servicio";
             formService.reset();
             document.getElementById('service-id').value = "";
-            openModal();
+            document.getElementById('service-name').value = "";
+            document.getElementById('service-type').value = "";
+            document.getElementById('service-cost').value = "";
+            document.getElementById('service-description').value = "";
+            window.openModal();
         });
     }
 
-    // 5. Envío de Formulario (Crear/Actualizar)
-    formService.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    // 5. Formulario Guardar/Actualizar
+    if (formService) {
+        formService.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = formService.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Deshabilitar botón para evitar doble clic
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
 
-        // ✅ Validación de costo negativo
-        const coste = parseFloat(document.getElementById('service-cost').value);
-        if (coste < 0) {
-            Swal.fire('Error', 'El costo del servicio no puede ser negativo.', 'error');
-            return;
-        }
+            const coste = parseFloat(document.getElementById('service-cost').value);
+            if (coste < 0 || isNaN(coste)) {
+                Swal.fire('Error', 'El costo debe ser un número válido y no puede ser negativo.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                return;
+            }
 
-        const serviceData = {
-            id_servicio: document.getElementById('service-id').value,
-            nombre_servicio: document.getElementById('service-name').value,
-            tipo_servicio: document.getElementById('service-type').value,
-            coste_servicio: document.getElementById('service-cost').value,
-            descripcion_servicio: document.getElementById('service-description').value
-        };
+            const nombre = document.getElementById('service-name').value.trim();
+            const tipo = document.getElementById('service-type').value;
+            
+            if (!nombre) {
+                Swal.fire('Error', 'El nombre del servicio es obligatorio.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                return;
+            }
+            
+            if (!tipo) {
+                Swal.fire('Error', 'Debe seleccionar una categoría.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                return;
+            }
 
-        try {
-            const url = serviceData.id_servicio ? '/Servicios/ActualizarServicio' : '/Servicios/CrearServicio';
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(serviceData)
+            const serviceData = {
+                id_servicio: document.getElementById('service-id').value || null,
+                nombre_servicio: nombre,
+                tipo_servicio: tipo,
+                coste_servicio: coste,
+                descripcion_servicio: document.getElementById('service-description').value.trim()
+            };
+
+            try {
+                const isEdit = serviceData.id_servicio && serviceData.id_servicio !== '';
+                const url = isEdit ? '/Servicios/ActualizarServicio' : '/Servicios/CrearServicio';
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(serviceData)
+                });
+                
+                const result = await response.json();
+                
+                // Cerrar modal del formulario primero
+                window.closeModal();
+                
+                if (result.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Éxito!',
+                        text: result.message || (isEdit ? 'Servicio actualizado correctamente' : 'Servicio creado exitosamente'),
+                        confirmButtonColor: '#10b981',
+                        confirmButtonText: 'Aceptar',
+                        allowOutsideClick: false
+                    }).then(() => {
+                        fetchServices();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: result.message || 'No se pudo completar la operación',
+                        confirmButtonColor: '#ef4444',
+                        confirmButtonText: 'Aceptar',
+                        allowOutsideClick: false
+                    });
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                window.closeModal();
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error de conexión',
+                    text: 'No se pudo conectar con el servidor. Intente nuevamente.',
+                    confirmButtonColor: '#ef4444',
+                    confirmButtonText: 'Aceptar',
+                    allowOutsideClick: false
+                });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+    }
+
+    // 6. Confirmar Eliminación
+    if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!serviceIdToDelete) return;
+
+            const btn = confirmDeleteBtn;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+                const response = await fetch(`/Servicios/EliminarServicio/${serviceIdToDelete}`, { 
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                
+                // Siempre cerrar el modal de confirmación primero
+                window.closeDeleteModal();
+                
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Eliminado!',
+                        text: data.message || 'Servicio eliminado correctamente',
+                        confirmButtonColor: '#10b981',
+                        confirmButtonText: 'Aceptar',
+                        allowOutsideClick: false
+                    }).then(() => {
+                        fetchServices();
+                    });
+                } else {
+                    // Verificar si es un error de servicio enlazado
+                    const esErrorEnlazado = data.message && data.message.includes('asociado');
+                    
+                    Swal.fire({
+                        icon: esErrorEnlazado ? 'warning' : 'error',
+                        title: esErrorEnlazado ? 'Servicio enlazado' : 'Error',
+                        text: data.message || 'No se pudo eliminar el servicio',
+                        confirmButtonColor: esErrorEnlazado ? '#f59e0b' : '#ef4444',
+                        confirmButtonText: 'Entendido',
+                        allowOutsideClick: false
+                    });
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                window.closeDeleteModal();
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error de conexión',
+                    text: 'No se pudo conectar con el servidor. Intente nuevamente.',
+                    confirmButtonColor: '#ef4444',
+                    confirmButtonText: 'Entendido',
+                    allowOutsideClick: false
+                });
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        });
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    });
+
+    // Cerrar modal con Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                modal.classList.remove('active');
             });
-
-            const result = await response.json();
-
-            if (result.success) {
-                Swal.fire({ title: '¡Éxito!', text: result.message, icon: 'success', confirmButtonColor: 'var(--color-primary)' })
-                    .then(() => { closeModal(); location.reload(); });
-            } else {
-                Swal.fire('Error', result.message, 'error');
-            }
-        } catch (error) {
-            Swal.fire('Error', 'No se pudo procesar la solicitud', 'error');
         }
     });
 
-    // 6. Confirmar eliminación desde el modal personalizado
-    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
-        if (!serviceIdToDelete) return;
-
-        try {
-            const response = await fetch(`/Servicios/EliminarServicio/${serviceIdToDelete}`, { method: 'POST' });
-            const data = await response.json();
-
-            closeDeleteModal();
-
-            if (data.success) {
-                Swal.fire('Eliminado', 'El servicio ha sido removido.', 'success')
-                    .then(() => location.reload());
-            } else {
-                throw new Error(data.message);
-            }
-        } catch (error) {
-            closeDeleteModal();
-            Swal.fire('Error', 'No se pudo eliminar el servicio.', 'error');
-        }
-    });
-
-    // Sidebar logic
-    const toggleBtn = document.getElementById('toggleBtn');
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-            document.getElementById('sidebar').classList.toggle('collapsed');
-        });
-    }
-
+    // Inicializar datos
     fetchServices();
 });
-
-/* --- FUNCIONES GLOBALES (ACCIONES) --- */
-
-function openModal() {
-    document.getElementById('modal-service').classList.add('active');
-}
-
-window.closeModal = () => {
-    document.getElementById('modal-service').classList.remove('active');
-};
-
-window.openEditModal = (id) => {
-    const service = allServices.find(s => (s.idServicio || s.id) == id);
-    if (service) {
-        document.getElementById('modal-title').textContent = "Editar Servicio";
-        document.getElementById('service-id').value = service.idServicio || service.id;
-        document.getElementById('service-name').value = service.nombre;
-        document.getElementById('service-type').value = service.tipo;
-        document.getElementById('service-cost').value = service.coste;
-        document.getElementById('service-description').value = service.descripcion;
-        openModal();
-    }
-};
-
-// Eliminación con Modal Personalizado (reemplaza Swal.fire de confirmación)
-window.deleteService = (id) => {
-    serviceIdToDelete = id;
-    document.getElementById('delete-confirm-modal').classList.add('active');
-};
-
-window.closeDeleteModal = () => {
-    serviceIdToDelete = null;
-    document.getElementById('delete-confirm-modal').classList.remove('active');
-};
