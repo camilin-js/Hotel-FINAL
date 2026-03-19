@@ -95,20 +95,42 @@
 
                 <!-- Perfil -->
                 <div class="nav-icon-wrapper" id="btn-perfil">
+                    @{
+                        int _idUsuario = Hotel.Helpers.SesionUsuario.ObtenerId(Session);
+                        string _userNombre = "Usuario";
+                        string _userCorreo = "";
+                        string _iniciales = "U";
+                        if (_idUsuario > 0)
+                        {
+                            using (var _db = new Hotel.HOTEL0Entities())
+                            {
+                                var _u = _db.Usuario.Find(_idUsuario);
+                                if (_u != null)
+                                {
+                                    _userNombre = (_u.nombre_usuario + " " + _u.apellido_usuario).Trim();
+                                    _userCorreo = _u.correo_usuario;
+                                    var _parts = _userNombre.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                                    if (_parts.Length > 0)
+                                    {
+                                        _iniciales = string.Join("", _parts.Take(2).Select(s => s[0]));
+                                    }
+                                }
+                            }
+                        }
+                    }
                     <button class="icon-btn avatar-btn" aria-label="Perfil">
-                        <span class="avatar-initials">MG</span>
+                        <span class="avatar-initials">@_iniciales</span>
                     </button>
                     <div class="dropdown perfil-dropdown" id="perfil-dropdown">
                         <div class="perfil-header">
-                            <div class="avatar-lg">MG</div>
+                            <div class="avatar-lg">@_iniciales</div>
                             <div>
-                                <p class="perfil-name">María García</p>
-                                <p class="perfil-email">maria.garcia@email.com</p>
+                                <p class="perfil-name">@_userNombre</p>
+                                <p class="perfil-email">@_userCorreo</p>
                             </div>
                         </div>
                         <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
-                        <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                        <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+
                         <hr class="dropdown-divider">
                         <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                             <i data-lucide="log-out"></i> Cerrar Sesión
@@ -179,20 +201,7 @@
                     </div>
                 </section>
 
-                <!-- Servicios incluidos -->
-                <section class="dest-section" id="section-servicios">
-                    <h2 class="dest-section-title">Amenidades y Comodidades</h2>
-                    <div class="services-grid" id="services-grid">
-                        <div class="service-item"><i data-lucide="wifi"></i> WiFi Premium 1Gbps</div>
-                        <div class="service-item"><i data-lucide="tv"></i> Smart TV 75&quot; 4K</div>
-                        <div class="service-item"><i data-lucide="coffee"></i> Nespresso de cortes&iacute;a</div>
-                        <div class="service-item"><i data-lucide="thermometer"></i> Aire Acond. Inteligente</div>
-                        <div class="service-item"><i data-lucide="bath"></i> Ba&ntilde;era de hidromasaje</div>
-                        <div class="service-item"><i data-lucide="shirt"></i> Servicio de lavander&iacute;a</div>
-                        <div class="service-item"><i data-lucide="utensils"></i> Minibar premium</div>
-                        <div class="service-item"><i data-lucide="shield-check"></i> Caja fuerte digital</div>
-                    </div>
-                </section>
+
 
                 <!-- Servicios Extra (Checkboxes) -->
                 <section class="dest-section" id="section-servicios-extra">

@@ -693,42 +693,7 @@
                 </button>
             </div>
 
-            <!-- Notificaciones -->
-            <div class="nav-icon-wrapper" id="btn-notificaciones">
-                <button class="icon-btn notification" aria-label="Notificaciones">
-                    <i data-lucide="bell"></i>
-                    <span class="dot"></span>
-                </button>
-                <div class="dropdown notif-dropdown" id="notif-dropdown">
-                    <p class="dropdown-title">Notificaciones</p>
-                    @{
-                        var notificaciones = ViewBag.Notificaciones as List<dynamic>;
-                    }
-                    @if (notificaciones != null && notificaciones.Count > 0)
-                    {
-                        foreach (var notif in notificaciones)
-                        {
-                            <div class="notif-item unread">
-                                <i data-lucide="@(notif.tipo == "confirmada" ? "check-circle" : notif.tipo == "pendiente" ? "clock" : "info")"></i>
-                                <div>
-                                    <p>@notif.titulo</p>
-                                    <span>@notif.fecha.ToString("dd MMM")</span>
-                                </div>
-                            </div>
-                        }
-                    }
-                    else
-                    {
-                        <div class="notif-item">
-                            <i data-lucide="bell"></i>
-                            <div>
-                                <p>No tienes notificaciones</p>
-                            </div>
-                        </div>
-                    }
-                    <a href="#" class="dropdown-footer">Ver todas</a>
-                </div>
-            </div>
+
 
             <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
@@ -744,8 +709,7 @@
                         </div>
                     </div>
                     <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+
                     <hr class="dropdown-divider">
                     <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión
