@@ -57,6 +57,12 @@ namespace Hotel.Controllers
             return RedirectToAction("MisReservas", "Reservas");
         }
 
+        // Mi Perfil - Redirigir a PerfilController
+        public ActionResult Perfil()
+        {
+            return RedirectToAction("Index", "Perfil");
+        }
+
         // Chatbot IA
         public ActionResult Chatbot()
         {

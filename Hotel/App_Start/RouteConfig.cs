@@ -97,6 +97,13 @@ namespace Hotel
                 defaults: new { controller = "Admin", action = "Dashboard" }
             );
 
+            // Ruta para PerfilController
+            routes.MapRoute(
+                name: "ClientePerfil",
+                url: "cliente/perfil",
+                defaults: new { controller = "Cliente", action = "Perfil" }
+            );
+
             // Ruta por defecto
             routes.MapRoute(
                 name: "Default",

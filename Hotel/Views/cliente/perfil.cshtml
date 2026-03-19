@@ -1,18 +1,19 @@
 @{
+    Layout = null; // Prevent accidental layout nesting
     ViewBag.Title = "Mi Perfil";
 
-    string nombre = ViewBag.NombreUsuario ?? "";
-    string apellido = ViewBag.ApellidoUsuario ?? "";
-    string tipoId = ViewBag.TipoIdUsuario ?? "";
-    string numeroId = ViewBag.NumeroIdUsuario ?? "";
-    string telefono = ViewBag.TelefonoUsuario ?? "";
-    string correo = ViewBag.CorreoUsuario ?? "";
+    string nombre = ViewBag.NombreUsuario as string ?? "";
+    string apellido = ViewBag.ApellidoUsuario as string ?? "";
+    string tipoId = ViewBag.TipoIdUsuario as string ?? "";
+    string numeroId = ViewBag.NumeroIdUsuario as string ?? "";
+    string telefono = ViewBag.TelefonoUsuario as string ?? "";
+    string correo = ViewBag.CorreoUsuario as string ?? "";
 
     // Generar iniciales
     string iniciales = "";
-    if (!string.IsNullOrEmpty(nombre)) iniciales += nombre[0];
-    if (!string.IsNullOrEmpty(apellido)) iniciales += apellido[0];
-    if (string.IsNullOrEmpty(iniciales)) iniciales = "U";
+    if (!string.IsNullOrEmpty(nombre)) { iniciales += nombre[0]; }
+    if (!string.IsNullOrEmpty(apellido)) { iniciales += apellido[0]; }
+    if (string.IsNullOrEmpty(iniciales)) { iniciales = "U"; }
 }
 
 <!DOCTYPE html>
@@ -75,8 +76,7 @@
                         </div>
                     </div>
                     <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="heart"></i> Favoritos</a>
-                    <a href="#" class="dropdown-item"><i data-lucide="settings"></i> Configuración</a>
+
                     <hr class="dropdown-divider">
                     <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión

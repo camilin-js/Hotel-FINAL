@@ -11,30 +11,38 @@ namespace Hotel.Controllers
     {
         public ActionResult Index()
         {
-            int idUsuario = SesionUsuario.ObtenerId(Session);
-
-            if (idUsuario == 0)
+            try
             {
-                return RedirectToAction("Login", "Home");
-            }
+                int idUsuario = SesionUsuario.ObtenerId(Session);
 
-            using (var db = new HOTEL0Entities())
-            {
-                var usuario = db.Usuario.Find(idUsuario);
-                if (usuario == null)
+                if (idUsuario == 0)
                 {
                     return RedirectToAction("Login", "Home");
                 }
 
-                ViewBag.NombreUsuario = usuario.nombre_usuario;
-                ViewBag.ApellidoUsuario = usuario.apellido_usuario;
-                ViewBag.TipoIdUsuario = usuario.tipo_id_usuario;
-                ViewBag.NumeroIdUsuario = usuario.numero_id_usuario;
-                ViewBag.TelefonoUsuario = usuario.telefono_usuario;
-                ViewBag.CorreoUsuario = usuario.correo_usuario;
-            }
+                using (var db = new HOTEL0Entities())
+                {
+                    var usuario = db.Usuario.Find(idUsuario);
+                    if (usuario == null)
+                    {
+                        return RedirectToAction("Login", "Home");
+                    }
 
-            return View("~/Views/cliente/perfil.cshtml");
+                    ViewBag.NombreUsuario = usuario.nombre_usuario;
+                    ViewBag.ApellidoUsuario = usuario.apellido_usuario;
+                    ViewBag.TipoIdUsuario = usuario.tipo_id_usuario;
+                    ViewBag.NumeroIdUsuario = usuario.numero_id_usuario;
+                    ViewBag.TelefonoUsuario = usuario.telefono_usuario;
+                    ViewBag.CorreoUsuario = usuario.correo_usuario;
+                }
+
+                return View("~/Views/cliente/perfil.cshtml");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Error en PerfilController: " + ex.Message);
+                return Content("Error: " + ex.Message);
+            }
         }
 
         [HttpPost]
