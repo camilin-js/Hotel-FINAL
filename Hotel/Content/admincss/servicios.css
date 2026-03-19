@@ -30,93 +30,44 @@ body {
     color: var(--color-text-main);
 }
 
-.container-fluid {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-    padding: 0 !important;
+/* LAYOUT - Usar sidebar-collapse.css para sidebar/main-content */
+
+/* ─────────────────────────────────────────────────────────
+   MENU - Estilos específicos del sidebar de Servicios
+   ───────────────────────────────────────────────────────── */
+.menu ul {
+    list-style: none;
 }
 
-/* SIDEBAR */
-.sidebar {
-    width: 250px;
-    min-width: 250px;
-    flex-shrink: 0;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-    .sidebar.collapsed ~ .main-content {
-        margin-left: 0;
-    }
-
-.logo-section {
-    padding: 25px;
+.menu a {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
+    padding: 14px 25px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
-.logo-icon {
-    background: rgba(255,255,255,0.2);
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
+.menu a:hover {
+    background: rgba(255,255,255,0.05);
+    color: white;
 }
 
-.logo-text h2 {
-    font-size: 18px;
-    font-weight: 700;
+.menu a.active {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-left: 4px solid var(--color-accent);
 }
 
-.logo-text p {
-    font-size: 11px;
-    opacity: 0.7;
+/* ─────────────────────────────────────────────────────────
+   CONTENT - Estilos específicos de Servicios
+   ───────────────────────────────────────────────────────── */
+.content {
+    padding: 30px;
+    overflow-y: auto;
 }
-
-.menu {
-    flex: 1;
-    margin-top: 20px;
-}
-
-    .menu ul {
-        list-style: none;
-    }
-
-    .menu a {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        padding: 14px 25px;
-        color: rgba(255,255,255,0.7);
-        text-decoration: none;
-        font-size: 14px;
-        transition: 0.3s;
-    }
-
-        .menu a:hover {
-            background: rgba(255,255,255,0.05);
-            color: white;
-        }
-
-        .menu a.active {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border-left: 4px solid var(--color-accent);
-        }
-
-.sidebar-user {
-    padding: 20px;
-    background: rgba(0,0,0,0.2);
-}
-
-.user-info-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     margin-bottom: 15px;
 }
 
@@ -148,53 +99,6 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-/* MAIN CONTENT */
-.main-content {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-.top-navbar {
-    padding: 15px 30px;
-    background: white;
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.navbar-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.menu-toggle {
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--color-text-muted);
-}
-
-.page-title {
-    font-size: 18px;
-    color: var(--color-text-main);
-}
-
-.date {
-    font-size: 12px;
-    color: var(--color-text-muted);
-}
-
-.navbar-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
 }
 
 .search-container {

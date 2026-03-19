@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HotelApp - Gestión de Servicios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="~/Content/css/design-system.css">
-    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-collapse.css">
     <link rel="stylesheet" href="~/Content/admincss/servicios.css">
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
@@ -52,25 +55,19 @@
         </aside>
 
         <main class="main-content">
-            <header class="top-navbar" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;">
+            <div class="top-navbar">
                 <div class="navbar-left">
-                    <button class="hamburger-btn" id="toggleBtn"><i class="fas fa-bars"></i></button>
+                    <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <span class="page-title">Gestión de Servicios</span>
+                    <span class="date" id="current-date"></span>
                 </div>
-
-                <div class="navbar-center" style="text-align: center;">
-                    <div class="breadcrumb">
-                        <h1 class="page-title" style="margin: 0; font-size: 1.25rem; font-weight: 700;">Gestión de Servicios</h1>
-                        <p class="date" id="current-date" style="margin: 0; font-size: 0.85rem; opacity: 0.7;">--</p>
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <i class="fas fa-bell"></i>
+                        <div class="avatar">A</div>
                     </div>
                 </div>
-
-                <div class="navbar-right" style="display: flex; justify-content: flex-end;">
-                    <div class="icon-actions">
-                        <i class="far fa-bell" style="margin-right: 15px; cursor: pointer;"></i>
-                        <div class="avatar-small">A</div>
-                    </div>
-                </div>
-            </header>
+            </div>
 
             <section class="content">
                 <div class="stats-row">
@@ -128,7 +125,7 @@
         </main>
     </div>
 
-    <script src="~/Scripts/js/sweetalert-config.js"></script>
+    <script src="~/Scripts/adminjs/sidebar-collapse.js"></script>
     <script src="~/Scripts/adminjs/servicios.js"></script>
 </body>
 </html>

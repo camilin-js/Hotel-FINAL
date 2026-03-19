@@ -1,12 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Datos de la tabla según la imagen
+    // Actualizar fecha
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
+    }
+
+    // Datos de la tabla seg
     const reservas = [
         { id: 'RES-001', cliente: 'Maria Garcia', destino: 'Isla del Rosario', servicio: 'Tour + Hotel', fecha: '14/3/2026', personas: 2, monto: '$560', estado: 'confirmada' },
         { id: 'RES-002', cliente: 'Carlos Martinez', destino: 'Sierra Nevada', servicio: 'Trekking Guiado', fecha: '21/3/2026', personas: 4, monto: '$2.160', estado: 'pendiente' },
-        { id: 'RES-003', cliente: 'Ana López', destino: 'Cartagena Colonial', servicio: 'City Tour', fecha: '4/3/2026', personas: 1, monto: '$180', estado: 'confirmada' },
-        { id: 'RES-004', cliente: 'Jorge Pérez', destino: 'Cascada Tequendama', servicio: 'Excursión', fecha: '27/2/2026', personas: 3, monto: '$285', estado: 'cancelada' },
+        { id: 'RES-003', cliente: 'Ana Lï¿½pez', destino: 'Cartagena Colonial', servicio: 'City Tour', fecha: '4/3/2026', personas: 1, monto: '$180', estado: 'confirmada' },
+        { id: 'RES-004', cliente: 'Jorge Pï¿½rez', destino: 'Cascada Tequendama', servicio: 'Excursiï¿½n', fecha: '27/2/2026', personas: 3, monto: '$285', estado: 'cancelada' },
         { id: 'RES-005', cliente: 'Laura Rodriguez', destino: 'Valle del Cocora', servicio: 'Cabalgata + Senderismo', fecha: '31/3/2026', personas: 2, monto: '$420', estado: 'pendiente' },
-        { id: 'RES-006', cliente: 'Diego Sánchez', destino: 'Nuquí y Bahía Solano', servicio: 'Paquete Ecoturismo', fecha: '9/4/2026', personas: 2, monto: '$760', estado: 'confirmada' },
+        { id: 'RES-006', cliente: 'Diego Sï¿½nchez', destino: 'Nuquï¿½ y Bahï¿½a Solano', servicio: 'Paquete Ecoturismo', fecha: '9/4/2026', personas: 2, monto: '$760', estado: 'confirmada' },
         { id: 'RES-007', cliente: 'Valentina Torres', destino: 'San Gil', servicio: 'Rafting + Parapente', fecha: '17/3/2026', personas: 3, monto: '$585', estado: 'confirmada' }
     ];
 
@@ -36,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderReservas(reservas);
 
-    // Inicialización del Gráfico de Barras
+    // Inicializaciï¿½n del Grï¿½fico de Barras
     const ctx = document.getElementById('reservasChart').getContext('2d');
     new Chart(ctx, {
         type: 'bar',

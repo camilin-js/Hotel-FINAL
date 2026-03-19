@@ -26,56 +26,11 @@ body {
     color: var(--color-text);
 }
 
-.container-fluid {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-}
+/* LAYOUT - Usar sidebar-collapse.css para sidebar/main-content */
 
-/* Sidebar Estilo Inmersivo */
-.sidebar {
-    width: 250px;
-    background: var(--gradient-sidebar);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 20px;
-}
-
-.logo-section {
-    padding: 30px 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.logo-icon {
-    font-size: 24px;
-    color: var(--color-secondary);
-}
-
-.logo-text h2 {
-    font-size: 18px;
-}
-
-.logo-text p {
-    font-size: 11px;
-    opacity: 0.7;
-}
-
-.menu-label {
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.4);
-    padding: 25px 20px 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.menu ul {
-    list-style: none;
-}
-
+/* ─────────────────────────────────────────────────────────
+   MENU - Estilos específicos del sidebar de Clientes
+   ───────────────────────────────────────────────────────── */
 .menu a {
     display: flex;
     align-items: center;
@@ -87,93 +42,18 @@ body {
     font-size: 14px;
 }
 
-    .menu a.active {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-        border-left: 4px solid var(--color-secondary);
-    }
-
-.sidebar-footer {
-    margin-top: auto;
-    padding: 0 15px;
-}
-
-.user-pill {
+.menu a.active {
     background: rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    color: white;
+    border-left: 4px solid var(--color-secondary);
 }
 
-.avatar-small {
-    width: 32px;
-    height: 32px;
-    background: var(--color-secondary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 12px;
-}
-
-.user-info {
-    flex: 1;
-}
-
-    .user-info strong {
-        display: block;
-        font-size: 12px;
-    }
-
-    .user-info span {
-        font-size: 10px;
-        opacity: 0.7;
-    }
-
-.logout-link {
-    display: block;
-    margin-top: 15px;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 12px;
-    text-decoration: none;
-    text-align: center;
-}
-
-/* Main Content & Top Bar */
-.main-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.top-navbar {
-    background: white;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.page-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #111827;
-}
-
-.date {
-    font-size: 12px;
-    color: var(--color-text-light);
-}
-
-.navbar-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+/* ─────────────────────────────────────────────────────────
+   CONTENT - Estilos específicos de Clientes
+   ───────────────────────────────────────────────────────── */
+.content {
+    padding: 30px;
+    overflow-y: auto;
 }
 
 .header-search {

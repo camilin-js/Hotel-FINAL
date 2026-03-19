@@ -1,10 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Actualizar fecha
+    const dateElement = document.getElementById('current-date');
+    if (dateElement) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
+    }
+
     // Referencias al DOM
     const tbody = document.getElementById('services-body');
     const searchInput = document.getElementById('service-search');
-    let allServices = []; // Almacén para los datos de la BD
+    let allServices = []; // Almacï¿½n para los datos de la BD
 
-    // 1. Función para obtener datos de la Base de Datos
+    // 1. Funciï¿½n para obtener datos de la Base de Datos
     const fetchServices = async () => {
         try {
             const response = await fetch('/Servicios/GetServiciosData');
@@ -53,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateStats(data);
     };
 
-    // 3. Actualizar estadísticas dinámicamente
+    // 3. Actualizar estadï¿½sticas dinï¿½micamente
     const updateStats = (data) => {
         const total = data.length;
         const categorias = [...new Set(data.map(s => s.tipo))].length;
@@ -65,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('stat-costo-promedio').textContent = `$ ${promedio.toFixed(2)}`;
     };
 
-    // 4. Filtro de búsqueda en tiempo real
+    // 4. Filtro de bï¿½squeda en tiempo real
     searchInput.addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase();
         const filtered = allServices.filter(s =>
@@ -90,14 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
 // 5. Funciones Globales para Acciones (Con Unicode en Mensajes)
 async function deleteService(id) {
     const result = await Swal.fire({
-        // "¿Eliminar servicio?" -> \u00bfEliminar servicio\u003f
+        // "ï¿½Eliminar servicio?" -> \u00bfEliminar servicio\u003f
         title: '\u00bfEliminar servicio\u003f',
-        // "Esta acción no se puede deshacer." -> Esta acci\u00f3n no se puede deshacer.
+        // "Esta acciï¿½n no se puede deshacer." -> Esta acci\u00f3n no se puede deshacer.
         text: "Esta acci\u00f3n no se puede deshacer.",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#d33',
-        // "Sí, borrarlo" -> S\u00ed, borrarlo
+        // "Sï¿½, borrarlo" -> S\u00ed, borrarlo
         confirmButtonText: 'S\u00ed, borrarlo'
     });
 

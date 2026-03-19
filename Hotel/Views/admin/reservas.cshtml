@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HotelApp - Gestión de Reservas</title>
 
-    @* Estilos combinados: Rutas de VS2022 con la estructura de VSC *@
-    <link rel="stylesheet" href="~/Content/css/reservas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="~/Content/css/design-system.css">
+
     <link rel="stylesheet" href="~/Content/admincss/sidebar-hamburger.css">
-    <link rel="stylesheet" href="~/Content/admincss/admin-enhanced.css">
+    <link rel="stylesheet" href="~/Content/admincss/sidebar-collapse.css">
     <link rel="stylesheet" href="~/Content/admincss/reservas.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -80,28 +79,19 @@
         </aside>
 
         <main class="main-content">
-            <header class="top-navbar" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 25px; background: #fff; border-bottom: 1px solid #eee;">
-
-                <button class="hamburger-btn" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #333;">
-                    <i class="fas fa-bars"></i>
-                </button>
-
-                <div class="navbar-center" style="display: flex; align-items: baseline; gap: 10px; flex-grow: 1; justify-content: center;">
-                    <h1 class="page-title" style="margin: 0; font-size: 1.25rem; font-weight: 700; color: #007bff; font-family: 'Inter', sans-serif;">
-                        Gestión de Reservas
-                    </h1>
-                    <span class="date" style="font-size: 0.85rem; color: #999; white-space: nowrap;">
-                        @DateTime.Now.ToString("dddd, d 'de' MMMM 'de' yyyy")
-                    </span>
+            <div class="top-navbar">
+                <div class="navbar-left">
+                    <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <span class="page-title">Gestión de Reservas</span>
+                    <span class="date" id="current-date"></span>
                 </div>
-
-                <div class="navbar-right" style="display: flex; align-items: center; gap: 20px;">
-                    <i class="far fa-bell" style="color: #666; cursor: pointer;"></i>
-                    <div class="avatar-small" style="width: 35px; height: 35px; background: #007bff; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem;">
-                        A
+                <div class="navbar-right">
+                    <div class="user-profile">
+                        <i class="fas fa-bell"></i>
+                        <div class="avatar">A</div>
                     </div>
                 </div>
-            </header>
+            </div>
 
             <section class="content">
                 @* Fila de Estadísticas (Valores estáticos como pidió VS2022) *@
@@ -195,8 +185,7 @@
     </div>
 
     @* Scripts *@
-    <script src="~/Scripts/js/sweetalert-config.js"></script>
-    <script src="~/Scripts/adminjs/dashboard.js"></script>
+    <script src="~/Scripts/adminjs/sidebar-collapse.js"></script>
     <script src="~/Scripts/adminjs/reservas.js"></script>
 </body>
 </html>

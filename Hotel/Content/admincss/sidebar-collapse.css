@@ -1,0 +1,447 @@
+/* ═════════════════════════════════════════════════════════════════════════════════
+   SIDEBAR COLLAPSE - Sistema Unificado de Colapso para Admin Panel
+   ═════════════════════════════════════════════════════════════════════════════════
+   
+   USO: Incluir este archivo EN ÚLTIMO LUGAR después de todos los otros CSS.
+   Este archivo define las reglas de colapso del sidebar y estilos unificados
+   del navbar que funcionan para TODAS las vistas del admin panel.
+   
+   COMPORTAMIENTO:
+   - Desktop (≥769px): Sidebar usa margin-left negativo para colapsar
+   - Mobile (<768px): Sidebar usa position fixed con transform
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   VARIABLES
+   ───────────────────────────────────────────────────────────────────────────────── */
+:root {
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 0px;
+    --sidebar-transition: all 0.3s ease;
+    --hamburger-size: 48px;
+    --color-primary: #0B5FA5;
+    --color-secondary: #3FB3FF;
+    --color-accent: #3FB3FF;
+    --color-bg: #F5F7FA;
+    --color-border: #E6EAF0;
+    --color-text-light: #667085;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   CONTENEDOR PRINCIPAL
+   ───────────────────────────────────────────────────────────────────────────────── */
+.container-fluid {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   SIDEBAR - ESTRUCTURA FLEX
+   ───────────────────────────────────────────────────────────────────────────────── */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    flex-shrink: 0;
+    transition: var(--sidebar-transition);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.sidebar .menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar .sidebar-footer {
+    flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   MAIN CONTENT
+   ───────────────────────────────────────────────────────────────────────────────── */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   COLAPSO EN DESKTOP (≥769px)
+   ───────────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 769px) {
+    .container-fluid.sidebar-collapsed .sidebar {
+        margin-left: calc(var(--sidebar-width) * -1);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   COLAPSO EN MOBILE (<768px)
+   ───────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: var(--sidebar-width);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .container-fluid.sidebar-mobile-open .sidebar,
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        width: 100%;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   OVERLAY PARA MOBILE
+   ───────────────────────────────────────────────────────────────────────────────── */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════════
+   NAVBAR UNIFICADO - Estilos comunes para todas las vistas admin
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   TOP NAVBAR
+   ───────────────────────────────────────────────────────────────────────────────── */
+.top-navbar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 15px rgba(11, 95, 165, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+@media (max-width: 768px) {
+    .top-navbar {
+        padding: 12px 15px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   NAVBAR LEFT - Título y Fecha
+   ───────────────────────────────────────────────────────────────────────────────── */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   HAMBURGER BUTTON
+   ───────────────────────────────────────────────────────────────────────────────── */
+.hamburger-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--color-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.hamburger-btn:hover {
+    background-color: var(--color-bg);
+}
+
+.hamburger-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .hamburger-btn {
+        display: flex !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   PAGE TITLE
+   ───────────────────────────────────────────────────────────────────────────────── */
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   DATE
+   ───────────────────────────────────────────────────────────────────────────────── */
+.date {
+    color: var(--color-text-light);
+    font-size: 13px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   NAVBAR RIGHT
+   ───────────────────────────────────────────────────────────────────────────────── */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   USER PROFILE
+   ───────────────────────────────────────────────────────────────────────────────── */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-light);
+}
+
+.user-profile i {
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.user-profile i:hover {
+    color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   AVATAR
+   ───────────────────────────────────────────────────────────────────────────────── */
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   CONTENT AREA
+   ───────────────────────────────────────────────────────────────────────────────── */
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════════
+   ANIMACIONES
+   ═════════════════════════════════════════════════════════════════════════════════ */
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutToLeft {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   CONTENEDOR PRINCIPAL
+   ───────────────────────────────────────────────────────────────────────────────── */
+.container-fluid {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   SIDEBAR - ESTRUCTURA FLEX
+   ───────────────────────────────────────────────────────────────────────────────── */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    flex-shrink: 0;
+    transition: var(--sidebar-transition);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Menu ocupa el espacio restante */
+.sidebar .menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Footer fijo en la parte inferior */
+.sidebar .sidebar-footer {
+    flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   MAIN CONTENT
+   ───────────────────────────────────────────────────────────────────────────────── */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   COLAPSO EN DESKTOP (≥769px)
+   ───────────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 769px) {
+    /* Sidebar colapsado: usar margin negativo */
+    .container-fluid.sidebar-collapsed .sidebar {
+        margin-left: calc(var(--sidebar-width) * -1);
+    }
+    
+    /* Main-content se expande automáticamente porque sidebar usa margin (no position:fixed) */
+    /* No necesitamos agregar clases adicionales al main-content */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   COLAPSO EN MOBILE (<768px)
+   ───────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: var(--sidebar-width);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    /* Cuando el sidebar tiene la clase 'active' en mobile */
+    .container-fluid.sidebar-mobile-open .sidebar,
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        width: 100%;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   OVERLAY PARA MOBILE
+   ───────────────────────────────────────────────────────────────────────────────── */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   HAMBURGER BUTTON
+   ───────────────────────────────────────────────────────────────────────────────── */
+.hamburger-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--color-primary, #0B5FA5);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.hamburger-btn:active {
+    transform: scale(0.95);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────────
+   ANIMACIONES OPCIONALES
+   ───────────────────────────────────────────────────────────────────────────────── */
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutToLeft {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
