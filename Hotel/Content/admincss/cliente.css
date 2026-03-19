@@ -29,6 +29,22 @@ body {
 /* LAYOUT - Usar sidebar-collapse.css para sidebar/main-content */
 
 /* ─────────────────────────────────────────────────────────
+   NAVBAR ESPECIFICO PARA CLIENTES (Centrado)
+   ───────────────────────────────────────────────────────── */
+.navbar-left {
+    flex: 0 0 auto;
+}
+
+.navbar-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ─────────────────────────────────────────────────────────
    MENU - Estilos específicos del sidebar de Clientes
    ───────────────────────────────────────────────────────── */
 .menu a {

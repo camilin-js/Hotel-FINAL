@@ -154,17 +154,12 @@ namespace Hotel.Controllers
         {
             public string initials { get; set; }
             public string color { get; set; }
-            public string nombre { get; set; } // Nombre completo para la tabla
-            public string nombre_pila { get; set; } // Solo nombre para el modal
-            public string apellido_pila { get; set; } // Solo apellido para el modal
+            public string nombre { get; set; }
             public string email { get; set; }
             public string telf { get; set; }
-            public string ciudad { get; set; }
             public int res { get; set; }
             public string gasto { get; set; }
-            public string registro { get; set; }
             public string estado { get; set; }
-            // Campos nuevos para el modal de detalles
             public string numero_id { get; set; }
             public string tipo_id { get; set; }
             public string rol { get; set; }
@@ -186,18 +181,13 @@ namespace Hotel.Controllers
                     var listaHuespedes = usuarios.Select(u => new HuespedTablaDTO
                     {
                         nombre = $"{u.nombre_usuario} {u.apellido_usuario}",
-                        nombre_pila = u.nombre_usuario,
-                        apellido_pila = u.apellido_usuario,
                         initials = ((u.nombre_usuario?.Substring(0, 1) ?? "") + (u.apellido_usuario?.Substring(0, 1) ?? "")).ToUpper(),
                         color = palette[rnd.Next(palette.Length)],
                         email = u.correo_usuario,
-                        telf = u.telefono_usuario,
-                        ciudad = "No especificada",
+                        telf = u.telefono_usuario ?? "Sin telefono",
                         estado = u.estado_usuario ? "Activo" : "Inactivo",
-                        registro = "Cliente Base",
-                        // Campos adicionales para el modal
-                        numero_id = u.numero_id_usuario,
-                        tipo_id = u.tipo_id_usuario,
+                        numero_id = u.numero_id_usuario ?? "",
+                        tipo_id = u.tipo_id_usuario ?? "",
                         rol = u.rol_usuario.Trim(),
                         res = db.Reserva.Count(r => r.id_usuario == u.id_usuario),
                         gasto = "$" + (db.Factura.Where(f => f.Reserva.id_usuario == u.id_usuario)
@@ -237,7 +227,6 @@ namespace Hotel.Controllers
         {
             try
             {
-                // Extraemos el email (o ID) del cuerpo de la petición
                 string email = data["email"]?.ToString();
 
                 using (var db = new HOTEL0Entities())
@@ -245,7 +234,23 @@ namespace Hotel.Controllers
                     var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == email);
                     if (usuario == null) return NotFound();
 
-                    // Invertimos el estado actual
+                    // Verificar si tiene reservas activas
+                    int reservasActivas = db.Reserva.Count(r => r.id_usuario == usuario.id_usuario);
+                    if (reservasActivas > 0)
+                    {
+                        return Content(HttpStatusCode.Conflict, new { 
+                            error = $"No se puede cambiar el estado. Este cliente tiene {reservasActivas} reserva(s) activa(s) asociada(s)." 
+                        });
+                    }
+
+                    // Si está intentando desactivar (cambiar a false) y tiene reservas, no permitir
+                    if (!usuario.estado_usuario && reservasActivas > 0)
+                    {
+                        return Content(HttpStatusCode.Conflict, new { 
+                            error = $"No se puede desactivar. Este cliente tiene {reservasActivas} reserva(s) activa(s)." 
+                        });
+                    }
+
                     usuario.estado_usuario = !usuario.estado_usuario;
                     db.SaveChanges();
 
@@ -275,7 +280,6 @@ namespace Hotel.Controllers
             {
                 using (var db = new HOTEL0Entities())
                 {
-                    // Buscamos al usuario en la base de datos
                     var usuario = db.Usuario.FirstOrDefault(u => u.correo_usuario == email);
 
                     if (usuario == null)
@@ -283,13 +287,20 @@ namespace Hotel.Controllers
                         return NotFound();
                     }
 
-                    // Verificación de seguridad opcional: evitar eliminar administradores desde este endpoint
                     if (usuario.rol_usuario.Trim() == "Admin")
                     {
                         return Content(HttpStatusCode.Forbidden, new { error = "No se pueden eliminar cuentas de administrador desde este módulo." });
                     }
 
-                    // Eliminamos al usuario
+                    // Verificar si tiene reservas asociadas
+                    int reservasActivas = db.Reserva.Count(r => r.id_usuario == usuario.id_usuario);
+                    if (reservasActivas > 0)
+                    {
+                        return Content(HttpStatusCode.Conflict, new { 
+                            error = $"No se puede eliminar. Este cliente tiene {reservasActivas} reserva(s) activa(s) asociada(s)." 
+                        });
+                    }
+
                     db.Usuario.Remove(usuario);
                     db.SaveChanges();
 
@@ -298,10 +309,9 @@ namespace Hotel.Controllers
             }
             catch (Exception ex)
             {
-                // Si hay un error de llave foránea (el usuario tiene reservas), devolvemos un error controlado
                 return Content(HttpStatusCode.InternalServerError, new
                 {
-                    error = "No se pudo eliminar el usuario. Es posible que tenga registros (reservas o facturas) asociados.",
+                    error = "No se pudo eliminar el usuario.",
                     detalle = ex.Message
                 });
             }

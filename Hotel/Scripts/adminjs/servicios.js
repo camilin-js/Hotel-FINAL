@@ -1,17 +1,15 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Actualizar fecha
-    const dateElement = document.getElementById('current-date');
-    if (dateElement) {
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
-    }
+// Variable global para almacenar datos y manejar eliminaciones
+let allServices = [];
+let serviceIdToDelete = null;
 
+document.addEventListener('DOMContentLoaded', () => {
     // Referencias al DOM
     const tbody = document.getElementById('services-body');
     const searchInput = document.getElementById('service-search');
-    let allServices = []; // Almac�n para los datos de la BD
+    const btnNewService = document.getElementById('btn-new-service');
+    const formService = document.getElementById('form-service-data');
 
-    // 1. Funci�n para obtener datos de la Base de Datos
+    // 1. Obtener datos de la Base de Datos
     const fetchServices = async () => {
         try {
             const response = await fetch('/Servicios/GetServiciosData');
@@ -36,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Renderizado de la tabla
     const renderTable = (data) => {
         if (data.length === 0) {
-            // Unicode: "No se encontraron servicios registrados."
             tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; opacity:0.6;">No se encontraron servicios registrados.</td></tr>`;
             return;
         }
@@ -56,23 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 </td>
             </tr>
         `).join('');
-
-        updateStats(data);
     };
 
-    // 3. Actualizar estad�sticas din�micamente
-    const updateStats = (data) => {
-        const total = data.length;
-        const categorias = [...new Set(data.map(s => s.tipo))].length;
-        const sumaCoste = data.reduce((acc, curr) => acc + parseFloat(curr.coste), 0);
-        const promedio = total > 0 ? sumaCoste / total : 0;
-
-        document.getElementById('stat-total-servicios').textContent = total;
-        document.getElementById('stat-categorias').textContent = categorias;
-        document.getElementById('stat-costo-promedio').textContent = `$ ${promedio.toFixed(2)}`;
-    };
-
-    // 4. Filtro de b�squeda en tiempo real
+    // 3. Filtro de búsqueda
     searchInput.addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase();
         const filtered = allServices.filter(s =>
@@ -80,6 +63,78 @@ document.addEventListener('DOMContentLoaded', () => {
             s.tipo.toLowerCase().includes(term)
         );
         renderTable(filtered);
+    });
+
+    // 4. Lógica de Modal (Nuevo Registro)
+    if (btnNewService) {
+        btnNewService.addEventListener('click', () => {
+            document.getElementById('modal-title').textContent = "Registrar Nuevo Servicio";
+            formService.reset();
+            document.getElementById('service-id').value = "";
+            openModal();
+        });
+    }
+
+    // 5. Envío de Formulario (Crear/Actualizar)
+    formService.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // ✅ Validación de costo negativo
+        const coste = parseFloat(document.getElementById('service-cost').value);
+        if (coste < 0) {
+            Swal.fire('Error', 'El costo del servicio no puede ser negativo.', 'error');
+            return;
+        }
+
+        const serviceData = {
+            id_servicio: document.getElementById('service-id').value,
+            nombre_servicio: document.getElementById('service-name').value,
+            tipo_servicio: document.getElementById('service-type').value,
+            coste_servicio: document.getElementById('service-cost').value,
+            descripcion_servicio: document.getElementById('service-description').value
+        };
+
+        try {
+            const url = serviceData.id_servicio ? '/Servicios/ActualizarServicio' : '/Servicios/CrearServicio';
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(serviceData)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                Swal.fire({ title: '¡Éxito!', text: result.message, icon: 'success', confirmButtonColor: 'var(--color-primary)' })
+                    .then(() => { closeModal(); location.reload(); });
+            } else {
+                Swal.fire('Error', result.message, 'error');
+            }
+        } catch (error) {
+            Swal.fire('Error', 'No se pudo procesar la solicitud', 'error');
+        }
+    });
+
+    // 6. Confirmar eliminación desde el modal personalizado
+    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        if (!serviceIdToDelete) return;
+
+        try {
+            const response = await fetch(`/Servicios/EliminarServicio/${serviceIdToDelete}`, { method: 'POST' });
+            const data = await response.json();
+
+            closeDeleteModal();
+
+            if (data.success) {
+                Swal.fire('Eliminado', 'El servicio ha sido removido.', 'success')
+                    .then(() => location.reload());
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            closeDeleteModal();
+            Swal.fire('Error', 'No se pudo eliminar el servicio.', 'error');
+        }
     });
 
     // Sidebar logic
@@ -90,40 +145,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Carga inicial
     fetchServices();
 });
 
-// 5. Funciones Globales para Acciones (Con Unicode en Mensajes)
-async function deleteService(id) {
-    const result = await Swal.fire({
-        // "�Eliminar servicio?" -> \u00bfEliminar servicio\u003f
-        title: '\u00bfEliminar servicio\u003f',
-        // "Esta acci�n no se puede deshacer." -> Esta acci\u00f3n no se puede deshacer.
-        text: "Esta acci\u00f3n no se puede deshacer.",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        // "S�, borrarlo" -> S\u00ed, borrarlo
-        confirmButtonText: 'S\u00ed, borrarlo'
-    });
+/* --- FUNCIONES GLOBALES (ACCIONES) --- */
 
-    if (result.isConfirmed) {
-        try {
-            // Nota: Ajustada la ruta a /Servicios/ para coincidir con el controlador creado anteriormente
-            const response = await fetch(`/Servicios/EliminarServicio/${id}`, { method: 'POST' });
-            const data = await response.json();
-
-            if (data.success) {
-                // "Eliminado" -> Eliminado, "El servicio ha sido removido." -> El servicio ha sido removido.
-                Swal.fire('Eliminado', 'El servicio ha sido removido.', 'success');
-                location.reload();
-            } else {
-                throw new Error(data.message);
-            }
-        } catch (error) {
-            // "Error" -> Error, "No se pudo eliminar el servicio." -> No se pudo eliminar el servicio.
-            Swal.fire('Error', 'No se pudo eliminar el servicio.', 'error');
-        }
-    }
+function openModal() {
+    document.getElementById('modal-service').classList.add('active');
 }
+
+window.closeModal = () => {
+    document.getElementById('modal-service').classList.remove('active');
+};
+
+window.openEditModal = (id) => {
+    const service = allServices.find(s => (s.idServicio || s.id) == id);
+    if (service) {
+        document.getElementById('modal-title').textContent = "Editar Servicio";
+        document.getElementById('service-id').value = service.idServicio || service.id;
+        document.getElementById('service-name').value = service.nombre;
+        document.getElementById('service-type').value = service.tipo;
+        document.getElementById('service-cost').value = service.coste;
+        document.getElementById('service-description').value = service.descripcion;
+        openModal();
+    }
+};
+
+// Eliminación con Modal Personalizado (reemplaza Swal.fire de confirmación)
+window.deleteService = (id) => {
+    serviceIdToDelete = id;
+    document.getElementById('delete-confirm-modal').classList.add('active');
+};
+
+window.closeDeleteModal = () => {
+    serviceIdToDelete = null;
+    document.getElementById('delete-confirm-modal').classList.remove('active');
+};

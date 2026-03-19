@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dateElement = document.getElementById('current-date');
     const searchInput = document.querySelector('.search-input-wrapper input');
 
-    // === 1. INICIALIZACIÓN DE UI ===
+    // === 1. INICIALIZACIï¿½N DE UI ===
     if (dateElement) {
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return response.json();
         })
         .then(data => {
-            window.clientesFullData = data.Lista; // Guardar para filtros y búsqueda
+            window.clientesFullData = data.Lista; // Guardar para filtros y bï¿½squeda
             renderTable(data.Lista);
             updateDashboardStats(data);
         })
@@ -49,41 +49,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderTable = (data) => {
         if (!data || data.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="8" style="text-align:center">No hay datos disponibles</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px;">No hay clientes registrados</td></tr>';
             return;
         }
 
         tableBody.innerHTML = data.map(c => `
-            <tr>
+            <tr data-email="${c.email}">
                 <td>
                     <div class="client-cell">
                         <div class="client-avatar" style="background: ${c.color}">${c.initials}</div>
-                        <div class="client-info"><span class="client-name">${c.nombre}</span></div>
+                        <span class="client-name">${c.nombre}</span>
                     </div>
                 </td>
-                <td><div class="contact-info"><span class="email">${c.email}</span><span class="phone">${c.telf}</span></div></td>
-                <td><div class="location-cell"><i class="fas fa-location-dot"></i><span>${c.ciudad}</span></div></td>
+                <td>
+                    <div class="contact-info">
+                        <span class="email">${c.email}</span>
+                        <span class="phone">${c.telf || 'Sin telÃ©fono'}</span>
+                    </div>
+                </td>
                 <td><span class="bookings-count">${c.res}</span></td>
                 <td><span class="total-spent">${c.gasto}</span></td>
-                <td><span class="reg-date">${c.registro}</span></td>
                 <td><span class="status-badge ${c.estado.toLowerCase()}">${c.estado}</span></td>
                 <td>
                     <div class="action-btns">
-                        <button class="btn-view" title="Ver"><i class="far fa-eye"></i></button>
-                        <button class="btn-toggle" title="Alternar Estado"><i class="fas ${c.estado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
+                        <button class="btn-view" title="Ver detalles"><i class="far fa-eye"></i></button>
+                        <button class="btn-toggle" title="${c.estado === 'Activo' ? 'Desactivar' : 'Activar'}"><i class="fas ${c.estado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
                         <button class="btn-delete" title="Eliminar"><i class="far fa-trash-can"></i></button>
                     </div>
                 </td>
             </tr>
         `).join('');
 
-        // ¡IMPORTANTE! Re-asignar eventos a los nuevos botones creados
         attachActionEvents();
     };
 
-    // Función para manejar los clics en los botones de la tabla
+    // Funciï¿½n para manejar los clics en los botones de la tabla
     function attachActionEvents() {
-        // --- LÓGICA DE ALTERNAR ESTADO ---
+        // --- Lï¿½GICA DE ALTERNAR ESTADO ---
         document.querySelectorAll('.btn-toggle').forEach(btn => {
             btn.onclick = (e) => {
                 const row = e.target.closest('tr');
@@ -125,35 +127,35 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         });
 
-        // --- LÓGICA DE ELIMINAR ---
+        // --- Lï¿½GICA DE ELIMINAR ---
         document.querySelectorAll('.btn-delete').forEach(btn => {
             btn.onclick = (e) => {
                 const row = e.target.closest('tr');
                 const email = row.querySelector('.email').textContent;
                 const nombre = row.querySelector('.client-name').textContent;
 
-                // Títulos y mensajes con Unicode para evitar los rombos negros
+                // Tï¿½tulos y mensajes con Unicode para evitar los rombos negros
                 const tituloEliminar = `\u00BFEst\u00E1s seguro?`;
                 const mensajeEliminar = `\u00BFEst\u00E1s seguro de que deseas eliminar permanentemente a ${nombre}?`;
 
                 confirmAction(mensajeEliminar, () => {
-                    // Petición al endpoint que creamos en el controlador
+                    // Peticiï¿½n al endpoint que creamos en el controlador
                     fetch(`/api/usuarios/eliminarUsuario?email=${email}`, {
                         method: 'DELETE'
                     })
                         .then(response => {
                             if (!response.ok) throw new Error("Error al eliminar");
 
-                            // Animación de salida: la fila se desliza y desaparece
+                            // Animaciï¿½n de salida: la fila se desliza y desaparece
                             row.style.transition = 'all 0.4s ease';
                             row.style.opacity = '0';
                             row.style.transform = 'translateX(20px)';
 
                             setTimeout(() => {
-                                // 1. Remover físicamente de la tabla
+                                // 1. Remover fï¿½sicamente de la tabla
                                 row.remove();
 
-                                // 2. Actualizar la fuente de datos local (importante para filtros/búsqueda)
+                                // 2. Actualizar la fuente de datos local (importante para filtros/bï¿½squeda)
                                 window.clientesFullData = window.clientesFullData.filter(c => c.email !== email);
 
                                 // 3. Actualizar contadores del Dashboard
@@ -183,12 +185,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-    // === 4. FILTROS Y BÚSQUEDA ===
+    // === 4. FILTROS Y Bï¿½SQUEDA ===
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             const term = e.target.value.toLowerCase();
             const filtered = window.clientesFullData.filter(c =>
-                c.nombre.toLowerCase().includes(term) || c.email.toLowerCase().includes(term)
+                c.nombre.toLowerCase().includes(term) || 
+                c.email.toLowerCase().includes(term) ||
+                (c.telf && c.telf.toLowerCase().includes(term))
             );
             renderTable(filtered);
         });
@@ -220,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function createConfirmationModal() {
         if (document.getElementById('delete-modal')) return;
 
-        // Título inicial con Unicode para evitar errores de renderizado
+        // Tï¿½tulo inicial con Unicode para evitar errores de renderizado
         const tituloPorDefecto = `\u00BFEst\u00E1s seguro?`;
 
         document.body.insertAdjacentHTML('beforeend', `
@@ -245,13 +249,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const confirmBtn = document.getElementById('btn-modal-confirm');
         const messageBox = document.getElementById('modal-message');
 
-        // 1. Resetear el título (si no hay custom, usa el genérico)
+        // 1. Resetear el tï¿½tulo (si no hay custom, usa el genï¿½rico)
         titleElement.textContent = customTitle || `\u00BFEst\u00E1s seguro?`;
 
         // 2. Limpiar el contenido (Crucial para que no se queden restos del formulario de detalles)
         messageBox.innerHTML = `<p>${message}</p>`;
 
-        // 3. Forzar el color del botón según la acción
+        // 3. Forzar el color del botï¿½n segï¿½n la acciï¿½n
         // Si isDelete es true -> Rojo. Si es false -> Verde.
         if (isDelete) {
             confirmBtn.className = "modal-btn btn-confirm-delete";
@@ -262,24 +266,31 @@ document.addEventListener('DOMContentLoaded', () => {
         confirmBtn.textContent = "Confirmar";
         modal.classList.add('active');
 
-        // 4. Asignar el evento de confirmación
+        // 4. Asignar el evento de confirmaciï¿½n
         confirmBtn.onclick = () => {
             modal.classList.remove('active');
             onConfirm();
         };
     }
 
+    function recalculateDashboardStats() {
+        const activos = window.clientesFullData.filter(c => c.estado === 'Activo').length;
+        const inactivos = window.clientesFullData.filter(c => c.estado === 'Inactivo').length;
+        const values = document.querySelectorAll('.summary-card .summary-value');
+        if (values.length >= 4) {
+            values[0].textContent = window.clientesFullData.length;
+            values[1].textContent = activos;
+            values[2].textContent = inactivos;
+        }
+    }
+
     function updateDashboardAfterDelete() {
         const values = document.querySelectorAll('.summary-card .summary-value');
         if (values.length > 0) {
-            // Actualiza el "Total Clientes" basándose en el array local ya filtrado
             values[0].textContent = window.clientesFullData.length;
-
-            // Recalcula Activos e Inactivos basándose en lo que queda en la tabla
             recalculateDashboardStats();
         }
 
-        // Actualiza la etiqueta de "X clientes" sobre la tabla
         const countLabel = document.querySelector('.results-count');
         if (countLabel) countLabel.textContent = `${window.clientesFullData.length} clientes`;
     }
@@ -333,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 `;
 
-        // --- LÓGICA DE CAMBIO DE COLOR ---
+        // --- Lï¿½GICA DE CAMBIO DE COLOR ---
         const inputsEditables = [
             { el: document.getElementById('edit-tipo-id'), original: cliente.tipo_id },
             { el: document.getElementById('edit-numero-id'), original: cliente.numero_id || '' }
@@ -365,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const numeroIdElement = document.getElementById('edit-numero-id');
 
             if (!tipoIdElement || !numeroIdElement) {
-                showToast("Error: No se pudieron encontrar los campos de edición.", "error");
+                showToast("Error: No se pudieron encontrar los campos de ediciï¿½n.", "error");
                 return;
             }
 
@@ -376,14 +387,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 numero_id: numeroIdElement.value
             };
 
-            // 3. Validación de seguridad antes de enviar (Evita el Error 400/500)
+            // 3. Validaciï¿½n de seguridad antes de enviar (Evita el Error 400/500)
             if (!updatedData.email || updatedData.email === "undefined") {
                 showToast("Error: No se pudo identificar el correo del usuario.", "error");
                 console.error("El objeto cliente no tiene email:", cliente);
                 return;
             }
 
-            // 4. Petición al servidor
+            // 4. Peticiï¿½n al servidor
             fetch('/api/usuarios/actualizarDetalles', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
