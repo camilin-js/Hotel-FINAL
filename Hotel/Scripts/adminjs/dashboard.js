@@ -251,32 +251,23 @@ function setupLogout() {
     if (!logoutBtn) return;
 
     logoutBtn.addEventListener('click', (e) => {
-        e.preventDefault(); // Evita navegación inmediata
-
+        e.preventDefault();
         Swal.fire({
-            title: '¿FINALIZAR SESIÓN?',
-            text: "Tu acceso a HotelApp se cerrará.",
-            icon: 'warning',
-            iconColor: '#ef4444',
+            title: '¿CERRAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará temporalmente.",
+            icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'SÍ, SALIR',
-            cancelButtonText: 'NO, VOLVER',
-            buttonsStyling: false,
-            customClass: {
-                confirmButton: 'btn-danger', // Asegúrate que esta clase exista en tu CSS
-                cancelButton: 'btn-success',
-                popup: 'swal-custom-popup'
-            }
+            confirmButtonText: 'SALIR',
+            cancelButtonText: 'VOLVER',
+            confirmButtonColor: '#ef4444'
         }).then((result) => {
             if (result.isConfirmed) {
-                const logoutUrl = logoutBtn.dataset.logoutUrl;
-                if (logoutUrl) {
-                    window.location.href = logoutUrl;
-                }
+                window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
             }
         });
     });
 }
+
 function updateDate() {
     const dateEl = document.querySelector('.date');
     if (dateEl) {

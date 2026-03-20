@@ -730,6 +730,31 @@ td {
         color: #fff;
     }
 
+/* Botones Deshabilitados (con reservas activas) */
+.disabled-btn {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+
+.disabled-btn:hover {
+    transform: none !important;
+    filter: none !important;
+}
+
+/* Reserva con candado */
+.reservations-lock {
+    color: #f59e0b;
+    margin-left: 6px;
+    font-size: 12px;
+}
+
+.bookings-count.has-reservations {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    font-weight: 700;
+}
+
 /* Top Navbar Search (Extendido) */
 .search-box-header {
     background: #f3f4f6;
@@ -973,4 +998,232 @@ td {
     cursor: pointer;
     font-weight: 600;
     transition: background 0.3s ease;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════════
+   DETALLES DEL CLIENTE - Modal Formulario Mejorado
+   ═════════════════════════════════════════════════════════════════════════════════ */
+
+/* Modal específico para detalles (más ancho) */
+.modal-content.detail-modal {
+    max-width: 550px;
+    text-align: left;
+}
+
+/* Header del modal de detalles */
+.detail-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.detail-avatar-large {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.detail-header-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.detail-header-info .status-badge {
+    font-size: 11px;
+}
+
+/* Info grid en el modal */
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.detail-info-item {
+    background: #F9FAFB;
+    padding: 12px 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-info-item i {
+    color: var(--color-secondary);
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.detail-info-item .info-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-info-item .info-label {
+    font-size: 11px;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-info-item .info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Formulario dentro del modal */
+.modal-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: left;
+}
+
+.modal-form-grid .form-group {
+    margin-bottom: 0;
+}
+
+.modal-form-grid .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.modal-form-grid label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal-form-grid .form-divider {
+    grid-column: 1 / -1;
+    border-top: 1px solid #E5E7EB;
+    margin: 10px 0;
+}
+
+/* Inputs y selects del formulario */
+.modal-form-grid input,
+.modal-form-grid select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+    background: #fff;
+}
+
+.modal-form-grid input:focus,
+.modal-form-grid select:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.15);
+}
+
+/* Inputs de solo lectura */
+.modal-form-grid input:disabled,
+.modal-form-grid input[readonly] {
+    background: #F3F4F6;
+    color: #6B7280;
+    cursor: default;
+    border-color: #E5E7EB;
+}
+
+/* Campos editables con borde indicativo */
+.modal-form-grid .editable-field input,
+.modal-form-grid .editable-field select {
+    border-color: #E5E7EB;
+}
+
+.modal-form-grid .editable-field input:focus,
+.modal-form-grid .editable-field select:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(63, 179, 255, 0.15);
+}
+
+/* Select styling */
+.modal-form-grid select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 35px;
+}
+
+/* Botones del modal de detalles */
+.detail-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #E5E7EB;
+}
+
+/* Título del modal con icono */
+.detail-modal-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.detail-modal-title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.detail-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: #F3F4F6;
+    color: var(--color-text-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.detail-close-btn:hover {
+    background: #E5E7EB;
+    color: var(--color-text);
+}
+
+/* Responsive para modal de detalles */
+@media (max-width: 600px) {
+    .modal-content.detail-modal {
+        max-width: 95%;
+        margin: 10px;
+    }
+    
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-form-grid {
+        grid-template-columns: 1fr;
+    }
 }

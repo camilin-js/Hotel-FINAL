@@ -105,6 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
         tbody.innerHTML = data.map(item => {
             const id = item.idServicio || item.id;
             const tipoClase = (item.tipo || 'otros').toLowerCase().replace(/\s+/g, '-');
+            const reservasCount = item.reservasCount || 0;
+            const hasReservas = reservasCount > 0;
+            const disabledClass = hasReservas ? 'disabled-btn' : '';
+            const deleteTitle = hasReservas 
+                ? `No disponible: ${reservasCount} reserva(s) asociada(s)` 
+                : 'Eliminar';
+            const deleteOnClick = hasReservas ? '' : `onclick="deleteService(${id})"`;
+            
             return `
             <tr>
                 <td style="color: var(--color-text-muted); font-size: 0.85rem;">#${id}</td>
@@ -115,7 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>
                     <div class="action-icons" style="justify-content: center; display: flex; gap: 8px;">
                         <i class="far fa-edit btn-edit" style="cursor:pointer;" onclick="openEditModal(${id})" title="Editar"></i>
-                        <i class="far fa-trash-alt btn-delete" style="cursor:pointer;" onclick="deleteService(${id})" title="Eliminar"></i>
+                        <span class="btn-delete ${disabledClass}" style="cursor:${hasReservas ? 'not-allowed' : 'pointer'}; ${hasReservas ? 'opacity:0.4;' : ''}" ${deleteOnClick} title="${deleteTitle}">
+                            <i class="far fa-trash-alt"></i>
+                        </span>
                     </div>
                 </td>
             </tr>`;
@@ -329,4 +339,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Inicializar datos
     fetchServices();
+
+    // Logout
+    setupLogout();
 });
+
+// ═══════════════════════════════════════════════════════════
+// LOGOUT
+// ═══════════════════════════════════════════════════════════
+function setupLogout() {
+    const logoutBtn = document.querySelector('.logout-btn');
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿CERRAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará temporalmente.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'SALIR',
+            cancelButtonText: 'VOLVER',
+            confirmButtonColor: '#ef4444'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
+            }
+        });
+    });
+}

@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Logout
+    setupLogout();
+
     // Actualizar fecha
     const dateElement = document.getElementById('current-date');
     if (dateElement) {
@@ -82,3 +85,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// ═══════════════════════════════════════════════════════════
+// LOGOUT
+// ═══════════════════════════════════════════════════════════
+function setupLogout() {
+    const logoutBtn = document.querySelector('.logout-btn');
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿CERRAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará temporalmente.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'SALIR',
+            cancelButtonText: 'VOLVER',
+            confirmButtonColor: '#ef4444'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
+            }
+        });
+    });
+}

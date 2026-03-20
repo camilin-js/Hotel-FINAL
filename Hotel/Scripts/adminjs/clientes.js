@@ -53,8 +53,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        tableBody.innerHTML = data.map(c => `
-            <tr data-email="${c.email}">
+        tableBody.innerHTML = data.map(c => {
+            const hasReservations = c.res > 0;
+            const disabledClass = hasReservations ? 'disabled-btn' : '';
+            const disabledAttr = hasReservations ? 'disabled' : '';
+            const reservationsMessage = hasReservations ? `No disponible: ${c.res} reserva(s) activa(s)` : '';
+            const toggleTitle = hasReservations 
+                ? reservationsMessage 
+                : (c.estado === 'Activo' ? 'Desactivar' : 'Activar');
+            const deleteTitle = hasReservations ? reservationsMessage : 'Eliminar';
+
+            return `
+            <tr data-email="${c.email}" data-reservations="${c.res}">
                 <td>
                     <div class="client-cell">
                         <div class="client-avatar" style="background: ${c.color}">${c.initials}</div>
@@ -67,18 +77,21 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="phone">${c.telf || 'Sin teléfono'}</span>
                     </div>
                 </td>
-                <td><span class="bookings-count">${c.res}</span></td>
+                <td>
+                    <span class="bookings-count ${hasReservations ? 'has-reservations' : ''}">${c.res}</span>
+                    ${hasReservations ? '<i class="fas fa-lock reservations-lock" title="Tiene reservas activas"></i>' : ''}
+                </td>
                 <td><span class="total-spent">${c.gasto}</span></td>
                 <td><span class="status-badge ${c.estado.toLowerCase()}">${c.estado}</span></td>
                 <td>
                     <div class="action-btns">
                         <button class="btn-view" title="Ver detalles"><i class="far fa-eye"></i></button>
-                        <button class="btn-toggle" title="${c.estado === 'Activo' ? 'Desactivar' : 'Activar'}"><i class="fas ${c.estado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
-                        <button class="btn-delete" title="Eliminar"><i class="far fa-trash-can"></i></button>
+                        <button class="btn-toggle ${disabledClass}" ${disabledAttr} title="${toggleTitle}"><i class="fas ${c.estado === 'Activo' ? 'fa-toggle-on' : 'fa-toggle-off'}"></i></button>
+                        <button class="btn-delete ${disabledClass}" ${disabledAttr} title="${deleteTitle}"><i class="far fa-trash-can"></i></button>
                     </div>
                 </td>
             </tr>
-        `).join('');
+        `}).join('');
 
         attachActionEvents();
     };
@@ -86,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Funci�n para manejar los clics en los botones de la tabla
     function attachActionEvents() {
         // --- L�GICA DE ALTERNAR ESTADO ---
-        document.querySelectorAll('.btn-toggle').forEach(btn => {
+        document.querySelectorAll('.btn-toggle:not(.disabled-btn)').forEach(btn => {
             btn.onclick = (e) => {
                 const row = e.target.closest('tr');
                 const email = row.querySelector('.email').textContent;
@@ -128,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // --- L�GICA DE ELIMINAR ---
-        document.querySelectorAll('.btn-delete').forEach(btn => {
+        document.querySelectorAll('.btn-delete:not(.disabled-btn)').forEach(btn => {
             btn.onclick = (e) => {
                 const row = e.target.closest('tr');
                 const email = row.querySelector('.email').textContent;
@@ -421,4 +434,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
         };
     }
+
+    // Logout
+    setupLogout();
 });
+
+// ═══════════════════════════════════════════════════════════
+// LOGOUT
+// ═══════════════════════════════════════════════════════════
+function setupLogout() {
+    const logoutBtn = document.querySelector('.logout-btn');
+    if (!logoutBtn) return;
+
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿CERRAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará temporalmente.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'SALIR',
+            cancelButtonText: 'VOLVER',
+            confirmButtonColor: '#ef4444'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
+            }
+        });
+    });
+}

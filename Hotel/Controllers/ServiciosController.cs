@@ -24,7 +24,8 @@ public class ServiciosController : Controller
                         nombre = s.nombre_servicio,
                         tipo = s.tipo_servicio,
                         descripcion = s.descripcion_servicio,
-                        coste = s.coste_servicio
+                        coste = s.coste_servicio,
+                        reservasCount = db.Reserva_Servicio.Count(rs => rs.id_servicio == s.id_servicio)
                     })
                     .ToList();
 
