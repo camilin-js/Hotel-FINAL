@@ -144,6 +144,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         habitaciones.forEach(hab => {
             const estado = getEstadoHabitacion(hab);
+            const estaOcupada = hab.EstaOcupada;
+            const disabledClass = estaOcupada ? 'disabled-btn' : '';
+            const disabledAttr = estaOcupada ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : '';
+            const editOnClick = estaOcupada ? '' : `onclick="abrirModalHab(${hab.Id}, 'editar')"`;
+            const deleteOnClick = estaOcupada ? '' : `onclick="eliminarHabitacion(${hab.Id})"`;
+            const editTitle = estaOcupada ? 'No editable: habitación ocupada' : 'Editar';
+            const deleteTitle = estaOcupada ? 'No eliminable: habitación ocupada' : 'Eliminar';
+            
             const card = document.createElement('div');
             card.className = 'room-card';
             card.innerHTML = `
@@ -167,10 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         <button class="btn-action-new view" onclick="abrirModalHab(${hab.Id}, 'ver')">
                             <i class="fas fa-eye"></i> Ver
                         </button>
-                        <button class="btn-action-new edit" onclick="abrirModalHab(${hab.Id}, 'editar')">
+                        <button class="btn-action-new edit ${disabledClass}" ${disabledAttr} ${editOnClick} title="${editTitle}">
                             <i class="fas fa-edit"></i> Edit
                         </button>
-                        <button class="btn-action-new delete" onclick="eliminarHabitacion(${hab.Id})">
+                        <button class="btn-action-new delete ${disabledClass}" ${disabledAttr} ${deleteOnClick} title="${deleteTitle}">
                             <i class="fas fa-trash"></i> Del
                         </button>
                     </div>
@@ -226,6 +234,26 @@ document.addEventListener('DOMContentLoaded', () => {
             if (el) el.disabled = (modo === 'ver');
         });
 
+        // Si está ocupada, deshabilitar selector de estado y mostrar advertencia
+        const estadoSelect = document.getElementById('modal-estado');
+        const modalBody = document.querySelector('.modal-body');
+        const existingWarning = modalBody.querySelector('.ocupied-warning');
+        if (existingWarning) existingWarning.remove();
+
+        if (hab && hab.EstaOcupada) {
+            estadoSelect.disabled = true;
+            estadoSelect.style.opacity = '0.6';
+            
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'ocupied-warning';
+            warningDiv.style.cssText = 'background:#FEF3C7;color:#92400E;padding:12px;border-radius:8px;margin-bottom:15px;font-size:13px;display:flex;align-items:center;gap:8px;';
+            warningDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> No se puede cambiar el estado mientras la habitación esté ocupada.';
+            modalBody.insertBefore(warningDiv, modalBody.firstChild);
+        } else {
+            estadoSelect.disabled = false;
+            estadoSelect.style.opacity = '1';
+        }
+
         if (btnGuardar) btnGuardar.style.display = (modo === 'ver') ? 'none' : 'flex';
 
         modal.classList.add('active');
@@ -233,6 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function cerrarModal() {
         if (modal) modal.classList.remove('active');
+        const warning = document.querySelector('.modal-body .ocupied-warning');
+        if (warning) warning.remove();
         habitacionActual = null;
     }
     // ---- CREAR nueva habitación ----

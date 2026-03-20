@@ -179,13 +179,32 @@ namespace Hotel.Controllers
             using (var db = new HOTEL0Entities())
             {
                 var hab = db.Habitacion.Find(id);
-                if (hab != null)
+                if (hab == null)
                 {
-                    hab.estado_habitacion = nuevoEstado;
-                    db.SaveChanges();
-                    return Json(new { success = true });
+                    return Json(new { success = false, message = "Habitación no encontrada" });
                 }
-                return Json(new { success = false, message = "Habitación no encontrada" });
+
+                // Si intenta pasar a Mantenimiento (nuevoEstado = false)
+                if (nuevoEstado == false)
+                {
+                    var hoy = DateTime.Today;
+                    bool estaOcupada = db.Reserva
+                        .Any(r => r.id_habitacion == id &&
+                                 hoy >= r.fecha_ini_reserva &&
+                                 hoy <= r.fecha_fin_reserva);
+
+                    if (estaOcupada)
+                    {
+                        return Json(new {
+                            success = false,
+                            message = "No se puede poner en mantenimiento. La habitación está ocupada actualmente."
+                        });
+                    }
+                }
+
+                hab.estado_habitacion = nuevoEstado;
+                db.SaveChanges();
+                return Json(new { success = true });
             }
         }
     }
