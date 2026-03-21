@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (rol === 'bot') {
             var avatar = document.createElement('div');
             avatar.className = 'msg-avatar bot-avatar';
-            avatar.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/><circle cx="12" cy="5" r="1" fill="currentColor"/></svg>';
+            avatar.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>';
             wrapper.appendChild(avatar);
         }
 
@@ -446,11 +446,10 @@ document.addEventListener('DOMContentLoaded', function () {
         typingIndicator.className = 'msg-wrapper bot';
         typingIndicator.innerHTML = `
             <div class="msg-avatar bot-avatar">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="11" width="18" height="10" rx="2"/>
-                    <path d="M9 11V7a3 3 0 0 1 6 0v4"/>
-                    <circle cx="12" cy="5" r="1" fill="currentColor"/>
-                </svg>
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/>
+    <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>
+</svg>
             </div>
             <div class="msg-bubble">
                 <div class="typing-dots">
