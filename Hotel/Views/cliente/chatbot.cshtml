@@ -10,13 +10,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asistente Virtual - Hotelapp</title>
+    <title>Asistente Virtual - HotelApp</title>
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <link rel="stylesheet" href="~/Content/clientecss/chatbot.css">
 </head>
 
@@ -27,7 +30,7 @@
         <div class="nav-left">
             <div class="logo">
                 <div class="logo-icon">H</div>
-                <span class="logo-text">Hotelapp</span>
+                <span class="logo-text">HotelApp</span>
             </div>
         </div>
 
@@ -35,8 +38,6 @@
             <a href="@Url.Action("habitaciones", "Cliente")" class="nav-link" id="nav-inicio">
                 <i data-lucide="home"></i> Inicio
             </a>
-            
-            
             <a href="@Url.Action("reservas", "Cliente")" class="nav-link" id="nav-mis-reservas">
                 <i data-lucide="calendar"></i> Mis Reservas
             </a>
@@ -44,49 +45,13 @@
 
         <div class="nav-right">
 
-            <!-- Chat IA -->
             <div class="nav-icon-wrapper">
                 <button class="icon-btn ia-btn active" id="chat-toggle" aria-label="Abrir chat IA">
                     <i data-lucide="bot"></i>
                 </button>
             </div>
 
-            <!-- Notificaciones -->
-            <div class="nav-icon-wrapper" id="btn-notificaciones">
-                <button class="icon-btn notification" aria-label="Notificaciones">
-                    <i data-lucide="bell"></i>
-                    <span class="dot"></span>
-                </button>
-                <div class="dropdown notif-dropdown" id="notif-dropdown">
-                    <p class="dropdown-title">Notificaciones</p>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Nueva oferta en Suite Presidencial!</p>
-                            <span>Hace 5 min</span>
-                        </div>
-                    </div>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Tu reserva fue confirmada</p>
-                            <span>Hace 1 hora</span>
-                        </div>
-                    </div>
-                    <div class="notif-item">
-                        <i data-lucide="star"></i>
-                        <div>
-                            <p>Califícanos tu experiencia</p>
-                            <span>Ayer</span>
-                        </div>
-                    </div>
-                    <a href="#" class="dropdown-footer">Ver todas</a>
-                </div>
-            </div>
 
-          
-
-            <!-- Perfil -->
             <div class="nav-icon-wrapper" id="btn-perfil">
                 @{
                     int _idUsuario = Hotel.Helpers.SesionUsuario.ObtenerId(Session);
@@ -122,8 +87,9 @@
                             <p class="perfil-email">@_userCorreo</p>
                         </div>
                     </div>
-                    <a href="@Url.Action("Index", "Perfil")" class="dropdown-item"><i data-lucide="user"></i> Mi Perfil</a>
-
+                    <a href="@Url.Action("Index", "Perfil")" class="dropdown-item">
+                        <i data-lucide="user"></i> Mi Perfil
+                    </a>
                     <hr class="dropdown-divider">
                     <a href="@Url.Action("Logout", "Home")" class="dropdown-item danger">
                         <i data-lucide="log-out"></i> Cerrar Sesión
@@ -132,13 +98,11 @@
             </div>
         </div>
 
-        <!-- Hamburger mobile -->
         <button class="hamburger" id="hamburger" aria-label="Menú">
             <i data-lucide="menu"></i>
         </button>
     </nav>
 
-    <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu">
         <a href="@Url.Action("habitaciones", "Cliente")" class="mobile-link">Inicio</a>
         <a href="@Url.Action("reservas", "Cliente")" class="mobile-link">Mis reservas</a>
@@ -149,31 +113,52 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="chatbot-wrapper" data-usuario-id="@_idUsuario">
+
         <!-- SIDEBAR -->
         <div class="chat-sidebar">
+
+            @* ── CAMBIO 1: botón usa SVG inline en vez de <i data-lucide="plus"> ── *@
             <button class="btn-nueva-chat" id="btn-nueva-chat">
-                <i data-lucide="plus"></i> Nueva Conversacion
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Nueva conversación
             </button>
-            <div class="conversations-list" id="conversations-list"></div>
+
+            @* ── CAMBIO 2: empieza con texto "Cargando..." que el JS reemplaza ── *@
+            <div class="conversations-list" id="conversations-list">
+                <p class="sidebar-empty">Cargando...</p>
+            </div>
         </div>
 
         <!-- AREA DEL CHAT -->
         <div class="chat-area">
             <div class="chat-area-header">
-                <h1><i data-lucide="bot"></i> Asistente Virtual</h1>
-                <p>Hotelapp IA esta aqui para ayudarte con tu reserva</p>
+                <h1>
+                    <i data-lucide="bot-message-square" style="width:20px; height:20px;"></i>
+                    Asistente Virtual
+                </h1>
+                <p>Aris · HotelApp</p>
             </div>
 
-            <div class="chatbot-messages" id="chat-messages">
-                <div class="chat-message bot">
-                    <div class="msg-text">
-                        Hola! Soy el asistente virtual de Hotelapp. Como puedo ayudarte hoy?
-                    </div>
-                </div>
-            </div>
+            @*
+        ── CAMBIO 3 (el más importante) ──────────────────────────────────────
+        El div está COMPLETAMENTE VACÍO.
+        Se eliminó el <div class="chat-message bot"> que estaba hardcodeado.
+        Ahora el JS decide qué mostrar:
+          - Si hay conversaciones en BD → carga la más reciente
+          - Si no hay → muestra la pantalla de bienvenida con chips
+            *@
+            <div class="chatbot-messages" id="chat-messages"></div>
 
             <div class="chatbot-input-area">
-                <input type="text" id="chat-input" class="chatbot-input" placeholder="Escribe tu pregunta...">
+                <input type="text"
+                       id="chat-input"
+                       class="chatbot-input"
+                       placeholder="Escribe tu mensaje..."
+                       autocomplete="off">
                 <button id="chat-send" class="chatbot-btn">Enviar</button>
             </div>
         </div>
@@ -183,14 +168,13 @@
     <footer class="site-footer">
         <div class="footer-container">
 
-            <!-- Columna: Marca -->
             <div class="footer-col brand-col">
                 <div class="footer-logo">
                     <div class="logo-icon">H</div>
-                    <span class="logo-text">Hotelapp</span>
+                    <span class="logo-text">HotelApp</span>
                 </div>
                 <p class="footer-desc">
-                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia 
+                    Hospitalidad de lujo con tecnología de vanguardia. Reserva tu estancia
                     perfecta con nuestro sistema inteligente de gestión de habitaciones.
                 </p>
                 <div class="social-links">
@@ -201,7 +185,6 @@
                 </div>
             </div>
 
-            <!-- Columna: Destinos -->
             <div class="footer-col">
                 <h4>Nuestras Habitaciones</h4>
                 <ul class="footer-links">
@@ -214,7 +197,6 @@
                 </ul>
             </div>
 
-            <!-- Columna: Plataforma -->
             <div class="footer-col">
                 <h4>Plataforma</h4>
                 <ul class="footer-links">
@@ -227,7 +209,6 @@
                 </ul>
             </div>
 
-            <!-- Columna: Contacto -->
             <div class="footer-col contact-col">
                 <h4>Contacto</h4>
                 <ul class="footer-contact">
@@ -245,10 +226,10 @@
                 </div>
             </div>
 
-        </div><!-- /footer-container -->
+        </div>
 
         <div class="footer-bottom">
-            <p>© 2026 Hotelapp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
+            <p>© 2026 HotelApp. Excelencia en hospitalidad. Todos los derechos reservados.</p>
             <div class="footer-bottom-links">
                 <a href="#">Privacidad</a>
                 <a href="#">Cookies</a>
@@ -256,6 +237,7 @@
             </div>
         </div>
     </footer>
+
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/chatbot.js"></script>
 </body>
