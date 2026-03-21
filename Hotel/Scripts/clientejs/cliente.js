@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavbar();
     initDropdowns();
     initCarousel();
-    initChat();
+
     initMobileMenu();
     initLucide();
 });
@@ -29,8 +29,7 @@ function initNavbar() {
 function initDropdowns() {
     const dropdownTriggers = [
         { btn: 'btn-perfil', dropdown: 'perfil-dropdown' },
-        { btn: 'btn-notificaciones', dropdown: 'notif-dropdown' },
-        { btn: 'btn-ia', dropdown: 'ia-dropdown' }
+        { btn: 'btn-notificaciones', dropdown: 'notif-dropdown' }
     ];
 
     dropdownTriggers.forEach(function(trigger) {
@@ -153,99 +152,6 @@ function initCarousel() {
     createDots();
     startAutoPlay();
     resetProgress();
-}
-
-function initChat() {
-    const chatToggle = document.getElementById('chat-toggle');
-    const chatPanel = document.getElementById('chat-panel');
-    const chatClose = document.getElementById('chat-close');
-    const chatInput = document.getElementById('chat-input');
-    const chatSend = document.getElementById('chat-send');
-    const chatMessages = document.getElementById('chat-messages');
-
-    if (!chatToggle || !chatPanel) return;
-
-    chatToggle.addEventListener('click', function() {
-        chatPanel.classList.toggle('show');
-    });
-
-    if (chatClose) {
-        chatClose.addEventListener('click', function() {
-            chatPanel.classList.remove('show');
-        });
-    }
-
-    function sendMessage() {
-        const message = chatInput.value.trim();
-        if (!message) return;
-
-        const userMessage = document.createElement('div');
-        userMessage.className = 'chat-message user';
-        userMessage.innerHTML = `
-            <div class="msg-text">${escapeHtml(message)}</div>
-            <div class="msg-time">${getCurrentTime()}</div>
-        `;
-        chatMessages.appendChild(userMessage);
-
-        chatInput.value = '';
-        scrollToBottom();
-
-        setTimeout(function() {
-            const botResponse = getBotResponse(message);
-            const botMessage = document.createElement('div');
-            botMessage.className = 'chat-message bot';
-            botMessage.innerHTML = `
-                <div class="msg-text">${botResponse}</div>
-                <div class="msg-time">${getCurrentTime()}</div>
-            `;
-            chatMessages.appendChild(botMessage);
-            scrollToBottom();
-        }, 1000);
-    }
-
-    function scrollToBottom() {
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function getCurrentTime() {
-        const now = new Date();
-        return now.getHours().toString().padStart(2, '0') + ':' + 
-               now.getMinutes().toString().padStart(2, '0');
-    }
-
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    function getBotResponse(message) {
-        const lowerMessage = message.toLowerCase();
-        
-        if (lowerMessage.includes('habitacion') || lowerMessage.includes('habitación')) {
-            return 'Tenemos varias habitaciones disponibles. Desde individuales desde $120 hasta suites presidenciales desde $850. Which one te interesa?';
-        } else if (lowerMessage.includes('precio') || lowerMessage.includes('costo')) {
-            return 'Nuestros precios van desde $120 (individual) hasta $850 (presidencial) por noche. Includes breakfast!';
-        } else if (lowerMessage.includes('reserva') || lowerMessage.includes('reservar')) {
-            return 'Para reservar, puedes usar el boton "Ver disponibilidad" en cualquier habitacion o llamar a nuestro numero de atención.';
-        } else if (lowerMessage.includes('hola') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
-            return 'Hola! Soy tu asistente virtual de GrandStay Hotel. Como puedo ayudarte hoy?';
-        } else {
-            return 'Gracias por tu mensaje. Un agente te atendera en breve. Mientras tanto, puedes ver nuestras habitaciones en la seccion correspondiente.';
-        }
-    }
-
-    if (chatSend) {
-        chatSend.addEventListener('click', sendMessage);
-    }
-
-    if (chatInput) {
-        chatInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
-    }
 }
 
 function initMobileMenu() {

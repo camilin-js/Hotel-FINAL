@@ -17,48 +17,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
-    <style>
-        .chatbot-container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-        }
-        .chatbot-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .chatbot-header h1 {
-            color: var(--primary);
-        }
-        .chatbot-messages {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            min-height: 400px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .chatbot-input-area {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .chatbot-input {
-            flex: 1;
-            padding: 15px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-        .chatbot-btn {
-            padding: 15px 30px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="stylesheet" href="~/Content/clientecss/chatbot.css">
 </head>
 
 <body>
@@ -189,23 +148,34 @@
     </div>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="chatbot-container">
-        <div class="chatbot-header">
-            <h1><i data-lucide="bot"></i> Asistente Virtual</h1>
-            <p>Nuestro asistente IA esta aqui para ayudarte con tu reserva</p>
+    <main class="chatbot-wrapper" data-usuario-id="@_idUsuario">
+        <!-- SIDEBAR -->
+        <div class="chat-sidebar">
+            <button class="btn-nueva-chat" id="btn-nueva-chat">
+                <i data-lucide="plus"></i> Nueva Conversacion
+            </button>
+            <div class="conversations-list" id="conversations-list"></div>
         </div>
 
-        <div class="chatbot-messages" id="chat-messages">
-            <div class="chat-message bot">
-                <div class="msg-text">
-                    Hola! Soy el asistente virtual de Hotelapp. Como puedo ayudarte hoy?
+        <!-- AREA DEL CHAT -->
+        <div class="chat-area">
+            <div class="chat-area-header">
+                <h1><i data-lucide="bot"></i> Asistente Virtual</h1>
+                <p>Hotelapp IA esta aqui para ayudarte con tu reserva</p>
+            </div>
+
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="chat-message bot">
+                    <div class="msg-text">
+                        Hola! Soy el asistente virtual de Hotelapp. Como puedo ayudarte hoy?
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="chatbot-input-area">
-            <input type="text" id="chat-input" class="chatbot-input" placeholder="Escribe tu pregunta...">
-            <button id="chat-send" class="chatbot-btn">Enviar</button>
+            <div class="chatbot-input-area">
+                <input type="text" id="chat-input" class="chatbot-input" placeholder="Escribe tu pregunta...">
+                <button id="chat-send" class="chatbot-btn">Enviar</button>
+            </div>
         </div>
     </main>
 
@@ -286,43 +256,8 @@
             </div>
         </div>
     </footer>
-
     <script src="~/Scripts/clientejs/cliente.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-
-            var chatInput = document.getElementById('chat-input');
-            var chatSend = document.getElementById('chat-send');
-            var chatMessages = document.getElementById('chat-messages');
-
-            function sendMessage() {
-                var message = chatInput.value.trim();
-                if (!message) return;
-
-                var userMsg = document.createElement('div');
-                userMsg.className = 'chat-message user';
-                userMsg.innerHTML = '<div class="msg-text">' + message + '</div>';
-                chatMessages.appendChild(userMsg);
-                chatInput.value = '';
-
-                setTimeout(function() {
-                    var botMsg = document.createElement('div');
-                    botMsg.className = 'chat-message bot';
-                    botMsg.innerHTML = '<div class="msg-text">Gracias por tu mensaje. Un agente te atendera en breve.</div>';
-                    chatMessages.appendChild(botMsg);
-                    chatMessages.scrollTop = chatMessages.scrollHeight;
-                }, 1000);
-            }
-
-            chatSend.addEventListener('click', sendMessage);
-            chatInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') sendMessage();
-            });
-        });
-    </script>
+    <script src="~/Scripts/clientejs/chatbot.js"></script>
 </body>
 
 </html>

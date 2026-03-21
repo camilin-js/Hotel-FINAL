@@ -688,9 +688,9 @@
 
             <!-- Chat IA -->
             <div class="nav-icon-wrapper">
-                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                <a href="@Url.Action("Chatbot", "Cliente")" class="icon-btn ia-btn" aria-label="Abrir chat IA">
                     <i data-lucide="bot"></i>
-                </button>
+                </a>
             </div>
 
 
@@ -988,30 +988,6 @@
         </div>
     </footer>
 
-    <!-- Chat Panel -->
-    <div class="chat-panel" id="chat-panel">
-        <div class="chat-header">
-            <div class="chat-title">
-                <i data-lucide="bot"></i>
-                <span>Asistente Virtual</span>
-            </div>
-            <button class="chat-close" id="chat-close" aria-label="Cerrar chat">
-                <i data-lucide="x"></i>
-            </button>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="chat-message bot">
-                <div class="msg-text">Hola! Soy tu asistente virtual de Hotelapp. Como puedo ayudarte hoy?</div>
-            </div>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
-            <button id="chat-send" aria-label="Enviar mensaje">
-                <i data-lucide="send"></i>
-            </button>
-        </div>
-    </div>
-
     <!-- Slide Panel - Detalles de Factura -->
     <div class="slide-panel-overlay" id="slide-panel-overlay"></div>
     <div class="slide-panel" id="slide-panel">
@@ -1301,6 +1277,7 @@
             });
         });
     </script>
+
 </body>
 
 </html>

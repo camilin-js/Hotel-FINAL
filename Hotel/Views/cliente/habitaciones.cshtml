@@ -44,9 +44,9 @@
 
             <!-- Chat IA -->
             <div class="nav-icon-wrapper">
-                <button class="icon-btn ia-btn" id="chat-toggle" aria-label="Abrir chat IA">
+                <a href="@Url.Action("Chatbot", "Cliente")" class="icon-btn ia-btn" aria-label="Abrir chat IA">
                     <i data-lucide="bot"></i>
-                </button>
+                </a>
             </div>
 
 
@@ -300,6 +300,7 @@
         </div>
 
     </main><!-- /destinations-section -->
+
     <!-- ═══════════════════════════ MODAL DETALLE ═══════════════════════════ -->
     <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-card">
@@ -321,36 +322,6 @@
                     <button class="btn-details" id="modal-reserve">Reservar ahora</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- ═══════════════════════════ CHAT PANEL ═══════════════════════════ -->
-    <div class="chat-panel" id="chat-panel">
-        <div class="chat-header">
-            <div class="chat-title">
-                <i data-lucide="bot"></i>
-                <span>Asistente Virtual</span>
-            </div>
-            <button id="chat-close" class="chat-close">
-                <i data-lucide="x"></i>
-            </button>
-        </div>
-
-        <div class="chat-messages" id="chat-messages">
-            <div class="chat-message bot">
-                <div class="msg-text">
-                    ¡Hola! Soy tu asistente de viajes impulsado por IA local. ¿En qué puedo ayudarte
-                    hoy?
-                </div>
-                <div class="msg-time">06:58</div>
-            </div>
-        </div>
-
-        <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off" />
-            <button id="chat-send">
-                <i data-lucide="send"></i>
-            </button>
         </div>
     </div>
 
@@ -438,7 +409,6 @@
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/busqueda.js?v=@DateTime.Now.Ticks"></script>
     <script>
-        // Asignar imágenes dinámicamente según la categoría
         document.querySelectorAll('.card').forEach(function(card) {
             var categoria = card.dataset.categoria;
             var img = card.querySelector('.card-image img');
