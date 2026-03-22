@@ -15,3 +15,4 @@ class Validador {
 }
 
 window.Validador = Validador;
+

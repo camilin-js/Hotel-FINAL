@@ -3,9 +3,8 @@ document.addEventListener('DOMContentLoaded', function () {
     initGallery();
     initFavorite();
     initExtraServices(); // Maneja checkboxes y suma de servicios extra
-    initReserveModal();  // Botón Reservar → modal fechas → controlador → pago
+    initReserveModal();  // Botón Reservar → modal dinámico → controlador → pago
     initNavDropdowns();  // Dropdowns de navbar (notificaciones, perfil)
-    initFechasModal();   // Modal de fechas integrado
     initLucide();
 });
 
@@ -84,116 +83,6 @@ function initReserveModal() {
     });
 }
 
-function initFechasModal() {
-    const fechasModal = document.getElementById('fechas-modal-overlay');
-    if (!fechasModal) return;
-
-    const closeBtn = document.getElementById('fechas-modal-close');
-    const form = document.getElementById('fechas-form');
-    const fechaEntrada = document.getElementById('fecha_entrada');
-    const fechaSalida = document.getElementById('fecha_salida');
-    const idHabitacion = document.getElementById('id_habitacion');
-    const resumenFechas = document.getElementById('resumen-fechas');
-    const nochesCount = document.getElementById('noches-count');
-    const totalReserva = document.getElementById('total-reserva');
-    const errorDiv = document.getElementById('fechas-error');
-    const priceInput = document.getElementById('precio_base');
-    const precioNoche = priceInput ? parseFloat(priceInput.value) : 0;
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', function () {
-            fechasModal.style.display = 'none';
-            document.body.style.overflow = '';
-        });
-    }
-
-    fechasModal.addEventListener('click', function (e) {
-        if (e.target === fechasModal) {
-            fechasModal.style.display = 'none';
-            document.body.style.overflow = '';
-        }
-    });
-
-    function actualizarResumen() {
-        if (fechaEntrada.value && fechaSalida.value && fechaSalida.value > fechaEntrada.value) {
-            const entrada = new Date(fechaEntrada.value);
-            const salida = new Date(fechaSalida.value);
-            const noches = Math.round((salida - entrada) / (1000 * 60 * 60 * 24));
-            const total = precioNoche * noches;
-            
-            nochesCount.textContent = noches;
-            totalReserva.textContent = '$' + total.toLocaleString();
-            resumenFechas.style.display = 'block';
-            errorDiv.style.display = 'none';
-        } else {
-            resumenFechas.style.display = 'none';
-        }
-    }
-
-    fechaEntrada.addEventListener('change', function () {
-        if (fechaSalida.value && fechaSalida.value <= this.value) {
-            fechaSalida.value = '';
-        }
-        fechaSalida.min = this.value;
-        actualizarResumen();
-    });
-
-    fechaSalida.addEventListener('change', actualizarResumen);
-
-    if (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            errorDiv.style.display = 'none';
-
-            if (!fechaEntrada.value || !fechaSalida.value) {
-                errorDiv.textContent = 'Por favor selecciona ambas fechas';
-                errorDiv.style.display = 'block';
-                return;
-            }
-
-            if (fechaSalida.value <= fechaEntrada.value) {
-                errorDiv.textContent = 'La fecha de salida debe ser posterior a la entrada';
-                errorDiv.style.display = 'block';
-                return;
-            }
-
-            const formData = {
-                id_habitacion: parseInt(idHabitacion.value),
-                fecha_entrada: fechaEntrada.value,
-                fecha_salida: fechaSalida.value
-            };
-
-            const btnContinuar = document.getElementById('continuar-pago-btn');
-            btnContinuar.disabled = true;
-            btnContinuar.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Procesando...';
-
-            $.ajax({
-                url: '/habitaciones/ConfirmarReserva',
-                type: 'POST',
-                data: formData,
-                success: function (response) {
-                    if (response.success) {
-                        window.location.href = response.redirectUrl;
-                    } else {
-                        errorDiv.textContent = response.message;
-                        errorDiv.style.display = 'block';
-                        btnContinuar.disabled = false;
-                        btnContinuar.innerHTML = '<i data-lucide="credit-card"></i> Continuar al Pago';
-                        initLucide();
-                    }
-                },
-                error: function () {
-                    errorDiv.textContent = 'Error al procesar la solicitud';
-                    errorDiv.style.display = 'block';
-                    btnContinuar.disabled = false;
-                    btnContinuar.innerHTML = '<i data-lucide="credit-card"></i> Continuar al Pago';
-                    initLucide();
-                }
-            });
-        });
-    }
-}
-
 /**
  * Abre el modal de reserva con campos de fechas y huéspedes.
  * Los datos de habitación se leen del DOM de la página detalle.
@@ -216,8 +105,17 @@ function abrirModalReserva() {
     // Servicios extra seleccionados
     const serviciosExtra = obtenerServiciosExtra();
 
+    // Capacidad de la habitación
+    const capacidadHab = parseInt(document.getElementById('reserve-btn')?.dataset.capacidad) || 2;
+
     // Fecha mínima = hoy
     const hoy = new Date().toISOString().split('T')[0];
+
+    // Fecha máxima = hoy + 60 días
+    const maxDias = 60;
+    const maxDate = new Date();
+    maxDate.setDate(maxDate.getDate() + maxDias);
+    const fechaMax = maxDate.toISOString().split('T')[0];
 
     const overlay = document.createElement('div');
     overlay.id = 'reserva-modal-overlay';
@@ -250,14 +148,16 @@ function abrirModalReserva() {
                             <i data-lucide="calendar-check"></i> Fecha de entrada
                         </label>
                         <input type="date" id="modal-checkin" class="reserva-input"
-                               min="${hoy}" required>
+                               min="${hoy}" max="${fechaMax}" required>
+                        <span class="reserva-error-msg" id="checkin-error"></span>
                     </div>
                     <div class="reserva-form-field">
                         <label class="reserva-label">
                             <i data-lucide="calendar-x"></i> Fecha de salida
                         </label>
                         <input type="date" id="modal-checkout" class="reserva-input"
-                               min="${hoy}" required>
+                               min="${hoy}" max="${fechaMax}" required>
+                        <span class="reserva-error-msg" id="checkout-error"></span>
                     </div>
                 </div>
 
@@ -267,11 +167,7 @@ function abrirModalReserva() {
                         <i data-lucide="users"></i> Número de huéspedes
                     </label>
                     <select id="modal-huespedes" class="reserva-input">
-                        <option value="1">1 huésped</option>
-                        <option value="2" selected>2 huéspedes</option>
-                        <option value="3">3 huéspedes</option>
-                        <option value="4">4 huéspedes</option>
-                        <option value="5">5+ huéspedes</option>
+                        ${generarOpcionesHuespedes(capacidadHab)}
                     </select>
                 </div>
 
@@ -348,13 +244,24 @@ function abrirModalReserva() {
     }
 
     checkinInput.addEventListener('change', function () {
+        clearAllDateErrors();
+        
         if (checkoutInput.value && checkoutInput.value <= this.value) {
             checkoutInput.value = '';
+            setInputError('modal-checkout', 'checkout-error', 'La salida debe ser posterior a la entrada');
         }
         checkoutInput.min = this.value;
         actualizarResumen();
     });
-    checkoutInput.addEventListener('change', actualizarResumen);
+
+    checkoutInput.addEventListener('change', function () {
+        clearAllDateErrors();
+        
+        if (checkinInput.value && this.value <= checkinInput.value) {
+            setInputError('modal-checkout', 'checkout-error', 'La salida debe ser posterior a la entrada');
+        }
+        actualizarResumen();
+    });
 
     // Submit del formulario → guardar en sessionStorage y redirigir
     document.getElementById('form-reserva-modal').addEventListener('submit', function (e) {
@@ -363,13 +270,41 @@ function abrirModalReserva() {
         const ci = checkinInput.value;
         const co = checkoutInput.value;
 
-        if (!ci || !co || co <= ci) {
-            mostrarToastDetalle('Selecciona fechas de entrada y salida válidas.', 'error');
+        let hasError = false;
+
+        if (!ci) {
+            setInputError('modal-checkin', 'checkin-error', 'Selecciona una fecha de entrada');
+            hasError = true;
+        } else {
+            clearInputError('modal-checkin', 'checkin-error');
+        }
+
+        if (!co) {
+            setInputError('modal-checkout', 'checkout-error', 'Selecciona una fecha de salida');
+            hasError = true;
+        } else {
+            clearInputError('modal-checkout', 'checkout-error');
+        }
+
+        if (ci && co && co <= ci) {
+            setInputError('modal-checkin', 'checkin-error', '');
+            setInputError('modal-checkout', 'checkout-error', 'La salida debe ser posterior a la entrada');
+            hasError = true;
+        }
+
+        if (hasError) {
             return;
         }
 
         const noches = Math.round((new Date(co) - new Date(ci)) / 86400000);
         const huespedesNum = document.getElementById('modal-huespedes').value;
+        const capacidadMax = parseInt(document.getElementById('reserve-btn')?.dataset.capacidad) || 2;
+
+        if (parseInt(huespedesNum) > capacidadMax) {
+            mostrarToastDetalle(`Esta habitación solo acepta máximo ${capacidadMax} huéspedes`, 'error');
+            return;
+        }
+
         const huespedes = huespedesNum + ' huésped' + (parseInt(huespedesNum) > 1 ? 'es' : '');
         const serviciosExtra = obtenerServiciosExtra();
 
@@ -447,10 +382,44 @@ function setElText(id, text) {
     if (el) el.textContent = text;
 }
 
+function generarOpcionesHuespedes(capacidad) {
+    let opciones = '';
+    for (let i = 1; i <= capacidad; i++) {
+        const selected = i === 2 ? 'selected' : '';
+        opciones += `<option value="${i}" ${selected}>${i} huésped${i > 1 ? 'es' : ''}</option>`;
+    }
+    return opciones;
+}
+
+function setInputError(inputId, msgId, message) {
+    const input = document.getElementById(inputId);
+    const msg = document.getElementById(msgId);
+    if (input && msg) {
+        input.classList.add('error');
+        msg.textContent = message;
+        msg.classList.add('show');
+    }
+}
+
+function clearInputError(inputId, msgId) {
+    const input = document.getElementById(inputId);
+    const msg = document.getElementById(msgId);
+    if (input && msg) {
+        input.classList.remove('error');
+        msg.classList.remove('show');
+    }
+}
+
+function clearAllDateErrors() {
+    clearInputError('modal-checkin', 'checkin-error');
+    clearInputError('modal-checkout', 'checkout-error');
+}
+
 function cerrarModalReserva() {
     const overlay = document.getElementById('reserva-modal-overlay');
     if (overlay) overlay.remove();
     document.body.style.overflow = '';
+    clearAllDateErrors();
 }
 
 /** Inyecta los estilos del modal de reserva una sola vez */
@@ -575,6 +544,26 @@ function injectModalStyles() {
             background: white;
             box-shadow: 0 0 0 3px rgba(11,95,165,0.1);
         }
+        .reserva-input.error {
+            border-color: #EF4444 !important;
+            background: #FEF2F2 !important;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+        }
+        .reserva-error-msg {
+            color: #EF4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+            font-weight: 500;
+        }
+        .reserva-error-msg.show {
+            display: block;
+            animation: fadeInError 0.2s ease;
+        }
+        @keyframes fadeInError {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .reserva-precio-resumen {
             background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
             border: 1.5px solid rgba(11,95,165,0.15);
@@ -639,6 +628,30 @@ function injectModalStyles() {
             margin: 0;
         }
         .reserva-modal-note i { width: 13px; height: 13px; color: var(--success); }
+        @media (max-width: 480px) {
+            .reserva-modal-box {
+                padding: 1.25rem;
+                border-radius: 16px 16px 0 0;
+                max-height: 85vh;
+                margin-top: auto;
+            }
+            .reserva-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .reserva-modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .reserva-modal-sub {
+                max-width: 100%;
+            }
+            .reserva-precio-resumen {
+                padding: 0.875rem 1rem;
+            }
+            .reserva-btn-pagar {
+                padding: 0.875rem;
+            }
+        }
     `;
     document.head.appendChild(style);
 }
@@ -675,9 +688,8 @@ function initExtraServices() {
     const itineraryContent = document.getElementById('itinerary-content');
     const itinerarySummary = document.getElementById('itinerary-summary');
 
-    // Precio base inicial (extraído del elemento)
-    const basePriceText = reservePriceEl.textContent.replace('$', '').replace(',', '');
-    const basePrice = parseFloat(basePriceText);
+    // Precio base inicial (del atributo data-base-price)
+    const basePrice = parseFloat(reservePriceEl.dataset.basePrice);
 
     checkboxes.forEach(checkbox => {
         checkbox.addEventListener('change', function () {
