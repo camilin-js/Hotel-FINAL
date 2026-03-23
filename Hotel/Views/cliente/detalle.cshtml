@@ -96,25 +96,19 @@
                 <!-- Perfil -->
                 <div class="nav-icon-wrapper" id="btn-perfil">
                     @{
-                        int _idUsuario = Hotel.Helpers.SesionUsuario.ObtenerId(Session);
+                        var _usuario = ViewBag.Usuario as Hotel.Usuario;
                         string _userNombre = "Usuario";
                         string _userCorreo = "";
                         string _iniciales = "U";
-                        if (_idUsuario > 0)
+                        
+                        if (_usuario != null)
                         {
-                            using (var _db = new Hotel.HOTEL0Entities())
+                            _userNombre = (_usuario.nombre_usuario + " " + _usuario.apellido_usuario).Trim();
+                            _userCorreo = _usuario.correo_usuario;
+                            var _parts = _userNombre.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                            if (_parts.Length > 0)
                             {
-                                var _u = _db.Usuario.Find(_idUsuario);
-                                if (_u != null)
-                                {
-                                    _userNombre = (_u.nombre_usuario + " " + _u.apellido_usuario).Trim();
-                                    _userCorreo = _u.correo_usuario;
-                                    var _parts = _userNombre.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                    if (_parts.Length > 0)
-                                    {
-                                        _iniciales = string.Join("", _parts.Take(2).Select(s => s[0]));
-                                    }
-                                }
+                                _iniciales = string.Join("", _parts.Take(2).Select(s => s[0]));
                             }
                         }
                     }
@@ -154,13 +148,26 @@
             <a href="@Url.Action("Logout", "Home")" class="mobile-link danger">Cerrar Sesion</a>
         </div>
 
+        <!-- Alerta de error de reserva -->
+        @if (TempData["ErrorReserva"] != null)
+        {
+            <div class="alert-error-reserva" style="background:#FEE2E2;border:1px solid #FECACA;color:#991B1B;padding:1rem 2rem;text-align:center;font-weight:500;">
+                <i data-lucide="alert-circle" style="width:18px;height:18px;vertical-align:middle;margin-right:8px;"></i>
+                @TempData["ErrorReserva"]
+            </div>
+        }
+
         <!-- ═══════════════════════════ HERO – IMAGEN ═══════════════════════════ -->
         <section class="dest-hero" id="dest-hero">
             <img id="hero-img" src="" alt="@habitacion.nombre" class="hero-img" data-categoria="@habitacion.categoria">
             <div class="hero-overlay">
                 <div class="hero-content">
                     <div class="hero-badges">
-                        <span class="hero-status-badge" id="hero-status">Disponible</span>
+                        <span class="hero-status-badge @(habitacion.disponibilidad == "Disponible" ? "badge-disponible" : 
+                                                       habitacion.disponibilidad == "Ocupada" ? "badge-ocupada" : 
+                                                       "badge-mantenimiento")" id="hero-status">
+                            @habitacion.disponibilidad
+                        </span>
                         <span class="hero-cat-badge" id="hero-cat">@Html.Raw(nombreEmoji) @habitacion.nombre</span>
                     </div>
                     <h1 class="hero-title" id="hero-title">@habitacion.nombre</h1>
@@ -209,8 +216,6 @@
                     <div class="extra-services-list" id="extra-services-list">
 
                         <div class="extra-service-item">
-                            <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa &amp; Sauna">
-                            <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa &amp; Sauna">
                             <label class="service-checkbox-label">
                                 <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa &amp; Sauna">
                                 <span class="service-name">Acceso al Spa &amp; Sauna</span>
@@ -219,10 +224,6 @@
                         </div>
 
                         <div class="extra-service-item">
-                            <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
-                            <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
-                            <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
-                            <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
                             <label class="service-checkbox-label">
                                 <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
                                 <span class="service-name">Desayuno Buffet Premium</span>
@@ -231,9 +232,6 @@
                         </div>
 
                         <div class="extra-service-item">
-                            <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
-                            <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
-                            <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
                             <label class="service-checkbox-label">
                                 <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
                                 <span class="service-name">Cena Gourmet en Habitaci&oacute;n</span>
@@ -267,6 +265,7 @@
 
                 <!-- TARJETA DE RESERVA -->
                 <div class="reserve-card" id="reserve-card">
+                    <input type="hidden" id="id_habitacion" value="@habitacion.id">
                     <div class="reserve-price-row">
                         <span class="reserve-price" id="reserve-price" data-base-price="@habitacion.precio">$@habitacion.precio</span>
                         <span class="reserve-per">/ noche</span>
@@ -277,10 +276,20 @@
                         <span class="reserve-reviews-count" id="reserve-reviews">&middot; 0 rese&ntilde;as</span>
                     </div>
                     <hr class="reserve-divider">
-                    <button class="reserve-btn" id="reserve-btn" data-precio="@habitacion.precio">
-                        <i data-lucide="calendar-check"></i>
-                        Reservar ahora
-                    </button>
+                    @if (habitacion.disponibilidad == "Disponible")
+                    {
+                        <button class="reserve-btn" id="reserve-btn" data-precio="@habitacion.precio" data-capacidad="@habitacion.capacidad">
+                            <i data-lucide="calendar-check"></i>
+                            Reservar ahora
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="reserve-btn" disabled style="opacity: 0.5; cursor: not-allowed;">
+                            <i data-lucide="x-circle"></i>
+                            @(habitacion.disponibilidad == "Ocupada" ? "Habitación Ocupada" : "En Mantenimiento")
+                        </button>
+                    }
                     <p class="reserve-note">
                         <i data-lucide="shield-check"></i>
                         No se procesar&aacute;n pagos en l&iacute;nea. La confirmaci&oacute;n se har&aacute; directamente.
@@ -390,154 +399,6 @@
             </div>
         </footer>
 
-        <!-- ════ PANEL DESLIZANTE – DETALLE ACTIVIDAD ════ -->
-        <div class="activity-panel-overlay" id="activity-panel-overlay"></div>
-
-        <aside class="activity-panel" id="activity-panel" role="dialog" aria-modal="true" aria-label="Detalle de servicio extra">
-
-            <!-- Cabecera del panel -->
-            <div class="ap-header">
-                <h3 class="ap-header-title">Detalle del servicio</h3>
-                <button class="ap-close" id="ap-close" aria-label="Cerrar panel">
-                    <i data-lucide="x"></i>
-                </button>
-            </div>
-
-            <!-- Imagen de la actividad -->
-            <div class="ap-img-wrapper">
-                <img id="ap-img" src="" alt="">
-                <div class="ap-img-badge">
-                    <i data-lucide="star"></i>
-                    <span id="ap-rating-val">4.8</span>
-                </div>
-            </div>
-
-            <!-- Info de la actividad -->
-            <div class="ap-body">
-                <h2 class="ap-title" id="ap-title">Servicio Adicional</h2>
-
-                <div class="ap-chips-row">
-                    <span class="ap-chip">
-                        <i data-lucide="tag"></i>
-                        <span id="ap-category">Servicio</span>
-                    </span>
-                    <span class="ap-chip">
-                        <i data-lucide="clock"></i>
-                        <span id="ap-duration">Disponible todo el d&iacute;a</span>
-                    </span>
-                </div>
-
-                <p class="ap-desc" id="ap-desc">Descripci&oacute;n del servicio adicional.</p>
-
-                <div class="ap-divider"></div>
-
-                <!-- Precio por persona -->
-                <div class="ap-price-row">
-                    <span class="ap-price-label">Precio por persona</span>
-                    <span class="ap-price-value" id="ap-price-unit">$0</span>
-                </div>
-
-                <!-- Selector de personas -->
-                <div class="ap-persons-section">
-                    <p class="ap-persons-label">
-                        <i data-lucide="users"></i>
-                        N&uacute;mero de personas
-                    </p>
-                    <div class="ap-persons-control">
-                        <button class="ap-qty-btn" id="ap-minus" aria-label="Reducir personas">
-                            <i data-lucide="minus"></i>
-                        </button>
-                        <input type="number" id="ap-persons" class="ap-qty-input" min="1" max="20" value="1" readonly>
-                        <button class="ap-qty-btn" id="ap-plus" aria-label="Aumentar personas">
-                            <i data-lucide="plus"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Fecha y hora de la actividad -->
-                <div class="ap-datetime-section">
-                    <p class="ap-persons-label">
-                        <i data-lucide="calendar"></i>
-                        Fecha y hora
-                    </p>
-                    <div class="ap-datetime-row">
-                        <input type="date" id="ap-date" class="ap-date-input">
-                        <input type="time" id="ap-time" class="ap-time-input" value="09:00">
-                    </div>
-                </div>
-
-                <div class="ap-divider"></div>
-
-                <!-- Total -->
-                <div class="ap-total-row">
-                    <span class="ap-total-label">Total estimado</span>
-                    <span class="ap-total-value" id="ap-total">$0</span>
-                </div>
-
-                <!-- Bot&oacute;n confirmar -->
-                <button class="ap-confirm-btn" id="ap-confirm-btn">
-                    <i data-lucide="plus-circle"></i>
-                    A&ntilde;adir a la reserva
-                </button>
-
-                <p class="ap-note">
-                    <i data-lucide="info"></i>
-                    La coordinaci&oacute;n final se realizar&aacute; con el equipo del hotel.
-                </p>
-            </div>
-        </aside>
-
-        <!-- Modal de Fechas de Reserva -->
-        <div class="reserve-modal-overlay" id="fechas-modal-overlay" role="dialog" aria-modal="true">
-            <div class="reserve-modal-card" style="max-width: 450px;">
-                <button class="modal-close" id="fechas-modal-close" aria-label="Cerrar">
-                    <i data-lucide="x"></i>
-                </button>
-                <div class="reserve-modal-icon">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <h3>Selecciona las fechas</h3>
-                <p>Elige cuando te hospedaras en <strong id="fechas-habitacion-nombre">@habitacion.nombre</strong></p>
-                
-                <form id="fechas-form">
-                    <input type="hidden" id="id_habitacion" value="@habitacion.id">
-                    <input type="hidden" id="precio_base" value="@habitacion.precio">
-                    
-                    <div class="form-group">
-                        <label for="fecha_entrada"><i data-lucide="log-in"></i> Fecha de Entrada</label>
-                        <input type="date" id="fecha_entrada" name="fecha_entrada" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="fecha_salida"><i data-lucide="log-out"></i> Fecha de Salida</label>
-                        <input type="date" id="fecha_salida" name="fecha_salida" required>
-                    </div>
-                    
-                    <div class="resumen-fechas" id="resumen-fechas" style="display: none;">
-                        <div class="resumen-row">
-                            <span>Noches:</span>
-                            <span id="noches-count">0</span>
-                        </div>
-                        <div class="resumen-row">
-                            <span>Precio por noche:</span>
-                            <span>$@habitacion.precio</span>
-                        </div>
-                        <div class="resumen-row total">
-                            <span>Total:</span>
-                            <span id="total-reserva">$0</span>
-                        </div>
-                    </div>
-                    
-                    <div id="fechas-error" class="alert alert-danger" style="display: none;"></div>
-                    
-                    <button type="submit" class="reserve-modal-btn" id="continuar-pago-btn">
-                        <i data-lucide="credit-card"></i>
-                        Continuar al Pago
-                    </button>
-                </form>
-            </div>
-        </div>
-
         <!-- Modal de Reserva (bot&oacute;n sidebar) -->
         <div class="reserve-modal-overlay" id="reserve-modal-overlay" role="dialog" aria-modal="true">
             <div class="reserve-modal-card">
@@ -556,7 +417,7 @@
             </div>
         </div>
 
-        <script src="~/Scripts/shared/imagenes-habitacion.js"></script>
+        <script src="~/Scripts/Global/imagenes-habitacion.js"></script>
         <script src="~/Scripts/clientejs/cliente.js"></script>
         <script>
             var heroImg = document.getElementById('hero-img');

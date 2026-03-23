@@ -68,6 +68,48 @@ namespace Hotel.Controllers
                     rating = 4.5m
                 };
 
+                string disponibilidad = "Disponible";
+                bool enMantenimiento = !habitacionDB.estado_habitacion;
+
+                if (enMantenimiento)
+                {
+                    disponibilidad = "En Mantenimiento";
+                }
+                else
+                {
+                    var hoy = DateTime.Today;
+                    var reservasActivas = db.Reserva
+                        .Where(r => r.id_habitacion == id
+                                 && (r.estado_reserva == "Confirmada" 
+                                  || r.estado_reserva == "Pendiente" 
+                                  || r.estado_reserva == "Activa")
+                                 && r.fecha_ini_reserva <= hoy
+                                 && r.fecha_fin_reserva >= hoy)
+                        .Any();
+    
+                    if (reservasActivas)
+                    {
+                        disponibilidad = "Ocupada";
+                    }
+                }
+
+                habitacion.disponibilidad = disponibilidad;
+
+                int idUsuarioSesion = SesionUsuario.ObtenerId(Session);
+                object usuarioSesion = null;
+                if (idUsuarioSesion > 0)
+                {
+                    try
+                    {
+                        usuarioSesion = db.Usuario.Find(idUsuarioSesion);
+                    }
+                    catch (Exception ex)
+                    {
+                        Trace.WriteLine("Error cargando usuario: " + ex.Message);
+                    }
+                }
+                ViewBag.Usuario = usuarioSesion;
+
                 ViewBag.Habitacion = habitacion;
             }
 
@@ -108,8 +150,9 @@ namespace Hotel.Controllers
 
                 if (reservaTemp == null)
                 {
-                    Trace.WriteLine("ReservaTemp is null, redirecting");
-                    return RedirectToAction("Habitaciones");
+                    Trace.WriteLine("ReservaTemp is null, redirecting to detail");
+                    TempData["ErrorReserva"] = "Tu sesi\u00f3n de reserva expir\u00f3. Por favor, selecciona las fechas nuevamente.";
+                    return RedirectToAction("detalle", new { id = id > 0 ? id : 0 });
                 }
 
                 int idUsuario = SesionUsuario.ObtenerId(Session);
@@ -172,6 +215,20 @@ namespace Hotel.Controllers
                         return Json(new { success = false, message = "Habitación no encontrada" });
                     }
 
+                    var reservasConflicto = db.Reserva
+                        .Where(r => r.id_habitacion == request.id_habitacion
+                                 && (r.estado_reserva == "Confirmada" 
+                                  || r.estado_reserva == "Pendiente" 
+                                  || r.estado_reserva == "Activa")
+                                 && r.fecha_ini_reserva < request.fecha_salida
+                                 && r.fecha_fin_reserva > request.fecha_entrada)
+                        .Any();
+
+                    if (reservasConflicto)
+                    {
+                        return Json(new { success = false, message = "La habitación no está disponible para las fechas seleccionadas" });
+                    }
+
                     int noches = (request.fecha_salida - request.fecha_entrada).Days;
                     decimal total = habitacion.precio_habitacion * noches;
 
@@ -232,6 +289,7 @@ namespace Hotel.Controllers
         public string vista { get; set; }
         public string servicios { get; set; }
         public decimal rating { get; set; }
+        public string disponibilidad { get; set; }
     }
 
     public class ReservaTempViewModel
