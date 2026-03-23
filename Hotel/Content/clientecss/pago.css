@@ -120,13 +120,56 @@
 }
 
 .pago-layout {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 2rem;
-    align-items: start;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 2rem 1.5rem !important;
+    display: grid !important;
+    grid-template-columns: 1fr 380px !important;
+    gap: 2rem !important;
+    align-items: start !important;
+    flex-wrap: nowrap !important;
+}
+
+@media screen and (min-width: 769px) {
+    .pago-layout {
+        display: grid !important;
+        grid-template-columns: 1fr 380px !important;
+    }
+
+    body.pago-body .pago-layout {
+        display: grid !important;
+        grid-template-columns: 1fr 380px !important;
+    }
+
+    .pago-summary-col {
+        position: sticky !important;
+        position: -webkit-sticky !important;
+        top: 90px !important;
+        align-self: start !important;
+        height: fit-content !important;
+        z-index: 100 !important;
+    }
+}
+
+.pago-form-col,
+.pago-summary-col {
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+.pago-layout > * {
+    width: auto !important;
+    max-width: none !important;
+}
+
+.pago-summary-col {
+    position: sticky !important;
+    top: 90px !important;
+    align-self: start !important;
+    height: fit-content !important;
+    z-index: 10 !important;
+    overflow: visible !important;
 }
 
 /* ─── Encabezado formulario ─── */
@@ -1707,7 +1750,7 @@
 /* ═══════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════ */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
     .pago-layout {
         grid-template-columns: 1fr;
     }

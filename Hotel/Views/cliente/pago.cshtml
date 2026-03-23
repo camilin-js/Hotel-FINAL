@@ -129,7 +129,7 @@
     <!-- ═══════════════════════════ CONTENIDO PAGO ═══════════════════════════ -->
     <main class="pago-main" id="pago-main">
 
-        <div class="pago-layout">
+        <div class="pago-layout" id="pago-main-layout">
 
             <!-- ────────── COLUMNA: FORMULARIO DE PAGO ────────── -->
             <div class="pago-form-col">
@@ -183,7 +183,7 @@
                         <label for="pago-solicitudes" class="field-label">
                             <i data-lucide="message-square"></i> Solicitudes especiales (opcional)
                         </label>
-                        <textarea id="pago-solicitudes" class="field-textarea" rows="3" placeholder="Cama extra, llegada tard&iacute;a, alergias alimentarias..."></textarea>
+                        <textarea id="pago-solicitudes" class="field-textarea" rows="3" maxlength="100" placeholder="Cama extra, llegada tard&iacute;a, alergias alimentarias..."></textarea>
                     </div>
                 </div>
 
@@ -199,14 +199,6 @@
                         <button class="method-tab active" data-method="tarjeta" id="tab-tarjeta">
                             <i data-lucide="credit-card"></i>
                             Tarjeta de Cr&eacute;dito/D&eacute;bito
-                        </button>
-                        <button class="method-tab" data-method="transferencia" id="tab-transferencia">
-                            <i data-lucide="building-2"></i>
-                            Transferencia Bancaria
-                        </button>
-                        <button class="method-tab" data-method="efectivo" id="tab-efectivo">
-                            <i data-lucide="banknote"></i>
-                            Efectivo en Hotel
                         </button>
                     </div>
 
@@ -242,7 +234,8 @@
                                     <i data-lucide="credit-card"></i> N&uacute;mero de tarjeta
                                 </label>
                                 <div class="card-input-wrapper">
-                                    <input type="text" id="card-number" class="field-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    <input type="text" id="card-number" class="field-input" placeholder="1234 5678 9012 3456" maxlength="19"
+                                           oninput="Validador.soloNumerosInput(this)">
                                     <span class="card-type-badge" id="card-type-badge"></span>
                                 </div>
                             </div>
@@ -263,7 +256,8 @@
                                     <i data-lucide="lock"></i> CVV / CVC
                                 </label>
                                 <div class="card-input-wrapper">
-                                    <input type="text" id="card-cvv" class="field-input" placeholder="123" maxlength="4">
+                                    <input type="text" id="card-cvv" class="field-input" placeholder="123" maxlength="4"
+                                           oninput="Validador.soloNumerosInput(this)">
                                     <span class="cvv-hint" title="C&oacute;digo de 3-4 d&iacute;gitos al dorso de tu tarjeta">
                                         <i data-lucide="help-circle"></i>
                                     </span>
@@ -272,79 +266,7 @@
                         </div>
                     </div>
 
-                    <!-- Panel: Transferencia -->
-                    <div class="method-panel" id="panel-transferencia">
-                        <div class="bank-info-card">
-                            <div class="bank-info-header">
-                                <i data-lucide="building-2"></i>
-                                <span>Datos Bancarios</span>
-                            </div>
-                            <div class="bank-info-grid">
-                                <div class="bank-info-row">
-                                    <span class="bank-label">Banco</span>
-                                    <span class="bank-value">Bancolombia</span>
-                                </div>
-                                <div class="bank-info-row">
-                                    <span class="bank-label">Tipo de cuenta</span>
-                                    <span class="bank-value">Ahorros</span>
-                                </div>
-                                <div class="bank-info-row">
-                                    <span class="bank-label">N&uacute;mero de cuenta</span>
-                                    <span class="bank-value">456-789-0123</span>
-                                </div>
-                                <div class="bank-info-row">
-                                    <span class="bank-label">NIT</span>
-                                    <span class="bank-value">900.123.456-7</span>
-                                </div>
-                                <div class="bank-info-row">
-                                    <span class="bank-label">Titular</span>
-                                    <span class="bank-value">Hotelapp S.A.S</span>
-                                </div>
-                            </div>
-                            <p class="bank-note">
-                                <i data-lucide="info"></i>
-                                Sube el comprobante de transferencia al confirmar y env&iacute;alo a <strong>pagos@hotelapp.com</strong>
-                            </p>
-                            <div class="form-field form-field-full" style="margin-top:1rem">
-                                <label for="comprobante-upload" class="field-label">
-                                    <i data-lucide="upload"></i> Subir comprobante (PDF/Imagen)
-                                </label>
-                                <div class="upload-zone" id="upload-zone">
-                                    <i data-lucide="upload-cloud"></i>
-                                    <p>Arrastra aqu&iacute; o <span>haz clic para seleccionar</span></p>
-                                    <input type="file" id="comprobante-upload" accept=".pdf,.jpg,.png" hidden>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Panel: Efectivo -->
-                    <div class="method-panel" id="panel-efectivo">
-                        <div class="efectivo-info-card">
-                            <div class="efectivo-icon">
-                                <i data-lucide="store"></i>
-                            </div>
-                            <h3>Pago en Recepci&oacute;n</h3>
-                            <p>Tu reserva quedar&aacute; <strong>pendiente de confirmaci&oacute;n</strong> hasta que realices el pago en la recepci&oacute;n del hotel al momento del check-in.</p>
-                            <div class="efectivo-steps">
-                                <div class="efectivo-step">
-                                    <div class="efectivo-step-num">1</div>
-                                    <span>Confirma tu reserva sin pago previo</span>
-                                </div>
-                                <div class="efectivo-step">
-                                    <div class="efectivo-step-num">2</div>
-                                    <span>Recibir&aacute;s un c&oacute;digo de reserva por email</span>
-                                </div>
-                                <div class="efectivo-step">
-                                    <div class="efectivo-step-num">3</div>
-                                    <span>Presenta el c&oacute;digo al hacer check-in y paga</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ─── Términos y condiciones ─── -->
+                    <!-- ─── Términos y condiciones ─── -->
                 <div class="pago-terms">
                     <label class="terms-label" for="acepto-terminos">
                         <input type="checkbox" id="acepto-terminos" class="terms-checkbox">
@@ -597,6 +519,7 @@
         </div>
     </footer>
 
+    <script src="~/Scripts/Global/validaciones.js"></script>
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/pago.js"></script>
     <script>

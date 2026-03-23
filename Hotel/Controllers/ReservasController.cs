@@ -130,6 +130,11 @@ namespace Hotel.Controllers
                     return Json(new { success = false, message = "Las fechas no son válidas" });
                 }
 
+                if (!string.IsNullOrEmpty(request.observaciones) && request.observaciones.Length > 100)
+                {
+                    return Json(new { success = false, message = "Las solicitudes especiales no pueden exceder 100 caracteres" });
+                }
+
                 using (var db = new HOTEL0Entities())
                 {
                     var habitacion = db.Habitacion.Find(request.id_habitacion);
@@ -141,9 +146,6 @@ namespace Hotel.Controllers
                     // Backend C# hace todos los cálculos
                     decimal precioNoche = habitacion.precio_habitacion;
                     decimal subtotal = precioNoche * noches;
-                    decimal iva = Math.Round(subtotal * 0.19m, 2);
-                    decimal descuento = 0;
-                    decimal total = subtotal + iva;
 
                     // Crear la reserva en la base de datos
                     var nuevaReserva = new Reserva
@@ -158,8 +160,44 @@ namespace Hotel.Controllers
                     db.Reserva.Add(nuevaReserva);
                     db.SaveChanges();
 
-                    // Crear la factura asociada a la reserva
+                    // Guardar servicios extra en Reserva_Servicio
+                    decimal totalServicios = 0;
+                    if (request.servicios != null && request.servicios.Any())
+                    {
+                        foreach (var svc in request.servicios)
+                        {
+                            var servicio = db.Servicio
+                                .FirstOrDefault(s => s.nombre_servicio == svc.nombre);
+                            
+                            if (servicio != null)
+                            {
+                                var reservaServicio = new Reserva_Servicio
+                                {
+                                    id_reserva = nuevaReserva.id_reserva,
+                                    id_servicio = servicio.id_servicio,
+                                    cantidad = 1,
+                                    precio_unitario = svc.precio
+                                };
+                                db.Reserva_Servicio.Add(reservaServicio);
+                                totalServicios += svc.precio;
+                            }
+                        }
+                        db.SaveChanges();
+                    }
+
+                    // Calcular totales incluyendo servicios
+                    decimal subtotalConServicios = subtotal + totalServicios;
+                    decimal iva = Math.Round(subtotalConServicios * 0.19m, 2);
+                    decimal descuento = 0;
+                    decimal total = subtotalConServicios + iva;
+
+                    // Crear la descripción de la factura incluyendo servicios
                     string descripcionFactura = $"Reserva {habitacion.tipo_habitacion} - {noches} noche{(noches > 1 ? "s" : "")}";
+                    if (request.servicios != null && request.servicios.Any())
+                    {
+                        var nombresServicios = string.Join(", ", request.servicios.Select(s => s.nombre));
+                        descripcionFactura += $"\nServicios: {nombresServicios}";
+                    }
                     
                     var factura = new Factura
                     {
@@ -293,5 +331,12 @@ namespace Hotel.Controllers
         public string ano_expiracion { get; set; }
         public string cvv { get; set; }
         public string nombre_titular { get; set; }
+        public List<ServicioExtraRequest> servicios { get; set; }
+    }
+
+    public class ServicioExtraRequest
+    {
+        public string nombre { get; set; }
+        public decimal precio { get; set; }
     }
 }

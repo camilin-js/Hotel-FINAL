@@ -348,8 +348,9 @@ function initFormularioPago(reserva) {
                 showToast('Ingresa la fecha de vencimiento (MM/AA).', 'error');
                 return;
             }
-            if (!cvv || cvv.length < 3) {
-                showToast('Ingresa el código CVV/CVC de tu tarjeta.', 'error');
+            const resultadoCVV = Validador.validarCVV(cvv);
+            if (!resultadoCVV.valido) {
+                showToast(resultadoCVV.mensaje, 'error');
                 return;
             }
         }
@@ -375,8 +376,6 @@ function initFormularioPago(reserva) {
 function formatMetodo(m) {
     const map = {
         tarjeta: 'Tarjeta de Crédito/Débito',
-        transferencia: 'Transferencia Bancaria',
-        efectivo: 'Pago en Efectivo (Hotel)',
     };
     return map[m] || m;
 }
@@ -476,6 +475,11 @@ function procesarPagoReal() {
         return;
     }
 
+    if (observaciones.length > 100) {
+        showToast('Las solicitudes especiales no pueden exceder 100 caracteres.', 'error');
+        return;
+    }
+
     // Calcular noches
     let noches = reservaData.noches;
     if (!noches && fechaEntrada && fechaSalida) {
@@ -511,7 +515,8 @@ function procesarPagoReal() {
         subtotal: subtotal,
         iva: iva,
         descuento: 0,
-        total: total
+        total: total,
+        servicios: reservaData.serviciosExtra || []
     };
 
     console.log('Enviando pago con datos:', pagoData);
