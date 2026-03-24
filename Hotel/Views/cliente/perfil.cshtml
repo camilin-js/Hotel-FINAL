@@ -30,6 +30,8 @@
     <link rel="stylesheet" href="~/Content/clientecss/perfil.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
     <script src="~/Scripts/Global/validaciones.js"></script>
@@ -311,17 +313,18 @@
                             btnGuardar.innerHTML = '<i data-lucide="check"></i> Guardado';
                             btnGuardar.classList.add('saved');
                             lucide.createIcons();
+                            showSuccess('Cambios guardados', 'Tu perfil se ha actualizado correctamente.', 2000);
                             setTimeout(function () {
                                 btnGuardar.innerHTML = '<i data-lucide="save"></i> Guardar cambios';
                                 btnGuardar.classList.remove('saved');
                                 lucide.createIcons();
                             }, 2000);
                         } else {
-                            alert(data.message || 'Error al guardar los cambios');
+                            showError('Error', data.message || 'Error al guardar los cambios');
                         }
                     })
                     .catch(function () {
-                        alert('Error al conectar con el servidor');
+                        showError('Error de conexión', 'No se pudo conectar con el servidor. Verifica tu conexión a internet.');
                     });
                 });
             }

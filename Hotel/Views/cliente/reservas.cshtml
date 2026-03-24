@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="~/Content/clientecss/busqueda.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/Scripts/js/sweetalert-config.js"></script>
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
     <style>
@@ -1163,29 +1165,31 @@
             // Cancelar Reserva - Botón en el panel lateral
             btnCancelarReservaPanel.addEventListener('click', function() {
                 if (currentReservaId) {
-                    if (confirm('¿Estás seguro de que deseas cancelar esta reserva?')) {
-                        fetch('@Url.Action("Cancelar", "Reservas")', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({ id: currentReservaId })
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                alert('Reserva cancelada correctamente. El proceso de reembolso será procesado en 3-5 días hábiles.');
-                                closeSlidePanel();
-                                location.reload();
-                            } else {
-                                alert(data.message || 'Error al cancelar la reserva');
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Error al procesar la solicitud');
-                        });
-                    }
+                    showConfirm('¿Cancelar reserva?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
+                        if (result) {
+                            fetch('@Url.Action("Cancelar", "Reservas")', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ id: currentReservaId })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    showSuccess('Reserva cancelada', 'El proceso de reembolso será procesado en 3-5 días hábiles.', 2000);
+                                    closeSlidePanel();
+                                    setTimeout(() => location.reload(), 2000);
+                                } else {
+                                    showError('Error', data.message || 'Error al cancelar la reserva');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                showError('Error de conexión', 'No se pudo procesar la solicitud. Verifica tu conexión a internet.');
+                            });
+                        }
+                    });
                 }
             });
 
@@ -1195,29 +1199,31 @@
                     const card = this.closest('.res-card');
                     const reservaId = card.dataset.reservaId;
                     const codigo = card.dataset.codigo;
-                    
-                    if (confirm('¿Estás seguro de que deseas cancelar la reserva #' + codigo + '?')) {
-                        fetch('@Url.Action("Cancelar", "Reservas")', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({ id: reservaId })
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                alert('Reserva cancelada correctamente. El proceso de reembolso será procesado en 3-5 días hábiles.');
-                                location.reload();
-                            } else {
-                                alert(data.message || 'Error al cancelar la reserva');
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Error al procesar la solicitud');
-                        });
-                    }
+
+                    showConfirm('¿Cancelar reserva #' + codigo + '?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
+                        if (result) {
+                            fetch('@Url.Action("Cancelar", "Reservas")', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ id: reservaId })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    showSuccess('Reserva cancelada', 'El proceso de reembolso será procesado en 3-5 días hábiles.', 2000);
+                                    setTimeout(() => location.reload(), 2000);
+                                } else {
+                                    showError('Error', data.message || 'Error al cancelar la reserva');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                showError('Error de conexión', 'No se pudo procesar la solicitud. Verifica tu conexión a internet.');
+                            });
+                        }
+                    });
                 });
             });
 

@@ -344,14 +344,14 @@ function abrirModalReserva() {
                     
                     window.location.href = response.redirectUrl;
                 } else {
-                    alert(response.message || 'Error al procesar la reserva');
+                    showError('Error', response.message || 'Error al procesar la reserva');
                     btnPagar.disabled = false;
                     btnPagar.innerHTML = '<i data-lucide="credit-card"></i> Ir a Pagar';
                     initLucide();
                 }
             },
             error: function () {
-                alert('Error de conexión con el servidor');
+                showError('Error de conexión', 'No se pudo conectar con el servidor. Verifica tu conexión a internet.');
                 btnPagar.disabled = false;
                 btnPagar.innerHTML = '<i data-lucide="credit-card"></i> Ir a Pagar';
                 initLucide();

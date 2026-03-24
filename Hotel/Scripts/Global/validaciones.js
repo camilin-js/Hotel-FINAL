@@ -32,6 +32,15 @@ class Validador {
         return valorLimpio;
     }
 
+    static soloLetrasInput(input) {
+        if (!input) return;
+        const valorLimpio = this.soloLetras(input.value);
+        if (input.value !== valorLimpio) {
+            input.value = valorLimpio;
+        }
+        return valorLimpio;
+    }
+
     static validarCVV(cvv) {
         if (!cvv || cvv.length < 3 || cvv.length > 4) {
             return {

@@ -22,6 +22,8 @@
         <link rel="stylesheet" href="~/Content/clientecss/detalle_hotel.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
         <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="~/Scripts/js/sweetalert-config.js"></script>
         <script src="~/Scripts/jquery-3.7.0.min.js"></script>
         <script src="~/Scripts/bootstrap.bundle.min.js"></script>
         <script src="~/Scripts/clientejs/detalle.js"></script>
@@ -62,32 +64,14 @@
                 <div class="nav-icon-wrapper" id="btn-notificaciones">
                     <button class="icon-btn notification" aria-label="Notificaciones">
                         <i data-lucide="bell"></i>
-                        <span class="dot"></span>
+                        <span class="dot" id="notif-dot"></span>
                     </button>
                     <div class="dropdown notif-dropdown" id="notif-dropdown">
                         <p class="dropdown-title">Notificaciones</p>
-                        <div class="notif-item unread">
-                            <i data-lucide="tag"></i>
-                            <div>
-                                <p>Nueva oferta en Suite Presidencial!</p>
-                                <span>Hace 5 min</span>
-                            </div>
+                        <div id="notif-list">
+                            <!-- Notificaciones dinámicas desde sessionStorage -->
                         </div>
-                        <div class="notif-item unread">
-                            <i data-lucide="tag"></i>
-                            <div>
-                                <p>Tu reserva fue confirmada</p>
-                                <span>Hace 1 hora</span>
-                            </div>
-                        </div>
-                        <div class="notif-item">
-                            <i data-lucide="star"></i>
-                            <div>
-                                <p>Califícanos tu experiencia</p>
-                                <span>Ayer</span>
-                            </div>
-                        </div>
-                        <a href="#" class="dropdown-footer">Ver todas</a>
+                        <a href="#" class="dropdown-footer" id="notif-ver-todas">Ver todas</a>
                     </div>
                 </div>
 
@@ -151,8 +135,8 @@
         <!-- Alerta de error de reserva -->
         @if (TempData["ErrorReserva"] != null)
         {
-            <div class="alert-error-reserva" style="background:#FEE2E2;border:1px solid #FECACA;color:#991B1B;padding:1rem 2rem;text-align:center;font-weight:500;">
-                <i data-lucide="alert-circle" style="width:18px;height:18px;vertical-align:middle;margin-right:8px;"></i>
+            <div class="alert-error-reserva">
+                <i data-lucide="alert-circle"></i>
                 @TempData["ErrorReserva"]
             </div>
         }
@@ -424,6 +408,55 @@
             if (heroImg && heroImg.dataset.categoria) {
                 heroImg.src = window.getImagenPorTipo(heroImg.dataset.categoria);
             }
+
+            // Sistema de notificaciones dinámicas desde sessionStorage
+            function initNotificaciones() {
+                const notifList = document.getElementById('notif-list');
+                const notifDot = document.getElementById('notif-dot');
+                const storedNotifs = sessionStorage.getItem('hotelapp_notificaciones');
+
+                if (storedNotifs) {
+                    try {
+                        const notificaciones = JSON.parse(storedNotifs);
+                        if (notificaciones.length > 0) {
+                            notifList.innerHTML = notificaciones.map((n, i) => `
+                                <div class="notif-item ${i === 0 ? 'unread' : ''}">
+                                    <i data-lucide="${n.icon || 'bell'}"></i>
+                                    <div>
+                                        <p>${n.mensaje}</p>
+                                        <span>${n.tiempo || 'Ahora'}</span>
+                                    </div>
+                                </div>
+                            `).join('');
+                            lucide.createIcons();
+                            if (notifDot) notifDot.style.display = 'block';
+                            return;
+                        }
+                    } catch(e) {}
+                }
+
+                // Notificaciones por defecto si no hay datos
+                notifList.innerHTML = `
+                    <div class="notif-item unread">
+                        <i data-lucide="info"></i>
+                        <div>
+                            <p>Bienvenido a Hotelapp</p>
+                            <span>Ahora</span>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <i data-lucide="calendar-check"></i>
+                        <div>
+                            <p>Revisa tus reservas activas</p>
+                            <span>Hoy</span>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+
+            // Inicializar notificaciones al cargar
+            document.addEventListener('DOMContentLoaded', initNotificaciones);
         </script>
 
 </body>

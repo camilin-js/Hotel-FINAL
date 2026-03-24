@@ -243,7 +243,8 @@
                                 <label for="card-name" class="field-label">
                                     <i data-lucide="user"></i> Nombre en la tarjeta
                                 </label>
-                                <input type="text" id="card-name" class="field-input" placeholder="Ej: RONALD GARCIA">
+                                <input type="text" id="card-name" class="field-input" placeholder="Ej: RONALD GARCIA" maxlength="30"
+                                       oninput="Validador.soloLetrasInput(this)">
                             </div>
                             <div class="form-field">
                                 <label for="card-expiry" class="field-label">

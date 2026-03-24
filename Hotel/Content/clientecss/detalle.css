@@ -18,6 +18,16 @@
 
 /* Alerta de error de reserva */
 .alert-error-reserva {
+    background: #FEE2E2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 1rem 2rem;
+    text-align: center;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     animation: slideDownAlert 0.3s ease;
 }
 
