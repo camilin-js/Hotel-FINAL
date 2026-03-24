@@ -288,7 +288,7 @@
                     <i data-lucide="info"></i>
                     <div>
                         <p class="nota-title">Condiciones de la Reserva</p>
-                        <p class="nota-text">Cancelaci&oacute;n gratuita hasta 48 horas antes del check-in. Pasado este plazo se aplicar&aacute; un cargo del 50% del valor de la primera noche.</p>
+                        <p class="nota-text">Tiene 2 horas v&aacute;lidas para cancelar. Despu&eacute;s de este tiempo no podr&aacute; cancelar su reserva.</p>
                     </div>
                 </div>
                 <div class="factura-nota">
@@ -317,6 +317,10 @@
             <button class="factura-action-btn btn-descargar" id="btn-descargar">
                 <i data-lucide="download"></i>
                 Descargar PDF
+            </button>
+            <button class="factura-action-btn btn-cancelar-factura" id="btn-cancelar-factura">
+                <i data-lucide="x-circle"></i>
+                Cancelar Reserva
             </button>
             <a href="@Url.Action("reservas", "Cliente")" class="factura-action-btn btn-mis-reservas" id="btn-mis-reservas">
                 <i data-lucide="calendar"></i>
@@ -410,5 +414,62 @@
 
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/pago.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const reservaId = urlParams.get('id');
+            
+            function verificarTiempoCancelacion() {
+                if (reservaId) {
+                    const cookieName = 'Reserva_' + reservaId + '_FechaPago';
+                    const cookie = document.cookie.split('; ').find(row => row.startsWith(cookieName + '='));
+                    const btnCancelar = document.getElementById('btn-cancelar-factura');
+                    
+                    if (cookie && btnCancelar) {
+                        const fechaPagoStr = cookie.split('=')[1];
+                        const fechaPago = new Date(fechaPagoStr);
+                        const ahora = new Date();
+                        const horasTranscurridas = (ahora - fechaPago) / (1000 * 60 * 60);
+                        
+                        if (horasTranscurridas >= 2) {
+                            btnCancelar.style.display = 'none';
+                        }
+                    }
+                }
+            }
+            
+            verificarTiempoCancelacion();
+            
+            const btnCancelar = document.getElementById('btn-cancelar-factura');
+            if (btnCancelar) {
+                btnCancelar.addEventListener('click', function() {
+                    if (reservaId) {
+                        if (confirm('¿Estás seguro de que deseas cancelar esta reserva?')) {
+                            fetch('@Url.Action("Cancelar", "Reservas")', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ id: reservaId })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    alert('Reserva cancelada correctamente');
+                                    window.location.href = '@Url.Action("reservas", "Cliente")';
+                                } else {
+                                    alert(data.message || 'Error al cancelar la reserva');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                                alert('Error al procesar la solicitud');
+                            });
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>

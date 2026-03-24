@@ -35,6 +35,22 @@ namespace Hotel.Controllers
                     correoUsuario = usuario.correo_usuario;
                 }
                 
+                // Actualizar automáticamente reservas finalizadas (fecha_fin_reserva < hoy y estado Confirmada)
+                var reservasPorActualizar = db.Reserva
+                    .Where(r => r.id_usuario == idUsuario
+                        && r.fecha_fin_reserva < DateTime.Now
+                        && r.estado_reserva == "Confirmada")
+                    .ToList();
+
+                foreach (var reserva in reservasPorActualizar)
+                {
+                    reserva.estado_reserva = "Finalizada";
+                }
+                if (reservasPorActualizar.Any())
+                {
+                    db.SaveChanges();
+                }
+
                 var reservas = db.Reserva
                     .Where(r => r.id_usuario == idUsuario)
                     .Include(r => r.Habitacion)
@@ -160,6 +176,13 @@ namespace Hotel.Controllers
                     db.Reserva.Add(nuevaReserva);
                     db.SaveChanges();
 
+                    var fechaCreacion = DateTime.Now;
+                    TempData["Reserva_" + nuevaReserva.id_reserva + "_FechaCreacion"] = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
+                    TempData.Keep();
+
+                    Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Value = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
+                    Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Expires = fechaCreacion.AddHours(2);
+
                     // Guardar servicios extra en Reserva_Servicio
                     decimal totalServicios = 0;
                     if (request.servicios != null && request.servicios.Any())
@@ -254,30 +277,48 @@ namespace Hotel.Controllers
             }
 
             using (var db = new HOTEL0Entities())
+            {
+                var reserva = db.Reserva
+                    .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
+
+                if (reserva == null)
                 {
-                    var reserva = db.Reserva
-                        .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
-
-                    if (reserva == null)
-                    {
-                        return Json(new { success = false, message = "Reserva no encontrada" });
-                    }
-
-                    if (reserva.estado_reserva == "Cancelada")
-                    {
-                        return Json(new { success = false, message = "La reserva ya está cancelada" });
-                    }
-
-                    if (reserva.estado_reserva == "Finalizada")
-                    {
-                        return Json(new { success = false, message = "No se puede cancelar una reserva finalizada" });
-                    }
-
-                    reserva.estado_reserva = "Cancelada";
-                    db.SaveChanges();
-
-                    return Json(new { success = true, message = "Reserva cancelada correctamente" });
+                    return Json(new { success = false, message = "Reserva no encontrada" });
                 }
+
+                if (reserva.estado_reserva == "Cancelada")
+                {
+                    return Json(new { success = false, message = "La reserva ya está cancelada" });
+                }
+
+                if (reserva.estado_reserva == "Finalizada")
+                {
+                    return Json(new { success = false, message = "No se puede cancelar una reserva finalizada" });
+                }
+
+                string fechaPagoKey = "Reserva_" + reserva.id_reserva + "_FechaPago";
+                var cookie = Request.Cookies[fechaPagoKey];
+                DateTime? fechaPago = null;
+
+                if (cookie != null && !string.IsNullOrEmpty(cookie.Value))
+                {
+                    fechaPago = DateTime.Parse(cookie.Value);
+                    TimeSpan tiempoTranscurrido = DateTime.Now - fechaPago.Value;
+                    if (tiempoTranscurrido.TotalHours >= 2)
+                    {
+                        return Json(new { success = false, message = "No puedes cancelar la reserva después de 2 horas de su confirmación de pago" });
+                    }
+                }
+                else
+                {
+                    return Json(new { success = false, message = "No se puede verificar el tiempo de cancelación. Contacte al soporte." });
+                }
+
+                reserva.estado_reserva = "Cancelada";
+                db.SaveChanges();
+
+                return Json(new { success = true, message = "Reserva cancelada correctamente" });
+            }
             }
             catch (Exception ex)
             {

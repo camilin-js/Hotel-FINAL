@@ -1,0 +1,19 @@
+@{
+    // Injectar script de bloqueo de Tab globalmente si no existe ya
+    if (Context.Items["TabBlockInjected"] == null)
+    {
+        Context.Items["TabBlockInjected"] = true;
+        <text>
+        <script>
+        (function() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab' || e.keyCode === 9) {
+                    e.preventDefault();
+                    return false;
+                }
+            }, true);
+        })();
+        </script>
+        </text>
+    }
+}
