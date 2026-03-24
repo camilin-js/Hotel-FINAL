@@ -1,56 +1,91 @@
-document.addEventListener('DOMContentLoaded', () => {
+/**
+ * HotelApp - Admin Reservas Management
+ * Manejo de estadísticas, gráficos, modales e interactividad de reservas.
+ */
 
-    const dateElement = document.getElementById('current-date');
-    if (dateElement) {
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        dateElement.textContent = new Date().toLocaleDateString('es-ES', options);
-    }
+// Variables globales
+let allReservas = [];
+let reservasChartInstance = null;
 
-    setupLogout();
-    setupModales();
-    fetchReservas();
+// 1. Inicialización principal
+document.addEventListener('DOMContentLoaded', function () {
+    initReservas();
 });
 
-// ═══════════════════════════════════════════════════════════
-// FETCH
-// ═══════════════════════════════════════════════════════════
-let allReservas = [];
+function initReservas() {
+    loadReservasData();
+    updateDate();
+    setupMenuToggle();
+    setupLogout();
+    setupModales();
+    
+    // Auto-refresh cada 60 segundos
+    setInterval(loadReservasData, 60000);
+}
 
-async function fetchReservas() {
+// 2. Sincronización con el Servidor
+async function loadReservasData() {
+    console.log("HotelApp: Actualizando reservas...");
+
     try {
-        const response = await fetch('/Reservas/GetReservasData');
-        const result = await response.json();
-        if (!result.success) throw new Error(result.message);
+        // ✅ Timestamp para evitar cache
+        const response = await fetch('/AdminReservas/GetReservasData?t=' + new Date().getTime());
 
-        allReservas = result.data;
+        // ✅ Verificación de respuesta HTTP
+        if (!response.ok) throw new Error(`Error de servidor: ${response.status}`);
 
-        document.getElementById('stat-total').textContent = result.stats.TotalReservas;
-        document.getElementById('stat-confirmadas').textContent = result.stats.Confirmadas;
-        document.getElementById('stat-pendientes').textContent = result.stats.Pendientes;
-        document.getElementById('stat-facturado').textContent = formatCurrency(result.stats.TotalFacturado);
-        document.getElementById('reserva-count').textContent = `${allReservas.length} reservas encontradas`;
+        const data = await response.json();
 
-        renderTabla(allReservas);
-        initChart(allReservas);
+        // ✅ Manejo robusto de errores
+        if (data && data.success === false) {
+            console.warn("Advertencia del servidor:", data.message);
+            handleReservasError(data.message);
+            return;
+        }
 
+        // ✅ Renderizado seguro
+        if (data) {
+            allReservas = data.data;
+            updateStatsCards(data.stats);
+            renderTabla(allReservas);
+            initChart(allReservas);
+        }
     } catch (error) {
-        console.error('Error cargando reservas:', error);
-        document.getElementById('reservas-body').innerHTML = `
-            <tr>
-                <td colspan="7" style="text-align:center; padding:30px; color:#ef4444;">
-                    Error al cargar las reservas: ${error.message}
-                </td>
-            </tr>`;
+        console.error("HotelApp Error crítico:", error);
+        handleReservasError(error.message);
     }
 }
 
-// ═══════════════════════════════════════════════════════════
-// RENDER
-// ═══════════════════════════════════════════════════════════
+// 3. Componentes de UI: Estadísticas
+function updateStatsCards(stats) {
+    if (!stats) return;
+
+    const elements = {
+        'stat-total': stats.TotalReservas,
+        'stat-confirmadas': stats.Confirmadas,
+        'stat-pendientes': stats.Pendientes,
+        'stat-facturado': formatCOP(stats.TotalFacturado)
+    };
+
+    for (const [id, value] of Object.entries(elements)) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.textContent = value;
+        }
+    }
+
+    const countEl = document.getElementById('reserva-count');
+    if (countEl && allReservas) {
+        countEl.textContent = `${allReservas.length} reservas encontradas`;
+    }
+}
+
+// 4. Renderizado de Tabla
 function renderTabla(data) {
     const tbody = document.getElementById('reservas-body');
+    if (!tbody) return;
 
-    if (data.length === 0) {
+    if (!data || data.length === 0) {
         tbody.innerHTML = `
             <tr>
                 <td colspan="7" style="text-align:center; padding:30px; opacity:0.6;">
@@ -66,18 +101,18 @@ function renderTabla(data) {
             <td><strong>${r.cliente}</strong></td>
             <td>${r.habitacion}</td>
             <td style="font-size:12px;">
-                <span style="display:block;">${r.fechaEntrada}</span>
-                <span style="opacity:0.6;">→ ${r.fechaSalida}</span>
+                <span style="display:block;">${formatDate(r.fechaEntrada)}</span>
+                <span style="opacity:0.6;">→ ${formatDate(r.fechaSalida)}</span>
             </td>
             <td>
-                <span class="badge-status ${r.estadoReserva.toLowerCase()}">
+                <span class="badge-status ${(r.estadoReserva || '').toLowerCase()}">
                     ${r.estadoReserva}
                 </span>
             </td>
             <td style="font-weight:700; color:#10b981;">
-                ${r.totalFactura != null
-            ? formatCurrency(r.totalFactura)
-            : '<span style="opacity:0.4;">Sin factura</span>'}
+                ${r.totalFactura != null && r.totalFactura > 0
+                    ? formatCOP(r.totalFactura)
+                    : '<span style="opacity:0.4;">Sin factura</span>'}
             </td>
             <td>
                 <div class="action-icons">
@@ -97,20 +132,38 @@ function renderTabla(data) {
     `).join('');
 }
 
-// ═══════════════════════════════════════════════════════════
-// GRÁFICO
-// ═══════════════════════════════════════════════════════════
-let reservasChartInstance = null;
-
+// 5. Gráfico de Reservas
 function initChart(data) {
+    const canvas = document.getElementById('reservasChart');
+    if (!canvas) return;
+
     const conteoMap = {};
     data.forEach(r => {
-        const partes = r.fechaEntrada.split("/");
-        const fecha = new Date(partes[2], partes[1] - 1, 1);
-        const key = fecha.getTime();
-        const label = fecha.toLocaleString("es-ES", { month: "short", year: "2-digit" });
-        if (!conteoMap[key]) conteoMap[key] = { label, count: 0 };
-        conteoMap[key].count++;
+        try {
+            // fechaEntrada puede ser string o DateTime de C#
+            const fechaStr = r.fechaEntrada;
+            let fecha;
+            
+            if (typeof fechaStr === 'string') {
+                // Formato C#: /Date(1234567890)/ o ISO string
+                if (fechaStr.includes('/Date(')) {
+                    fecha = new Date(parseInt(fechaStr.replace(/\/Date\((.*?)\)\//, '$1')));
+                } else {
+                    fecha = new Date(fechaStr);
+                }
+            } else if (fechaStr instanceof Date) {
+                fecha = fechaStr;
+            } else {
+                return;
+            }
+            
+            const key = fecha.getTime();
+            const label = fecha.toLocaleString("es-ES", { month: "short", year: "2-digit" });
+            if (!conteoMap[key]) conteoMap[key] = { label, count: 0 };
+            conteoMap[key].count++;
+        } catch (e) {
+            console.warn("Error parseando fecha:", r.fechaEntrada);
+        }
     });
 
     const ordenado = Object.keys(conteoMap)
@@ -119,7 +172,7 @@ function initChart(data) {
 
     if (reservasChartInstance) reservasChartInstance.destroy();
 
-    const ctx = document.getElementById('reservasChart').getContext('2d');
+    const ctx = canvas.getContext('2d');
     reservasChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -144,25 +197,28 @@ function initChart(data) {
     });
 }
 
-// ═══════════════════════════════════════════════════════════
-// MODAL — Editar Estado
-// ═══════════════════════════════════════════════════════════
+// 6. Modales
 let _estadoReservaId = null;
+let _cancelarReservaId = null;
 
 const ESTADOS_CONFIG = {
     confirmada: { bg: '#DCFCE7', border: '#86EFAC', color: '#15803D', dot: '#22C55E' },
     pendiente: { bg: '#FEF3C7', border: '#FCD34D', color: '#B45309', dot: '#F59E0B' },
-    cancelada: { bg: '#FEE2E2', border: '#FCA5A5', color: '#B91C1C', dot: '#EF4444' }
+    cancelada: { bg: '#FEE2E2', border: '#FCA5A5', color: '#B91C1C', dot: '#EF4444' },
+    finalizada: { bg: '#E0E7FF', border: '#A5B4FC', color: '#4F46E5', dot: '#6366F1' }
 };
 
 function abrirModalEstado(id, estadoActual) {
     _estadoReservaId = id;
-    document.getElementById('modal-reserva-id').textContent = `#${id}`;
+    const idEl = document.getElementById('modal-reserva-id');
+    if (idEl) idEl.textContent = `#${id}`;
 
     const contenedor = document.getElementById('estado-opciones');
+    if (!contenedor) return;
+
     contenedor.innerHTML = Object.entries(ESTADOS_CONFIG).map(([key, c]) => {
         const label = key.charAt(0).toUpperCase() + key.slice(1);
-        const activo = key === estadoActual.toLowerCase();
+        const activo = key === (estadoActual || '').toLowerCase();
         return `
             <label style="
                 display:flex; align-items:center; gap:12px;
@@ -187,136 +243,237 @@ function abrirModalEstado(id, estadoActual) {
         radio.addEventListener('change', () => {
             contenedor.querySelectorAll('label').forEach(lbl => {
                 const inp = lbl.querySelector('input');
-                const cfg = ESTADOS_CONFIG[inp.value.toLowerCase()];
-                lbl.style.border = inp.checked ? `2px solid ${cfg.border}` : '2px solid var(--color-border)';
-                lbl.style.background = inp.checked ? cfg.bg : '#fff';
+                const cfg = ESTADOS_CONFIG[(inp.value || '').toLowerCase()];
+                if (cfg) {
+                    lbl.style.border = inp.checked ? `2px solid ${cfg.border}` : '2px solid var(--color-border)';
+                    lbl.style.background = inp.checked ? cfg.bg : '#fff';
+                }
             });
         });
     });
 
-    document.getElementById('modalEditarEstado').classList.add('active');
+    const modal = document.getElementById('modalEditarEstado');
+    if (modal) modal.classList.add('active');
 }
 
 function cerrarModalEstado() {
     _estadoReservaId = null;
-    document.getElementById('modalEditarEstado').classList.remove('active');
+    const modal = document.getElementById('modalEditarEstado');
+    if (modal) modal.classList.remove('active');
 }
 
+function abrirModalCancelar(id) {
+    _cancelarReservaId = id;
+    const modal = document.getElementById('modalCancelar');
+    if (modal) modal.classList.add('active');
+}
+
+function cerrarModalCancelar() {
+    _cancelarReservaId = null;
+    const modal = document.getElementById('modalCancelar');
+    if (modal) modal.classList.remove('active');
+}
+
+// 7. Acciones API
 async function guardarEstado() {
     const sel = document.querySelector('input[name="nuevoEstado"]:checked');
     if (!sel) return;
 
     const btn = document.getElementById('btnGuardarEstado');
+    if (!btn) return;
+
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
 
     try {
-        const response = await fetch(`/Reservas/ActualizarEstado/${_estadoReservaId}`, {
+        const response = await fetch(`/AdminReservas/CambiarEstado?id=${_estadoReservaId}&estado=${encodeURIComponent(sel.value)}`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ estado: sel.value })
+            headers: { 'Content-Type': 'application/json' }
         });
+
         const data = await response.json();
         cerrarModalEstado();
 
         if (data.success) {
             Swal.fire('Actualizado', data.message || 'Estado actualizado correctamente.', 'success')
-                .then(() => fetchReservas());
+                .then(() => loadReservasData());
         } else {
-            Swal.fire('Error', data.message, 'error');
+            Swal.fire('Error', data.message || 'No se pudo actualizar el estado.', 'error');
         }
-    } catch {
+    } catch (error) {
+        console.error("Error:", error);
         cerrarModalEstado();
-        Swal.fire('Error', 'No se pudo actualizar el estado.', 'error');
+        Swal.fire('Error', 'No se pudo conectar con el servidor.', 'error');
     } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-save"></i> Guardar';
     }
 }
 
-// ═══════════════════════════════════════════════════════════
-// MODAL — Cancelar Reserva
-// ═══════════════════════════════════════════════════════════
-let _cancelarReservaId = null;
-
-function abrirModalCancelar(id) {
-    _cancelarReservaId = id;
-    document.getElementById('modalCancelar').classList.add('active');
-}
-
-function cerrarModalCancelar() {
-    _cancelarReservaId = null;
-    document.getElementById('modalCancelar').classList.remove('active');
-}
-
 async function confirmarCancelar() {
     if (!_cancelarReservaId) return;
 
     const btn = document.getElementById('btnConfirmarCancelar');
+    if (!btn) return;
+
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cancelando...';
 
     try {
-        const response = await fetch(`/Reservas/Cancelar/${_cancelarReservaId}`, { method: 'POST' });
+        const response = await fetch(`/AdminReservas/Cancelar?id=${_cancelarReservaId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
         const data = await response.json();
         cerrarModalCancelar();
 
         if (data.success) {
-            Swal.fire('Cancelada', data.message, 'success').then(() => fetchReservas());
+            Swal.fire('Cancelada', data.message || 'Reserva cancelada correctamente.', 'success')
+                .then(() => loadReservasData());
         } else {
-            Swal.fire('Error', data.message, 'error');
+            Swal.fire('Error', data.message || 'No se pudo cancelar la reserva.', 'error');
         }
-    } catch {
+    } catch (error) {
+        console.error("Error:", error);
         cerrarModalCancelar();
-        Swal.fire('Error', 'No se pudo cancelar la reserva.', 'error');
+        Swal.fire('Error', 'No se pudo conectar con el servidor.', 'error');
     } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-times"></i> Cancelar reserva';
     }
 }
 
-// ═══════════════════════════════════════════════════════════
-// SETUP — Listeners centralizados
-// ═══════════════════════════════════════════════════════════
+// 8. Setup de Event Listeners
 function setupModales() {
-    document.getElementById('btnGuardarEstado')
-        .addEventListener('click', guardarEstado);
+    const btnGuardar = document.getElementById('btnGuardarEstado');
+    if (btnGuardar) btnGuardar.addEventListener('click', guardarEstado);
 
-    document.getElementById('btnConfirmarCancelar')
-        .addEventListener('click', confirmarCancelar);
+    const btnConfirmar = document.getElementById('btnConfirmarCancelar');
+    if (btnConfirmar) btnConfirmar.addEventListener('click', confirmarCancelar);
 
-    document.getElementById('modalEditarEstado')
-        .addEventListener('click', e => { if (e.target === e.currentTarget) cerrarModalEstado(); });
+    const modalEditar = document.getElementById('modalEditarEstado');
+    if (modalEditar) {
+        modalEditar.addEventListener('click', e => { 
+            if (e.target === e.currentTarget) cerrarModalEstado(); 
+        });
+    }
 
-    document.getElementById('modalCancelar')
-        .addEventListener('click', e => { if (e.target === e.currentTarget) cerrarModalCancelar(); });
+    const modalCancelar = document.getElementById('modalCancelar');
+    if (modalCancelar) {
+        modalCancelar.addEventListener('click', e => { 
+            if (e.target === e.currentTarget) cerrarModalCancelar(); 
+        });
+    }
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            cerrarModalEstado();
+            cerrarModalCancelar();
+        }
+    });
 }
 
-// ═══════════════════════════════════════════════════════════
-// UTILIDADES
-// ═══════════════════════════════════════════════════════════
-function formatCurrency(value) {
-    return new Intl.NumberFormat('es-CO', {
-        style: 'currency', currency: 'COP', minimumFractionDigits: 0
-    }).format(value);
+function setupMenuToggle() {
+    const toggleBtn = document.querySelector('.hamburger-btn');
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.querySelector('.main-content');
+
+    if (!toggleBtn || !sidebar || !mainContent) return;
+
+    toggleBtn.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.toggle('active');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        }
+    });
 }
 
 function setupLogout() {
     const logoutBtn = document.querySelector('.logout-btn');
     if (!logoutBtn) return;
-    logoutBtn.addEventListener('click', e => {
+
+    logoutBtn.addEventListener('click', (e) => {
         e.preventDefault();
         Swal.fire({
-            title: '¿Cerrar sesión?',
-            text: 'Tu acceso a HotelApp se cerrará.',
+            title: '¿CERRAR SESIÓN?',
+            text: "Tu acceso a HotelApp se cerrará temporalmente.",
             icon: 'question',
             showCancelButton: true,
-            confirmButtonText: 'Salir',
-            cancelButtonText: 'Volver',
+            confirmButtonText: 'SALIR',
+            cancelButtonText: 'VOLVER',
             confirmButtonColor: '#ef4444'
-        }).then(result => {
-            if (result.isConfirmed)
+        }).then((result) => {
+            if (result.isConfirmed) {
                 window.location.href = logoutBtn.dataset.logoutUrl || '/Home/Login';
+            }
         });
     });
 }
+
+// 9. Utilidades
+function updateDate() {
+    const dateEl = document.getElementById('current-date');
+    if (dateEl) {
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateEl.textContent = new Date().toLocaleDateString('es-ES', options);
+    }
+}
+
+function formatCOP(value) {
+    return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        minimumFractionDigits: 0
+    }).format(value || 0);
+}
+
+function formatDate(dateInput) {
+    if (!dateInput) return '';
+    
+    let fecha;
+    
+    // Manejar diferentes formatos de fecha de C#
+    if (typeof dateInput === 'string') {
+        if (dateInput.includes('/Date(')) {
+            // Formato: /Date(1234567890)/
+            fecha = new Date(parseInt(dateInput.replace(/\/Date\((.*?)\)\//, '$1')));
+        } else {
+            // ISO string o otro formato
+            fecha = new Date(dateInput);
+        }
+    } else if (dateInput instanceof Date) {
+        fecha = dateInput;
+    } else {
+        return '';
+    }
+    
+    if (isNaN(fecha.getTime())) return '';
+    
+    return fecha.toLocaleDateString('es-ES', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+}
+
+function handleReservasError(message) {
+    const tbody = document.getElementById('reservas-body');
+    if (tbody) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center; padding:30px; color:#ef4444;">
+                    <i class="fas fa-wifi-slash"></i> Error: ${message || 'No se pudieron cargar las reservas'}
+                </td>
+            </tr>`;
+    }
+}
+
+// 10. API Global
+window.hotelAppReservas = {
+    refresh: loadReservasData,
+    formatCOP: formatCOP
+};

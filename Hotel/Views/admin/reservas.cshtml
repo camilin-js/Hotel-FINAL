@@ -80,22 +80,33 @@
 
         <main class="main-content">
             <div class="top-navbar">
+
+                <!-- Izquierda: solo el hamburger -->
                 <div class="navbar-left">
-                    <button class="hamburger-btn" id="toggleBtn"><i class="fas fa-bars"></i></button>
+                    <button class="hamburger-btn" id="toggleBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <!-- Centro: título y fecha centrados absolutamente -->
+                <div class="navbar-center">
                     <span class="page-title">Gestión de Reservas</span>
                     <span class="date" id="current-date"></span>
                 </div>
+
+                <!-- Derecha: campana y avatar -->
                 <div class="navbar-right">
                     <div class="user-profile">
                         <i class="fas fa-bell"></i>
                         <div class="avatar">A</div>
                     </div>
                 </div>
+
             </div>
 
             <section class="content">
 
-                <!-- Stats Cards — valores dinámicos inyectados por reservas.js -->
+                <!-- Stats Cards -->
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="far fa-calendar-alt"></i></div>
@@ -167,8 +178,8 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════════
-     MODAL — Editar Estado de Reserva
-     ═══════════════════════════════════════════════════ -->
+         MODAL — Editar Estado de Reserva
+         ═══════════════════════════════════════════════════ -->
     <div class="modal-overlay" id="modalEditarEstado">
         <div class="modal-content" style="max-width: 420px;">
             <div class="modal-header">
