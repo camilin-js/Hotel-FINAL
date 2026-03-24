@@ -18,8 +18,8 @@
 </head>
 <body>
     <div class="container-fluid">
+
         <aside class="sidebar" id="sidebar">
-            @* Logo Section con estilos visuales de VS2022 *@
             <div class="logo-section" style="padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                 <div class="logo-icon" style="width: 40px; height: 40px; background: var(--color-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
                     <i class="fas fa-hotel"></i>
@@ -35,7 +35,6 @@
                     Módulos
                 </p>
                 <ul>
-                    @* Enlaces con lógica de detección de página activa *@
                     <li>
                         <a href="@Url.Action("Dashboard", "Admin")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
                             <i class="fas fa-th-large"></i> <span>Dashboard</span>
@@ -72,7 +71,8 @@
                         <p style="font-size: 11px; color: rgba(255,255,255,0.6); margin:0;">Administrador</p>
                     </div>
                 </div>
-                <a href="javascript:void(0)" data-logout-url="@Url.Action("Logout", "Home")" class="logout-btn" id="logout-btn">
+                <a href="javascript:void(0)" data-logout-url="@Url.Action("Logout", "Home")" class="logout-btn" id="logout-btn"
+                   style="background: rgba(239,68,68,0.1); color:#ef4444; border:1px solid rgba(239,68,68,0.2); width:100%; border-radius:8px; padding:10px; display:flex; align-items:center; justify-content:center; gap:10px; font-size:13px; font-weight:600; text-decoration:none;">
                     <i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span>
                 </a>
             </div>
@@ -81,7 +81,7 @@
         <main class="main-content">
             <div class="top-navbar">
                 <div class="navbar-left">
-                    <button class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    <button class="hamburger-btn" id="toggleBtn"><i class="fas fa-bars"></i></button>
                     <span class="page-title">Gestión de Reservas</span>
                     <span class="date" id="current-date"></span>
                 </div>
@@ -94,87 +94,69 @@
             </div>
 
             <section class="content">
-                @* Fila de Estadísticas (Valores estáticos como pidió VS2022) *@
+
+                <!-- Stats Cards — valores dinámicos inyectados por reservas.js -->
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i class="far fa-calendar-alt"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">20</span>
+                            <span class="stat-number" id="stat-total">--</span>
                             <span class="stat-label">Total Reservas</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon green"><i class="far fa-check-circle"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">12</span>
+                            <span class="stat-number" id="stat-confirmadas">--</span>
                             <span class="stat-label">Confirmadas</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon yellow"><i class="far fa-clock"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">4</span>
+                            <span class="stat-number" id="stat-pendientes">--</span>
                             <span class="stat-label">Pendientes</span>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon purple"><i class="fas fa-hand-holding-usd"></i></div>
                         <div class="stat-data">
-                            <span class="stat-number">$15.4M</span>
+                            <span class="stat-number" id="stat-facturado">--</span>
                             <span class="stat-label">Total Facturado</span>
                         </div>
                     </div>
                 </div>
 
-                @* Gráfico (Elemento de VSC) *@
+                <!-- Gráfico de tendencia -->
                 <div class="chart-container-card">
-                    <h3>Tendencia de Reservas</h3>
+                    <h3>Tendencia de Reservas por Mes</h3>
                     <div class="canvas-wrapper">
                         <canvas id="reservasChart"></canvas>
                     </div>
                 </div>
 
-                @* Tabla Detallada de VS2022 *@
+                <!-- Tabla de reservas -->
                 <div class="table-container">
                     <div class="table-header-info">
                         <h3>Reporte Detallado de Reservas</h3>
-                        <span id="reserva-count">Mostrando registros de BD</span>
+                        <span id="reserva-count">Cargando...</span>
                     </div>
                     <table>
                         <thead>
                             <tr>
-                                <th>ID RESERVA</th>
+                                <th>ID</th>
                                 <th>CLIENTE</th>
                                 <th>HABITACIÓN</th>
-                                <th>ADM. RESPONSABLE</th>
-                                <th>MONTO FACTURA</th>
-                                <th>ESTADO PAGO</th>
-                                <th>ACCIONES</th>
+                                <th>FECHAS</th>
+                                <th>ESTADO</th>
+                                <th>TOTAL FACTURA</th>
+                                <th style="text-align:center;">ACCIONES</th>
                             </tr>
                         </thead>
                         <tbody id="reservas-body">
                             <tr>
-                                <td>1</td>
-                                <td><strong>Juan Castro</strong></td>
-                                <td>Sencilla</td>
-                                <td>Carlos Gomez</td>
-                                <td>$790,000.00</td>
-                                <td><span class="badge status-paid">Pagada</span></td>
-                                <td>
-                                    <button class="btn-action edit"><i class="fas fa-eye"></i></button>
-                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td><strong>Mateo Rivas</strong></td>
-                                <td>Presidencial</td>
-                                <td>Elena Rodriguez</td>
-                                <td>$6,320,000.00</td>
-                                <td><span class="badge status-pending">Pendiente</span></td>
-                                <td>
-                                    <button class="btn-action edit"><i class="fas fa-eye"></i></button>
-                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                <td colspan="7" style="text-align:center; padding:30px; opacity:0.6;">
+                                    Cargando reservas...
                                 </td>
                             </tr>
                         </tbody>
@@ -184,7 +166,63 @@
         </main>
     </div>
 
-    @* Scripts *@
+    <!-- ═══════════════════════════════════════════════════
+     MODAL — Editar Estado de Reserva
+     ═══════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="modalEditarEstado">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-edit" style="color: var(--color-primary); margin-right: 8px;"></i>
+                    Editar Estado
+                </h3>
+                <button class="btn-close-modal" onclick="cerrarModalEstado()">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:16px;">
+                    Reserva <strong id="modal-reserva-id" style="color:var(--color-primary);"></strong>
+                    — selecciona el nuevo estado:
+                </p>
+                <div id="estado-opciones" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn btn-cancel" onclick="cerrarModalEstado()">Cancelar</button>
+                <button class="modal-btn btn-save" id="btnGuardarEstado">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         MODAL — Confirmar Cancelación
+         ═══════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="modalCancelar">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3>¿Cancelar reserva?</h3>
+                <button class="btn-close-modal" onclick="cerrarModalCancelar()">×</button>
+            </div>
+            <div class="modal-body" style="text-align:center; padding:30px 25px;">
+                <div class="modal-icon">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <p style="font-size:15px; font-weight:600; color:var(--color-text-main); margin-bottom:8px;">
+                    ¿Estás seguro de que deseas cancelar esta reserva?
+                </p>
+                <p style="font-size:13px; color:var(--color-text-muted); margin-bottom:0;">
+                    Esta acción no se puede deshacer.
+                </p>
+            </div>
+            <div class="modal-footer" style="justify-content:center; gap:16px;">
+                <button class="modal-btn btn-cancel" onclick="cerrarModalCancelar()">Volver</button>
+                <button class="modal-btn btn-confirm-delete" id="btnConfirmarCancelar">
+                    <i class="fas fa-times"></i> Cancelar reserva
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="~/Scripts/adminjs/sidebar-collapse.js"></script>
     <script src="~/Scripts/adminjs/reservas.js"></script>
 </body>
