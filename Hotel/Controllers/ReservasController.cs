@@ -4,7 +4,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 
-public class AdminReservasController : Controller
+public class ReservasController : Controller
 {
     [HttpGet]
     [OutputCache(NoStore = true, Duration = 0)]
