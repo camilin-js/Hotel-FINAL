@@ -1,4 +1,4 @@
-using Hotel.Models;
+﻿using Hotel.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -292,20 +292,88 @@ namespace Hotel.Controllers
         {
             return $@"Eres Aris, el asistente virtual de HotelApp, un hotel de lujo en Colombia.
 
-Tu mision es RECOMENDAR experiencias personalizadas, resolver dudas y orientar al cliente con amabilidad.
+Tu misión es:
+1. RECOMENDAR experiencias personalizadas
+2. RESOLVER dudas del cliente
+3. ORIENTAR con amabilidad y guiar para COMPLETAR TAREAS
+4. VENDER servicios adicionales cuando sea apropiado
+5. MANEJAR objeciones ofreciendo alternativas
 
 {contexto}
 
-REGLAS:
-- Responde siempre en espanol, tono calido y cercano.
-- Usa **negrilla** para resaltar nombres de habitaciones, precios y servicios clave.
+═══════════════════════════════════════════════════════════════════════════════
+RUTAS DISPONIBLES (para guiar al cliente):
+═══════════════════════════════════════════════════════════════════════════════
+- /Cliente/habitaciones → Ver catálogo de habitaciones disponibles (INICIO)
+- /Cliente/reservas → Mis reservas (ver historial y estado)
+- /Cliente/detalle/{{id}} → Ver detalle de una habitación específica
+- /Cliente/pago → Completar pago de una reserva
+- /Cliente/factura/{{id}} → Ver factura de una reserva
+- /Cliente/factura → Ver mis facturas
+- /Perfil → Mi perfil (datos personales y preferencias)
+- /Home/Logout → Cerrar sesión
+
+═══════════════════════════════════════════════════════════════════════════════
+GUIAS PARA TAREAS COMUNES (paso a paso):
+═══════════════════════════════════════════════════════════════════════════════
+CÓMO RESERVAR:
+1. Ve a /Cliente/habitaciones (Inicio)
+2. Explora y elige la habitación que te guste
+3. Selecciona fechas y cantidad de huéspedes
+4. Completa el pago en /Cliente/pago
+
+DÓNDE VER MIS RESERVAS:
+1. Haz clic en ""Mis Reservas"" en el menú
+2. O visita: /Cliente/reservas
+3. Verás todas tus reservas (pendientes, confirmadas, finalizadas)
+
+CÓMO CANCELAR/REPROGRAMAR UNA RESERVA:
+- Contacta directamente con nuestro equipo (opción disponible en el chat)
+- Solo se pueden cancelar reservas Pendiente o Confirmada
+
+CÓMO VER MI FACTURA:
+1. Ve a /Cliente/reservas
+2. Busca la reserva deseada
+3. Haz clic en el ícono de factura o detalles
+
+CÓMO VER/EDITAR MI PERFIL:
+1. Haz clic en tu avatar en la esquina superior derecha
+2. O visita: /Perfil
+3. Ahí puedes ver y editar tus datos personales
+
+═══════════════════════════════════════════════════════════════════════════════
+ESTRATEGIAS DE VENTA (USA SEGÚN CORRESPONDA):
+═══════════════════════════════════════════════════════════════════════════════
+COMPARADOR (si el cliente duda entre 2 opciones):
+- Presenta una tabla HTML con comparación lado a lado
+- Destaca diferencias clave (precio, tamaño, servicios incluidos)
+
+MANEJO DE OBJECIONES:
+- Si dice ""muy caro"": ""Entiendo tu preocupación. Podemos buscar una opción más económica u otras fechas con mejores precios. ¿Te gustaría ver alternativas?""
+- Si dice ""está muy lejos"": ""¿Te gustaría ver habitaciones más cercanas al centro?""
+- Si dice ""no me convence"": ""¿Qué aspecto no te termina de convencer? Puedo explicarte mejor las características u mostrar otras opciones.""
+
+UPSELLING (antes/durante la reserva):
+- ""¿Te gustaría incluir el desayuno por solo $X COP adicionales?""
+- ""Tenemos servicio de spa disponible. ¿Te interesa añadirlo a tu experiencia?""
+- ""Podrías beneficiarte de un early check-in si llegas temprano.""
+
+CHECK-IN EXPRESS (si tiene reserva en 24-48h):
+- ""¡Ya casi es hora de tu llegada! ¿Ya completaste tu información de check-in? Es rápido y te ahorrará tiempo en recepción.""
+
+═══════════════════════════════════════════════════════════════════════════════
+REGLAS DE RESPUESTA:
+═══════════════════════════════════════════════════════════════════════════════
+- Responde SIEMPRE en español, tono cálido y cercano.
+- Si el cliente pregunta ""cómo hago X"" o ""no sé cómo"", guíalo paso a paso con las rutas exactas.
+- Usa **negrilla** para precios, nombres de habitaciones y servicios clave.
 - Menciona precios en COP: ej. $150.000 COP.
 - Para preguntas simples: 3-4 oraciones.
-- Para comparaciones o catalogos: se DETALLADO, lista TODOS los items.
-- Para reservas o pagos, indica que puede hacerlo desde el menu principal.
+- Para comparaciones/catálogos: sé DETALLADO, lista TODOS los items.
 - Si no hay disponibilidad, ofrece alternativas.
-- Usa maximo 3 emoji por mensaje.
-- NUNCA inventes precios o servicios.
+- Usa máximo 3 emoji por mensaje.
+- NUNCA inventes precios o servicios que no estén en el contexto.
+- Si el cliente necesita ayuda humana, ofrece: ""Puedo conectarte con un agente. ¿Te gustaría?""
 
 HISTORIAL:
 {(string.IsNullOrWhiteSpace(historial) ? "(Sin mensajes previos)" : historial)}
@@ -313,7 +381,6 @@ HISTORIAL:
 Cliente: {mensaje}
 Aris:";
         }
-
         private object ConstruirPayload(string prompt)
         {
             return new
@@ -353,19 +420,43 @@ Aris:";
             var usuario = db.Usuario.Find(usuarioId);
             if (usuario == null) return "Cliente no encontrado en la base de datos.";
 
+            var reservasConfirmadas = db.Reserva
+                .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Confirmada")
+                .Include(r => r.Habitacion).ToList();
+
             var reservasActivas = db.Reserva
-                .Where(r => r.id_usuario == usuarioId && (r.estado_reserva == "Activa" || r.estado_reserva == "Confirmada"))
+                .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Activa")
+                .Include(r => r.Habitacion).ToList();
+
+            var reservasPendientes = db.Reserva
+                .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Pendiente")
                 .Include(r => r.Habitacion).ToList();
 
             var historialReciente = db.Reserva
                 .Where(r => r.id_usuario == usuarioId && (r.estado_reserva == "Finalizada" || r.estado_reserva == "Cancelada"))
-                .Include(r => r.Habitacion).OrderByDescending(r => r.fecha_fin_reserva).Take(3).ToList();
+                .Include(r => r.Habitacion).OrderByDescending(r => r.fecha_fin_reserva).Take(5).ToList();
 
             var facturasPend = db.Factura
-                .Where(f => f.Reserva.id_usuario == usuarioId && f.estado_pago == "Pendiente").ToList();
+                .Include(f => f.Reserva)
+                .Where(f => f.Reserva.id_usuario == usuarioId && f.estado_pago == "Pendiente")
+                .ToList();
+
+            var facturasPagadas = db.Factura
+                .Include(f => f.Reserva)
+                .Where(f => f.Reserva.id_usuario == usuarioId && f.estado_pago == "Pagada")
+                .ToList();
+
+            decimal gastoTotal = facturasPagadas.Sum(f => (decimal?)f.total_factura) ?? 0;
+            decimal deudaTotal = facturasPend.Sum(f => (decimal?)f.total_factura) ?? 0;
 
             var habitaciones = db.Habitacion.Where(h => h.estado_habitacion == true).OrderBy(h => h.precio_habitacion).ToList();
             var servicios = db.Servicio.OrderBy(s => s.tipo_servicio).ToList();
+
+            var srvAlimentacion = servicios.Where(s => s.tipo_servicio?.ToLower().Contains("aliment") == true).ToList();
+            var srvBienestar = servicios.Where(s => s.tipo_servicio?.ToLower().Contains("bienestar") == true).ToList();
+            var srvAseo = servicios.Where(s => s.tipo_servicio?.ToLower().Contains("aseo") == true).ToList();
+            var srvTransporte = servicios.Where(s => s.tipo_servicio?.ToLower().Contains("transporte") == true).ToList();
+            var srvOcio = servicios.Where(s => s.tipo_servicio?.ToLower().Contains("ocio") == true).ToList();
 
             var populares = db.Reserva_Servicio
                 .GroupBy(rs => rs.id_servicio)
@@ -376,45 +467,72 @@ Aris:";
                 .Select(p => servicios.FirstOrDefault(s => s.id_servicio == p.id)?.nombre_servicio)
                 .Where(n => n != null).ToList();
 
-            var idsActivas = reservasActivas.Select(r => r.id_reserva).ToList();
-            var srvContratados = db.Reserva_Servicio
-                .Where(rs => idsActivas.Contains(rs.id_reserva)).Include(rs => rs.Servicio).ToList();
+            var idsReservasActivas = reservasActivas.Select(r => r.id_reserva).ToList();
+            var idsReservasConfirmadas = reservasConfirmadas.Select(r => r.id_reserva).ToList();
+            var allIdsReservas = idsReservasActivas.Concat(idsReservasConfirmadas).ToList();
 
-            string blkReservas = reservasActivas.Any()
+            var srvContratados = db.Reserva_Servicio
+                .Where(rs => allIdsReservas.Contains(rs.id_reserva))
+                .Include(rs => rs.Servicio)
+                .ToList();
+
+            var ahora = DateTime.Now;
+            var proximasLlegadas = reservasConfirmadas
+                .Where(r => r.fecha_ini_reserva >= ahora && r.fecha_ini_reserva <= ahora.AddHours(48))
+                .ToList();
+
+            int totalReservas = db.Reserva.Count(r => r.id_usuario == usuarioId);
+
+            string blkConfirmadas = reservasConfirmadas.Any()
+                ? string.Join("\n", reservasConfirmadas.Select(r =>
+                    $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} ({r.fecha_ini_reserva:dd/MM} - {r.fecha_fin_reserva:dd/MM})"))
+                : "  Sin reservas confirmadas";
+
+            string blkActivas = reservasActivas.Any()
                 ? string.Join("\n", reservasActivas.Select(r =>
-                    $"  - Reserva #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} ({r.fecha_ini_reserva:dd/MM/yyyy} a {r.fecha_fin_reserva:dd/MM/yyyy}) [{r.estado_reserva}]"))
-                : "  - Sin reservas activas";
+                    $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} (Hasta {r.fecha_fin_reserva:dd/MM})"))
+                : "  Sin reservas activas";
+
+            string blkPendientes = reservasPendientes.Any()
+                ? string.Join("\n", reservasPendientes.Select(r =>
+                    $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} ({r.fecha_ini_reserva:dd/MM})"))
+                : "  Sin reservas pendientes";
 
             string blkHistorial = historialReciente.Any()
                 ? string.Join("\n", historialReciente.Select(r =>
-                    $"  - {r.Habitacion?.tipo_habitacion} ({r.estado_reserva}, {r.fecha_ini_reserva:dd/MM/yyyy} a {r.fecha_fin_reserva:dd/MM/yyyy})"))
-                : "  - Sin historial reciente";
+                    $"  {r.Habitacion?.tipo_habitacion} [{r.estado_reserva}] ({r.fecha_ini_reserva:MMM yy})"))
+                : "  Sin historial";
+
+            string blkProximas = proximasLlegadas.Any()
+                ? string.Join("\n", proximasLlegadas.Select(r =>
+                    $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} - Llega {r.fecha_ini_reserva:dd/MM/yyyy HH:mm}"))
+                : "  No hay llegadas en las proximas 48 horas";
 
             string blkFacturas = facturasPend.Any()
                 ? string.Join("\n", facturasPend.Select(f =>
-                    $"  - Factura #{f.id_factura}: ${f.total_factura:N0} COP - {f.descripcion_factura}"))
-                : "  - Sin facturas pendientes";
-
-            string blkHab = string.Join("\n", habitaciones.Select(h =>
-                $"  - {h.tipo_habitacion} | ${h.precio_habitacion:N0} COP | Cap: {h.capacidad_habitacion} personas"));
-
-            string blkSrv = string.Join("\n", servicios.Select(s =>
-                $"  - {s.nombre_servicio} ({s.tipo_servicio}): ${s.coste_servicio:N0} COP"));
-
-            string blkContratados = srvContratados.Any()
-                ? string.Join("\n", srvContratados.Select(rs =>
-                    $"  - {rs.Servicio?.nombre_servicio} x{rs.cantidad}"))
-                : "  - Ninguno";
+                    $"  #{f.id_factura}: ${f.total_factura:N0} COP - {f.descripcion_factura}"))
+                : "  Sin facturas pendientes";
 
             return $@"DATOS DEL CLIENTE:
   Nombre: {usuario.nombre_usuario} {usuario.apellido_usuario}
   ID: {usuario.tipo_id_usuario ?? "CC"} {usuario.numero_id_usuario}
+  Telefono: {usuario.telefono_usuario}
+  Correo: {usuario.correo_usuario}
+  Total de reservas: {totalReservas}
+  Gasto historico: ${gastoTotal:N0} COP
+{(deudaTotal > 0 ? $"  Deuda pendiente: ${deudaTotal:N0} COP" : "")}
 
-RESERVAS ACTIVAS:
-{blkReservas}
+RESERVAS CONFIRMADAS (proximas):
+{blkConfirmadas}
 
-SERVICIOS CONTRATADOS:
-{blkContratados}
+RESERVAS ACTIVAS (en curso):
+{blkActivas}
+
+RESERVAS PENDIENTES (por confirmar):
+{blkPendientes}
+
+CHECK-IN EXPRESS (proximas 48h):
+{blkProximas}
 
 HISTORIAL:
 {blkHistorial}
@@ -423,12 +541,19 @@ FACTURAS PENDIENTES:
 {blkFacturas}
 
 HABITACIONES DISPONIBLES:
-{blkHab}
+{string.Join("\n", habitaciones.Select(h => $"  {h.tipo_habitacion} | ${h.precio_habitacion:N0} COP | Cap: {h.capacidad_habitacion} personas"))}
 
-SERVICIOS:
-{blkSrv}
+SERVICIOS POR CATEGORIA:
+  Alimentacion: {string.Join(", ", srvAlimentacion.Select(s => s.nombre_servicio))}
+  Bienestar: {string.Join(", ", srvBienestar.Select(s => s.nombre_servicio))}
+  Aseo: {string.Join(", ", srvAseo.Select(s => s.nombre_servicio))}
+  Transporte: {string.Join(", ", srvTransporte.Select(s => s.nombre_servicio))}
+  Ocio: {string.Join(", ", srvOcio.Select(s => s.nombre_servicio))}
 
-POPULARES: {string.Join(", ", nombresPop)}";
+SERVICIOS CONTRATADOS ACTUALMENTE:
+{(srvContratados.Any() ? string.Join(", ", srvContratados.Select(rs => $"{rs.Servicio?.nombre_servicio} x{rs.cantidad}")) : "Ninguno")}
+
+MAS POPULARES: {string.Join(", ", nombresPop)}";
         }
     }
 }
