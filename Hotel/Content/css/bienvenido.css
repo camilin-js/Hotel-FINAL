@@ -39,7 +39,66 @@ body {
     pointer-events: none;
     z-index: 0;
 }
+/* --- ESTILO BASE DEL HERO BADGE --- */
+.hero-badge {
+    background: white;
+    border: 1px solid var(--primary);
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(11, 95, 165, 0.1);
+    
+    /* Nuevas propiedades para habilitar el efecto */
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* Crea un contexto para que el círculo quede dentro */
+    cursor: default; /* Cambia a 'pointer' si quieres que parezca un botón clickeable */
+    transition: color 0.4s ease; /* Suaviza el cambio de color del texto */
+}
 
+/* --- EL CÍRCULO QUE SE EXPANDE (Animación WhatsApp) --- */
+.hero-badge::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%; /* Inicia desde abajo */
+    width: 150px;
+    height: 150px;
+    background-color: var(--primary); /* El círculo expansivo será del azul principal */
+    border-radius: 50%;
+    
+    /* Estado inicial: abajo y escondido (escala 0) */
+    transform: translate(-50%, 0%) scale(0);
+    
+    /* Curva exacta del efecto de WhatsApp (2 segundos) */
+    transition: transform 2s cubic-bezier(.66, 0, .34, 1);
+    
+    /* Se pinta detrás del texto pero sobre el fondo blanco */
+    z-index: -1; 
+}
+
+/* --- EFECTO HOVER: ENTRADA DEL CÍRCULO --- */
+.hero-badge:hover::before {
+    /* Sube y se expande para llenar todo el badge */
+    transform: translate(-50%, -60%) scale(3.5);
+}
+
+/* --- EFECTO HOVER: CAMBIO DE TEXTO --- */
+.hero-badge:hover {
+    color: white; /* El texto y el ícono del rayo se vuelven blancos al llenarse de azul */
+}
+
+/* Pequeño rebote al hacer clic (opcional) */
+.hero-badge:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+}
 /* --- NAVEGACIÓN --- */
 .navbar {
     position: fixed;
