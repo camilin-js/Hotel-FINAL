@@ -781,7 +781,7 @@
         <div class="filter-row">
             <div class="search-box">
                 <i data-lucide="search"></i>
-                <input type="text" placeholder="Buscar por habitación o código de reserva...">
+                <input type="text" placeholder="Buscar por habitación o código de reserva..." maxlength="50" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloLetrasNumeros(this.value)">
             </div>
             <div class="status-filters">
                 <button class="filter-pill active">Todas</button>
