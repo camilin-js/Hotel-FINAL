@@ -1,7 +1,7 @@
 class Validador {
     static soloLetrasNumeros(texto) {
         if (!texto) return '';
-        return texto.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s]/g, '');
+        return texto.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, '');
     }
 
     static sanitizarInput(input, maxLength = null) {

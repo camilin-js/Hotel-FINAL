@@ -9,29 +9,29 @@ namespace Hotel
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
-            // Rutas para ReservasController - PRIORIDAD
+            // Rutas para ClienteReservaController - PRIORIDAD
             routes.MapRoute(
                 name: "ReservasProcesarPago",
                 url: "Reservas/ProcesarPago",
-                defaults: new { controller = "Reservas", action = "ProcesarPago" }
+                defaults: new { controller = "ClienteReserva", action = "ProcesarPago" }
             );
 
             routes.MapRoute(
                 name: "ReservasIndex",
                 url: "reservas",
-                defaults: new { controller = "Reservas", action = "MisReservas" }
+                defaults: new { controller = "ClienteReserva", action = "MisReservas" }
             );
 
             routes.MapRoute(
                 name: "ReservasDetalle",
                 url: "reservas/detalle/{id}",
-                defaults: new { controller = "Reservas", action = "Detalle" }
+                defaults: new { controller = "ClienteReserva", action = "Detalle" }
             );
 
             routes.MapRoute(
                 name: "ReservasFactura",
                 url: "reservas/factura/{id}",
-                defaults: new { controller = "Reservas", action = "Factura" }
+                defaults: new { controller = "ClienteReserva", action = "Factura" }
             );
 
             // Rutas para HabitacionesController

@@ -55,6 +55,26 @@ namespace Hotel.Controllers
                 return Json(new { success = false, message = "Sesión expirada" });
             }
 
+            if (string.IsNullOrWhiteSpace(nombre) || nombre.Length > 30)
+            {
+                return Json(new { success = false, message = "El nombre debe tener máximo 30 caracteres" });
+            }
+
+            if (string.IsNullOrWhiteSpace(apellido) || apellido.Length > 30)
+            {
+                return Json(new { success = false, message = "El apellido debe tener máximo 30 caracteres" });
+            }
+
+            if (string.IsNullOrWhiteSpace(numeroDocumento) || numeroDocumento.Length > 10)
+            {
+                return Json(new { success = false, message = "El número de documento debe tener máximo 10 dígitos" });
+            }
+
+            if (string.IsNullOrWhiteSpace(telefono) || telefono.Length > 15)
+            {
+                return Json(new { success = false, message = "El teléfono debe tener máximo 15 dígitos" });
+            }
+
             try
             {
                 using (var db = new HOTEL0Entities())

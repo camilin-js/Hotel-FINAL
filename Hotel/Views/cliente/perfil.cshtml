@@ -137,14 +137,14 @@
                         <label for="nombre">Nombre</label>
                         <div class="input-with-icon">
                             <i data-lucide="user"></i>
-                            <input type="text" id="nombre" value="@nombre" placeholder="Tu nombre" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloLetras(this.value)">
+                            <input type="text" id="nombre" value="@nombre" placeholder="Tu nombre" maxlength="30" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloLetras(this.value)">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="apellido">Apellido</label>
                         <div class="input-with-icon">
                             <i data-lucide="user"></i>
-                            <input type="text" id="apellido" value="@apellido" placeholder="Tu apellido" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloLetras(this.value)">
+                            <input type="text" id="apellido" value="@apellido" placeholder="Tu apellido" maxlength="30" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloLetras(this.value)">
                         </div>
                     </div>
                     <div class="form-group">
@@ -162,14 +162,14 @@
                         <label for="numero-documento">Número de documento</label>
                         <div class="input-with-icon">
                             <i data-lucide="hash"></i>
-                            <input type="text" id="numero-documento" value="@numeroId" placeholder="Número de identificación" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloNumeros(this.value)">
+                            <input type="text" id="numero-documento" value="@numeroId" placeholder="Número de identificación" maxlength="10" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloNumeros(this.value)">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="telefono">Teléfono</label>
                         <div class="input-with-icon">
                             <i data-lucide="phone"></i>
-                            <input type="tel" id="telefono" value="@telefono" placeholder="+57 300 000 0000" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloNumeros(this.value)">
+                            <input type="tel" id="telefono" value="@telefono" placeholder="+57 300 000 0000" maxlength="15" oninput="if(typeof Validador!=='undefined')this.value=Validador.soloNumeros(this.value)">
                         </div>
                     </div>
                     <div class="form-group">

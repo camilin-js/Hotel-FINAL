@@ -51,10 +51,9 @@ namespace Hotel.Controllers
             return View("~/Views/cliente/factura.cshtml");
         }
 
-        // Mis Reservas - Redirigir a ReservasController
         public ActionResult Reservas()
         {
-            return RedirectToAction("MisReservas", "Reservas");
+            return RedirectToAction("MisReservas", "ClienteReserva");
         }
 
         // Mi Perfil - Redirigir a PerfilController
