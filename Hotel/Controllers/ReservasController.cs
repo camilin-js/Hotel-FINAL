@@ -276,22 +276,4 @@ namespace Hotel.Controllers
             return View("~/Views/cliente/factura.cshtml");
         }
     }
-
-    public class PagoRequest
-    {
-        public int id_habitacion { get; set; }
-        public string fecha_entrada { get; set; }
-        public string fecha_salida { get; set; }
-        public string nombre_huesped { get; set; }
-        public string email_huesped { get; set; }
-        public string telefono_huesped { get; set; }
-        public string documento_huesped { get; set; }
-        public string metodo_pago { get; set; }
-        public string observaciones { get; set; }
-        public string numero_tarjeta { get; set; }
-        public string mes_expiracion { get; set; }
-        public string ano_expiracion { get; set; }
-        public string cvv { get; set; }
-        public string nombre_titular { get; set; }
-    }
 }
