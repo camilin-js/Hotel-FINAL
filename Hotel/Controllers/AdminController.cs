@@ -78,5 +78,13 @@ namespace Hotel.Controllers
             // Lógica futura: Gestión de restaurante, spa y tours
             return View();
         }
+
+        // GET: Admin/Reportes
+        public ActionResult Reportes()
+        {
+            ViewBag.Title = "Generación de Reportes PDF | HotelApp";
+
+            return View();
+        }
     }
 }
