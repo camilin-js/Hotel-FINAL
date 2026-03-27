@@ -171,36 +171,6 @@ body {
     gap: 20px;
 }
 
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--color-text-light);
-}
-
-    .user-profile i {
-        cursor: pointer;
-        font-size: 18px;
-        transition: color 0.3s;
-    }
-
-        .user-profile i:hover {
-            color: var(--color-accent);
-        }
-
-.avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    cursor: pointer;
-}
-
 /* ============================================================
    CONTENT AREA
    ============================================================ */

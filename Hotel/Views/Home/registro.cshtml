@@ -29,12 +29,12 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="nombre_usuario">Nombres</label>
-                            <input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Ej. Juan" required>
+                            <input type="text" id="nombre_usuario" name="nombre_usuario" maxlength="50" placeholder="Ej. Juan" required onkeypress="return soloLetras(event)">
                         </div>
 
                         <div class="form-group">
                             <label for="apellido_usuario">Apellidos</label>
-                            <input type="text" id="apellido_usuario" name="apellido_usuario" placeholder="Ej. Pérez" required>
+                            <input type="text" id="apellido_usuario" name="apellido_usuario" maxlength="50" placeholder="Ej. Pérez" required onkeypress="return soloLetras(event)">
                         </div>
 
                         <div class="form-group">
@@ -48,27 +48,27 @@
 
                         <div class="form-group">
                             <label for="numero_id_usuario">Número de ID</label>
-                            <input type="text" id="numero_id_usuario" name="numero_id_usuario" placeholder="12345678" required>
+                            <input type="text" id="numero_id_usuario" name="numero_id_usuario" minlength="7" maxlength="10" placeholder="12345678" required onkeypress="return soloNumeros(event)">
                         </div>
 
                         <div class="form-group">
                             <label for="correo_usuario">Correo Electrónico</label>
-                            <input type="email" id="correo_usuario" name="correo_usuario" placeholder="juan@ejemplo.com" required>
+                            <input type="email" id="correo_usuario" name="correo_usuario" maxlength="50" placeholder="juan@ejemplo.com" required>
                         </div>
 
                         <div class="form-group">
                             <label for="telefono_usuario">Teléfono</label>
-                            <input type="tel" id="telefono_usuario" name="telefono_usuario" placeholder="+57 300..." required>
+                            <input type="tel" id="telefono_usuario" name="telefono_usuario" maxlength="15" placeholder="3001234567" required onkeypress="return soloNumeros(event)">
                         </div>
 
                         <div class="form-group">
                             <label for="contrasena_usuario">Contraseña</label>
-                            <input type="password" id="contrasena_usuario" name="contrasena_usuario" required>
+                            <input type="password" id="contrasena_usuario" name="contrasena_usuario" minlength="8" maxlength="25" required>
                         </div>
 
                         <div class="form-group">
                             <label for="confirmar_contrasena">Confirmar Contraseña</label>
-                            <input type="password" id="confirmar_contrasena" required>
+                            <input type="password" id="confirmar_contrasena" minlength="8" maxlength="25" required>
                         </div>
                     </div>
 
@@ -81,5 +81,28 @@
     </div>
     <script src="~/Scripts/js/sweetalert-config.js"></script>
     <script src="~/Scripts/js/registro.js"></script>
+    <script>
+        // Validar solo letras (incluye espacios y acentos)
+        function soloLetras(e) {
+            var char = String.fromCharCode(e.which);
+            var regex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+            if (!regex.test(char)) {
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+
+        // Validar solo números
+        function soloNumeros(e) {
+            var char = String.fromCharCode(e.which);
+            var regex = /^[0-9]+$/;
+            if (!regex.test(char)) {
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
 </body>
 </html>

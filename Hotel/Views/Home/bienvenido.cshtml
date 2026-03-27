@@ -153,7 +153,7 @@
                 <ul>
                     <li><a href="#">Preguntas Frecuentes</a></li>
                     <li><a href="#">Contacto 24/7</a></li>
-                    <li><a href="#">Políticas</a></li>
+                    <li><a href="javascript:void(0)" onclick="abrirModalTerminos()">Políticas</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -178,6 +178,60 @@
             </div>
         </div>
     </footer>
+
+    <div class="modal-overlay" id="modal-terminos">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Términos y Condiciones</h3>
+                <button type="button" class="btn-close-modal" onclick="cerrarModalTerminos()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; color: var(--muted-foreground); font-size: 0.85rem;">
+                    <strong>Última actualización:</strong> 26 de marzo de 2026
+                </p>
+                <p style="margin-bottom: 20px;">
+                    Bienvenido a <strong>HotelApp</strong>. Al acceder y utilizar nuestra plataforma de gestión hotelera, usted acepta estar sujeto a los siguientes Términos y Condiciones. Por favor, léalos cuidadosamente antes de continuar.
+                </p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">1. Descripción del Servicio</h4>
+                <p>HotelApp proporciona una plataforma digital para la gestión de reservas hoteleras, consulta de disponibilidad de habitaciones, contratación de servicios adicionales y administración de estancias. El servicio incluye visualización en tiempo real del estado de las habitaciones y gestión de facturación.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">2. Uso de la Plataforma</h4>
+                <p>Para acceder a ciertas funcionalidades de la plataforma, el usuario deberá crear una cuenta y proporcionar información personal veraz. El acceso a servicios de pago está sujeto a la confirmación de disponibilidad y pago vigente.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">3. Reservas y Pagos</h4>
+                <p>Las reservas realizadas a través de HotelApp se consideran definitivas una vez confirmado el pago correspondiente. Los precios mostrados incluyen impuestos aplicables salvo que se indique lo contrario. HotelApp se reserva el derecho de modificar precios sin previo aviso.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">4. Privacidad y Protección de Datos</h4>
+                <p>Respetamos su privacidad. Los datos personales proporcionados (nombre, correo electrónico, teléfono y documento de identidad) se utilizan exclusivamente para la gestión de reservas y comunicación relacionada con el servicio. No vendemos ni compartimos sus datos con terceros para fines comerciales. El tratamiento de sus datos se rige por nuestra Política de Privacidad.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">5. Conducta del Usuario</h4>
+                <p>Al utilizar HotelApp, el usuario se compromete a:</p>
+                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                    <li style="margin-bottom: 8px;">Proporcionar información veraz y actualizada durante el registro.</li>
+                    <li style="margin-bottom: 8px;">No intentar vulnerar la seguridad del sistema, inyectar código malicioso ni realizar actividades ilícitas.</li>
+                    <li>No compartir sus credenciales de acceso con terceros. Las cuentas son personales e intransferibles.</li>
+                </ul>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">6. Propiedad Intelectual</h4>
+                <p>Todo el contenido disponible en esta plataforma, incluyendo diseño, código fuente, logotipos, imágenes, textos y bases de datos, es propiedad exclusiva de HotelApp o sus licenciantes. Queda prohibida la reproducción, distribución o modificación sin autorización previa y por escrito.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">7. Limitación de Responsabilidad</h4>
+                <p>HotelApp no garantiza la disponibilidad continua del servicio y no se responsabiliza por interrupciones motivadas por mantenimiento, fallos técnicos o causas ajenas a su control. El uso de la plataforma es bajo la responsabilidad del usuario.</p>
+
+                <h4 style="font-size: 1rem; margin: 20px 0 10px; color: var(--primary);">8. Modificaciones a los Términos</h4>
+                <p>HotelApp se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los cambios sustanciales. El uso continuado de la plataforma después de la notificación de cambios constituirá a la aceptación automática de los nuevos términos.</p>
+
+                <p style="margin-top: 25px; color: var(--muted-foreground); font-size: 0.85rem;">
+                    Si tiene alguna pregunta sobre estos Términos y Condiciones, puede contactar a nuestro equipo de soporte a través de los canales de atención disponibles en la plataforma.
+                </p>
+                <p style="margin-top: 15px; font-size: 0.8rem; color: var(--muted-foreground);">
+                    © 2026 HotelApp. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <script src="~/Scripts/js/bienvenido.js"></script>
     <script>
         lucide.createIcons();

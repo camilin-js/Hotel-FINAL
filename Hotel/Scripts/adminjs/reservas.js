@@ -62,7 +62,7 @@ function updateStatsCards(stats) {
 
     const elements = {
         'stat-total': stats.TotalReservas,
-        'stat-confirmadas': stats.Confirmadas,
+        'stat-activas': stats.Activas,
         'stat-pendientes': stats.Pendientes,
         'stat-facturado': formatCOP(stats.TotalFacturado)
     };
@@ -140,12 +140,10 @@ function initChart(data) {
     const conteoMap = {};
     data.forEach(r => {
         try {
-            // fechaEntrada puede ser string o DateTime de C#
             const fechaStr = r.fechaEntrada;
             let fecha;
-            
+
             if (typeof fechaStr === 'string') {
-                // Formato C#: /Date(1234567890)/ o ISO string
                 if (fechaStr.includes('/Date(')) {
                     fecha = new Date(parseInt(fechaStr.replace(/\/Date\((.*?)\)\//, '$1')));
                 } else {
@@ -156,18 +154,18 @@ function initChart(data) {
             } else {
                 return;
             }
-            
-            const key = fecha.getTime();
+
             const label = fecha.toLocaleString("es-ES", { month: "short", year: "2-digit" });
-            if (!conteoMap[key]) conteoMap[key] = { label, count: 0 };
-            conteoMap[key].count++;
+            const orden = fecha.getMonth() + (fecha.getFullYear() * 12);
+            if (!conteoMap[label]) conteoMap[label] = { label, count: 0, orden: orden };
+            conteoMap[label].count++;
         } catch (e) {
             console.warn("Error parseando fecha:", r.fechaEntrada);
         }
     });
 
     const ordenado = Object.keys(conteoMap)
-        .map(Number).sort((a, b) => a - b)
+        .sort((a, b) => conteoMap[a].orden - conteoMap[b].orden)
         .map(key => conteoMap[key]);
 
     if (reservasChartInstance) reservasChartInstance.destroy();
@@ -197,12 +195,13 @@ function initChart(data) {
     });
 }
 
+
 // 6. Modales
 let _estadoReservaId = null;
 let _cancelarReservaId = null;
 
 const ESTADOS_CONFIG = {
-    confirmada: { bg: '#DCFCE7', border: '#86EFAC', color: '#15803D', dot: '#22C55E' },
+    activa: { bg: '#DCFCE7', border: '#86EFAC', color: '#15803D', dot: '#22C55E' },
     pendiente: { bg: '#FEF3C7', border: '#FCD34D', color: '#B45309', dot: '#F59E0B' },
     cancelada: { bg: '#FEE2E2', border: '#FCA5A5', color: '#B91C1C', dot: '#EF4444' },
     finalizada: { bg: '#E0E7FF', border: '#A5B4FC', color: '#4F46E5', dot: '#6366F1' }

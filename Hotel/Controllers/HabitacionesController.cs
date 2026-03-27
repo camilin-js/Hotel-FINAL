@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -11,19 +11,46 @@ namespace Hotel.Controllers
 {
     public class HabitacionesController : Controller
     {
-        public ActionResult Habitaciones()
+        public ActionResult Habitaciones(DateTime? fechaEntrada, DateTime? fechaSalida)
         {
             List<HabitacionViewModel> habitaciones = new List<HabitacionViewModel>();
+            DateTime fechaInicio = fechaEntrada ?? DateTime.Today;
+            DateTime fechaFin = fechaSalida ?? DateTime.Today.AddDays(1);
+            bool filtroFechasActivo = fechaEntrada.HasValue && fechaSalida.HasValue;
 
             using (var db = new HOTEL0Entities())
             {
-                var habitacionesDB = db.Habitacion
-                    .Where(h => h.estado_habitacion == true)
-                    .ToList();
+                IQueryable<Habitacion> query;
+
+                if (filtroFechasActivo)
+                {
+                    var ocupadas = db.Reserva
+                        .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
+                                 && r.fecha_ini_reserva <= fechaFin
+                                 && r.fecha_fin_reserva >= fechaInicio)
+                        .Select(r => r.id_habitacion)
+                        .ToList();
+
+                    query = db.Habitacion.Where(h => h.estado_habitacion == true && !ocupadas.Contains(h.id_habitacion));
+                }
+                else
+                {
+                    var fechaReferencia = DateTime.Today;
+                    var ocupadasHoy = db.Reserva
+                        .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
+                                 && r.fecha_ini_reserva <= fechaReferencia
+                                 && r.fecha_fin_reserva >= fechaReferencia)
+                        .Select(r => r.id_habitacion)
+                        .ToList();
+
+                    query = db.Habitacion.Where(h => h.estado_habitacion == true && !ocupadasHoy.Contains(h.id_habitacion));
+                }
+
+                var habitacionesDB = query.ToList();
 
                 foreach (var h in habitacionesDB)
                 {
-                    habitaciones.Add(new HabitacionViewModel
+                    var habitacionVM = new HabitacionViewModel
                     {
                         id = h.id_habitacion,
                         nombre = h.tipo_habitacion,
@@ -34,13 +61,91 @@ namespace Hotel.Controllers
                         presupuesto = GetPresupuesto(h.precio_habitacion),
                         vista = "ciudad",
                         servicios = "wifi",
-                        rating = 4.5m
-                    });
+                        rating = 4.5m,
+                        disponibilidad = "Disponible"
+                    };
+
+                    habitaciones.Add(habitacionVM);
+                }
+
+                if (habitaciones.Count == 0 && filtroFechasActivo)
+                {
+                    ViewBag.MensajeDisponibilidad = "No hay habitaciones disponibles para las fechas seleccionadas. Intenta con otras fechas.";
+                }
+                else if (habitaciones.Count == 0 && !filtroFechasActivo)
+                {
+                    ViewBag.MensajeDisponibilidad = "No hay habitaciones disponibles para hoy. Intenta con otras fechas.";
                 }
             }
 
+            ViewBag.FechaEntrada = fechaInicio.ToString("yyyy-MM-dd");
+            ViewBag.FechaSalida = fechaFin.ToString("yyyy-MM-dd");
+            ViewBag.FiltroFechasActivo = filtroFechasActivo;
             ViewBag.Habitaciones = habitaciones;
             return View("~/Views/cliente/habitaciones.cshtml");
+        }
+
+        [HttpGet]
+        public JsonResult GetHabitacionesDisponibles(DateTime? fechaEntrada, DateTime? fechaSalida)
+        {
+            try
+            {
+                DateTime fechaInicio = fechaEntrada ?? DateTime.Today;
+                DateTime fechaFin = fechaSalida ?? DateTime.Today.AddDays(1);
+                bool filtroFechasActivo = fechaEntrada.HasValue && fechaSalida.HasValue;
+
+                using (var db = new HOTEL0Entities())
+                {
+                    IQueryable<Habitacion> query;
+
+                    if (filtroFechasActivo)
+                    {
+                        var ocupadas = db.Reserva
+                            .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
+                                     && r.fecha_ini_reserva <= fechaFin
+                                     && r.fecha_fin_reserva >= fechaInicio)
+                            .Select(r => r.id_habitacion)
+                            .ToList();
+
+                        query = db.Habitacion.Where(h => h.estado_habitacion == true && !ocupadas.Contains(h.id_habitacion));
+                    }
+                    else
+                    {
+                        var fechaReferencia = DateTime.Today;
+                        var ocupadasHoy = db.Reserva
+                            .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
+                                     && r.fecha_ini_reserva <= fechaReferencia
+                                     && r.fecha_fin_reserva >= fechaReferencia)
+                            .Select(r => r.id_habitacion)
+                            .ToList();
+
+                        query = db.Habitacion.Where(h => h.estado_habitacion == true && !ocupadasHoy.Contains(h.id_habitacion));
+                    }
+
+                    var habitacionesDB = query.ToList();
+
+                    var habitaciones = habitacionesDB.Select(h => new
+                    {
+                        id = h.id_habitacion,
+                        nombre = h.tipo_habitacion,
+                        capacidad = h.capacidad_habitacion,
+                        precio = h.precio_habitacion,
+                        descripcion = h.descripcion_habitacion,
+                        categoria = GetCategoria(h.tipo_habitacion),
+                        presupuesto = GetPresupuesto(h.precio_habitacion),
+                        vista = "ciudad",
+                        servicios = "wifi",
+                        rating = 4.5m,
+                        disponibilidad = "Disponible"
+                    }).ToList();
+
+                    return Json(new { success = true, data = habitaciones }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         public ActionResult Detalle(int id)
@@ -79,10 +184,9 @@ namespace Hotel.Controllers
                 {
                     var hoy = DateTime.Today;
                     var reservasActivas = db.Reserva
-                        .Where(r => r.id_habitacion == id
-                                 && (r.estado_reserva == "Confirmada" 
-                                  || r.estado_reserva == "Pendiente" 
-                                  || r.estado_reserva == "Activa")
+                         .Where(r => r.id_habitacion == id
+                                  && (r.estado_reserva == "Activa" 
+                                   || r.estado_reserva == "Pendiente")
                                  && r.fecha_ini_reserva <= hoy
                                  && r.fecha_fin_reserva >= hoy)
                         .Any();
@@ -109,6 +213,12 @@ namespace Hotel.Controllers
                     }
                 }
                 ViewBag.Usuario = usuarioSesion;
+
+                var serviciosDB = db.Servicio
+                    .OrderBy(s => s.nombre_servicio)
+                    .ToList();
+
+                ViewBag.Servicios = serviciosDB;
 
                 ViewBag.Habitacion = habitacion;
             }
@@ -217,11 +327,10 @@ namespace Hotel.Controllers
 
                     var reservasConflicto = db.Reserva
                         .Where(r => r.id_habitacion == request.id_habitacion
-                                 && (r.estado_reserva == "Confirmada" 
-                                  || r.estado_reserva == "Pendiente" 
-                                  || r.estado_reserva == "Activa")
-                                 && r.fecha_ini_reserva < request.fecha_salida
-                                 && r.fecha_fin_reserva > request.fecha_entrada)
+                                 && (r.estado_reserva == "Activa" 
+                                  || r.estado_reserva == "Pendiente")
+                                 && r.fecha_ini_reserva <= request.fecha_salida
+                                 && r.fecha_fin_reserva >= request.fecha_entrada)
                         .Any();
 
                     if (reservasConflicto)

@@ -1,4 +1,4 @@
-﻿using Hotel;
+using Hotel;
 using System;
 using System.Data.Entity;
 using System.Linq;
@@ -16,14 +16,14 @@ public class AdminReservasController : Controller
             {
                 // 1. Estadísticas
                 var totalReservas = db.Reserva.Count();
-                var confirmadas = db.Reserva.Count(r => r.estado_reserva == "Confirmada");
+                var activas = db.Reserva.Count(r => r.estado_reserva == "Activa");
                 var pendientes = db.Reserva.Count(r => r.estado_reserva == "Pendiente");
                 var totalFacturado = db.Factura.Sum(f => (decimal?)f.total_factura) ?? 0;
 
                 var stats = new
                 {
                     TotalReservas = totalReservas,
-                    Confirmadas = confirmadas,
+                    Activas = activas,
                     Pendientes = pendientes,
                     TotalFacturado = totalFacturado
                 };
@@ -46,18 +46,8 @@ public class AdminReservasController : Controller
                                         ? r.Factura.FirstOrDefault().total_factura
                                         : 0
                     })
-                    .ToList()                               // ← SQL se ejecuta aquí
-                    .Select(r => new                        // ← Ahora en memoria (LINQ to Objects)
-                    {
-                        r.idReserva,
-                        r.cliente,
-                        r.habitacion,
-                        fechaEntrada = r.fechaEntrada.ToString("dd/MM/yyyy"),  // ✅ seguro
-                        fechaSalida = r.fechaSalida.ToString("dd/MM/yyyy"),   // ✅ seguro
-                        r.estadoReserva,
-                        r.totalFactura
-                    })
-                    .ToList();
+                    .ToList();                               // ← SQL se ejecuta aquí
+                    
 
                 return Json(
                     new { success = true, data = reservas, stats = stats },

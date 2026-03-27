@@ -60,22 +60,7 @@
                     </a>
                 </div>
 
-                <!-- Notificaciones -->
-                <div class="nav-icon-wrapper" id="btn-notificaciones">
-                    <button class="icon-btn notification" aria-label="Notificaciones">
-                        <i data-lucide="bell"></i>
-                        <span class="dot" id="notif-dot"></span>
-                    </button>
-                    <div class="dropdown notif-dropdown" id="notif-dropdown">
-                        <p class="dropdown-title">Notificaciones</p>
-                        <div id="notif-list">
-                            <!-- Notificaciones dinámicas desde sessionStorage -->
-                        </div>
-                        <a href="#" class="dropdown-footer" id="notif-ver-todas">Ver todas</a>
-                    </div>
-                </div>
-
-          
+               
 
                 <!-- Perfil -->
                 <div class="nav-icon-wrapper" id="btn-perfil">
@@ -199,45 +184,29 @@
                     <h2 class="dest-section-title">Servicios Adicionales <small style="font-weight:400;font-size:0.875rem;color:var(--gray-400)">(Personaliza tu Estancia)</small></h2>
                     <div class="extra-services-list" id="extra-services-list">
 
-                        <div class="extra-service-item">
-                            <label class="service-checkbox-label">
-                                <input type="checkbox" class="service-checkbox" data-price="50" data-name="Acceso al Spa &amp; Sauna">
-                                <span class="service-name">Acceso al Spa &amp; Sauna</span>
-                                <span class="service-price">+$50 USD</span>
-                            </label>
-                        </div>
+                        @{
+                            var servicios = ViewBag.Servicios as List<Hotel.Servicio>;
+                        }
 
-                        <div class="extra-service-item">
-                            <label class="service-checkbox-label">
-                                <input type="checkbox" class="service-checkbox" data-price="35" data-name="Desayuno Buffet Premium">
-                                <span class="service-name">Desayuno Buffet Premium</span>
-                                <span class="service-price">+$35 USD</span>
-                            </label>
-                        </div>
-
-                        <div class="extra-service-item">
-                            <label class="service-checkbox-label">
-                                <input type="checkbox" class="service-checkbox" data-price="80" data-name="Cena Gourmet en Habitaci&oacute;n">
-                                <span class="service-name">Cena Gourmet en Habitaci&oacute;n</span>
-                                <span class="service-price">+$80 USD</span>
-                            </label>
-                        </div>
-
-                        <div class="extra-service-item">
-                            <label class="service-checkbox-label">
-                                <input type="checkbox" class="service-checkbox" data-price="25" data-name="Late Check-out (hasta 16:00)">
-                                <span class="service-name">Late Check-out (16:00)</span>
-                                <span class="service-price">+$25 USD</span>
-                            </label>
-                        </div>
-
-                        <div class="extra-service-item">
-                            <label class="service-checkbox-label">
-                                <input type="checkbox" class="service-checkbox" data-price="40" data-name="Traslado al Aeropuerto">
-                                <span class="service-name">Traslado al Aeropuerto</span>
-                                <span class="service-price">+$40 USD</span>
-                            </label>
-                        </div>
+                        @if (servicios != null && servicios.Any())
+                        {
+                            foreach (var servicio in servicios)
+                            {
+                                <div class="extra-service-item">
+                                    <label class="service-checkbox-label">
+                                        <input type="checkbox" class="service-checkbox" data-price="@servicio.coste_servicio" data-name="@servicio.nombre_servicio">
+                                        <span class="service-name">@servicio.nombre_servicio</span>
+                                        <span class="service-price">+$@servicio.coste_servicio USD</span>
+                                    </label>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p style="color: var(--gray-400); text-align: center; padding: 20px;">
+                                No hay servicios adicionales disponibles en este momento.
+                            </p>
+                        }
 
                     </div>
                 </section>

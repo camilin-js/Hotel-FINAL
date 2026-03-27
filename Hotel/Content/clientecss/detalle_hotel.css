@@ -12,6 +12,27 @@
     border: 1px solid #e2e8f0;
     margin-top: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+}
+
+.extra-services-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.extra-services-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.extra-services-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.extra-services-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
 }
 
 .extra-service-item {
