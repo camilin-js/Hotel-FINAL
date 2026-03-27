@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Hotel {
+namespace Hotel.Reports {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace Hotel {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class CrystalReport1 : ReportClass {
+    public class ReporteOcupacion : ReportClass {
         
-        public CrystalReport1() {
+        public ReporteOcupacion() {
         }
         
         public override string ResourceName {
             get {
-                return "CrystalReport1.rpt";
+                return "ReporteOcupacion.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace Hotel {
         
         public override string FullResourceName {
             get {
-                return "Hotel.CrystalReport1.rpt";
+                return "Hotel.Reports.ReporteOcupacion.rpt";
             }
             set {
                 // Do nothing
@@ -90,9 +90,9 @@ namespace Hotel {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedCrystalReport1 : Component, ICachedReport {
+    public class CachedReporteOcupacion : Component, ICachedReport {
         
-        public CachedCrystalReport1() {
+        public CachedReporteOcupacion() {
         }
         
         [Browsable(false)]
@@ -129,7 +129,7 @@ namespace Hotel {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            CrystalReport1 rpt = new CrystalReport1();
+            ReporteOcupacion rpt = new ReporteOcupacion();
             rpt.Site = this.Site;
             return rpt;
         }
