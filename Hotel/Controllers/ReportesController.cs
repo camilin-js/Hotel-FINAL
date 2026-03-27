@@ -253,8 +253,7 @@ namespace Hotel.Controllers
             {
                 var hoy = DateTime.Now.Date;
                 var datos = (from r in db.Reserva
-                            where r.estado_reserva == "Activa"
-                            where r.fecha_ini_reserva <= hoy && r.fecha_fin_reserva >= hoy
+                             where r.estado_reserva == "Confirmada"  // en lugar de "Activa"
                             join u in db.Usuario on r.id_usuario equals u.id_usuario
                             join h in db.Habitacion on r.id_habitacion equals h.id_habitacion
                             select new HuespedesActualesViewModel
