@@ -46,18 +46,8 @@ public class AdminReservasController : Controller
                                         ? r.Factura.FirstOrDefault().total_factura
                                         : 0
                     })
-                    .ToList()                               // ← SQL se ejecuta aquí
-                    .Select(r => new                        // ← Ahora en memoria (LINQ to Objects)
-                    {
-                        r.idReserva,
-                        r.cliente,
-                        r.habitacion,
-                        fechaEntrada = r.fechaEntrada.ToString("dd/MM/yyyy"),  // ✅ seguro
-                        fechaSalida = r.fechaSalida.ToString("dd/MM/yyyy"),   // ✅ seguro
-                        r.estadoReserva,
-                        r.totalFactura
-                    })
-                    .ToList();
+                    .ToList();                               // ← SQL se ejecuta aquí
+                    
 
                 return Json(
                     new { success = true, data = reservas, stats = stats },

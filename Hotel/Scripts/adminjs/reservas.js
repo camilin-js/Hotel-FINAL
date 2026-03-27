@@ -140,12 +140,10 @@ function initChart(data) {
     const conteoMap = {};
     data.forEach(r => {
         try {
-            // fechaEntrada puede ser string o DateTime de C#
             const fechaStr = r.fechaEntrada;
             let fecha;
-            
+
             if (typeof fechaStr === 'string') {
-                // Formato C#: /Date(1234567890)/ o ISO string
                 if (fechaStr.includes('/Date(')) {
                     fecha = new Date(parseInt(fechaStr.replace(/\/Date\((.*?)\)\//, '$1')));
                 } else {
@@ -156,18 +154,18 @@ function initChart(data) {
             } else {
                 return;
             }
-            
-            const key = fecha.getTime();
+
             const label = fecha.toLocaleString("es-ES", { month: "short", year: "2-digit" });
-            if (!conteoMap[key]) conteoMap[key] = { label, count: 0 };
-            conteoMap[key].count++;
+            const orden = fecha.getMonth() + (fecha.getFullYear() * 12);
+            if (!conteoMap[label]) conteoMap[label] = { label, count: 0, orden: orden };
+            conteoMap[label].count++;
         } catch (e) {
             console.warn("Error parseando fecha:", r.fechaEntrada);
         }
     });
 
     const ordenado = Object.keys(conteoMap)
-        .map(Number).sort((a, b) => a - b)
+        .sort((a, b) => conteoMap[a].orden - conteoMap[b].orden)
         .map(key => conteoMap[key]);
 
     if (reservasChartInstance) reservasChartInstance.destroy();
@@ -196,6 +194,7 @@ function initChart(data) {
         }
     });
 }
+
 
 // 6. Modales
 let _estadoReservaId = null;
