@@ -451,6 +451,15 @@
                     }
                 });
             }
+
+            const btnDescargar = document.getElementById('btn-descargar');
+            if (btnDescargar) {
+                btnDescargar.addEventListener('click', function() {
+                    if (reservaId) {
+                        window.location.href = '@Url.Action("DescargarFacturaPDF", "ClienteReserva")?id=' + reservaId;
+                    }
+                });
+            }
         });
     </script>
 </body>

@@ -442,6 +442,41 @@ namespace Hotel.Controllers
 
             return View("~/Views/cliente/factura.cshtml");
         }
+
+        [HttpGet]
+        public ActionResult DescargarFacturaPDF(int id)
+        {
+            int idUsuario = SesionUsuario.ObtenerId(Session);
+
+            if (idUsuario == 0)
+            {
+                return RedirectToAction("Login", "Home");
+            }
+
+            try
+            {
+                using (var db = new HOTEL0Entities())
+                {
+                    var reserva = db.Reserva
+                        .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
+
+                    if (reserva == null)
+                    {
+                        return HttpNotFound("Reserva no encontrada");
+                    }
+
+                    var generador = new GenerarFacturaPDF();
+                    byte[] pdfBytes = generador.GenerarPDF(id);
+
+                    string fileName = $"Factura_Hotelapp_{id}_{DateTime.Now:yyyyMMdd}.pdf";
+                    return File(pdfBytes, "application/pdf", fileName);
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error al generar PDF: " + ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 
     public class PagoRequest
