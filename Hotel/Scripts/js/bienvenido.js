@@ -1,4 +1,30 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
+
+    window.abrirModalTerminos = function () {
+        const modal = document.getElementById('modal-terminos');
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    };
+
+    window.cerrarModalTerminos = function () {
+        const modal = document.getElementById('modal-terminos');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    };
+
+    window.addEventListener('pageshow', (event) => {
+        // Limpiar btn-loading cada vez que la página se muestra
+        const loginBtn = document.querySelector('.btn-nav-login');
+        if (loginBtn && loginBtn.classList.contains('btn-loading')) {
+            loginBtn.classList.remove('btn-loading');
+        }
+    });
+
+
     // 1. Inicializar Iconos de Lucide
     lucide.createIcons();
 
@@ -21,27 +47,20 @@
     const btnReservaPrincipal = document.querySelector('.btn-main.btn-primary');
 
     cards.forEach(card => {
-        card.addEventListener('click', function() {
-            const roomName = this.querySelector('.card-name').textContent;
-            const roomTag = this.querySelector('.card-tag').textContent;
-
+        card.addEventListener('click', function () {
             // Feedback visual de selección
             cards.forEach(c => c.style.borderColor = "var(--border)");
             this.style.borderColor = "var(--primary)";
-            
+
             // Actualizar botón principal para guiar al usuario
-            if(btnReservaPrincipal) {
+            const roomTag = this.querySelector('.card-tag').textContent;
+            if (btnReservaPrincipal) {
                 btnReservaPrincipal.innerHTML = `Reservar ${roomTag} <i data-lucide="arrow-right" size="18"></i>`;
                 lucide.createIcons();
             }
-
-            // Redirección suave después de la animación
-            setTimeout(() => {
-                const url = `/Home/Registro?room=${encodeURIComponent(roomName)}`;
-                window.location.href = url;
-            }, 500);
         });
     });
+
 
     // 4. Efecto de carga en el Login
     const loginBtn = document.querySelector('.btn-nav-login');
