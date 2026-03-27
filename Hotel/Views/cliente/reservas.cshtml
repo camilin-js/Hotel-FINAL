@@ -758,8 +758,8 @@
                         <i data-lucide="check-square"></i>
                     </div>
                     <div class="metric-info">
-                        <span class="metric-value">@ViewBag.ReservasCompletadas</span>
-                        <span class="metric-label">Completadas</span>
+                        <span class="metric-value">@ViewBag.ReservasFinalizadas</span>
+                        <span class="metric-label">Finalizadas</span>
                     </div>
                 </div>
                 <div class="metric-card">
@@ -785,7 +785,7 @@
             </div>
             <div class="status-filters">
                 <button class="filter-pill active">Todas</button>
-                <button class="filter-pill">Confirmada</button>
+                <button class="filter-pill">Activa</button>
                 <button class="filter-pill">Pendiente</button>
                 <button class="filter-pill">Finalizada</button>
                 <button class="filter-pill">Cancelada</button>
@@ -813,16 +813,14 @@
                     
                     switch (reserva.estado_reserva)
                     {
-                            case "Confirmada":
+                            case "Activo":
                                 badgeClass = "badge-confirmada";
                                 break;
                             case "Pendiente":
                                 badgeClass = "badge-pendiente";
                                 break;
                             case "Finalizada":
-                            case "Completada":
                                 badgeClass = "badge-completada";
-                                estadoMostrar = "Completada";
                                 break;
                             case "Cancelada":
                                 badgeClass = "badge-cancelada";
@@ -832,7 +830,7 @@
                                 break;
                         }
 
-                        bool puedeCancelar = reserva.estado_reserva == "Confirmada" || reserva.estado_reserva == "Pendiente";
+                        bool puedeCancelar = reserva.estado_reserva == "Activo" || reserva.estado_reserva == "Pendiente";
 
                         string tipoHab = habitacion?.tipo_habitacion ?? "standard";
 
@@ -1075,12 +1073,7 @@
                 </div>
             </div>
         </div>
-        <div class="slide-panel-footer">
-            <button class="btn-cancelar-reserva" id="btn-cancelar-reserva-panel">
-                <i data-lucide="x-circle"></i>
-                Cancelar Reserva
-            </button>
-        </div>
+
     </div>
 
     <script src="~/Scripts/Global/imagenes-habitacion.js"></script>
@@ -1163,7 +1156,8 @@
             });
 
             // Cancelar Reserva - Botón en el panel lateral
-            btnCancelarReservaPanel.addEventListener('click', function() {
+            if (btnCancelarReservaPanel) {
+                btnCancelarReservaPanel.addEventListener('click', function() {
                 if (currentReservaId) {
                     showConfirm('¿Cancelar reserva?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
                         if (result) {
@@ -1192,6 +1186,7 @@
                     });
                 }
             });
+        }
 
             // Cancelar Reserva - Botones en las tarjetas
             document.querySelectorAll('.btn-cancelar').forEach(btn => {

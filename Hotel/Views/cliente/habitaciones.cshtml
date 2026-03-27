@@ -122,7 +122,7 @@
                     <span class="slide-badge">👑 Premium</span>
                     <h2 class="slide-title">Suite Presidencial</h2>
                     <p class="slide-subtitle">Vista Panorámica • Jacuzzi Privado • Mayordomo</p>
-                    <a href="#" class="slide-btn">Reservar ahora</a>
+
                 </div>
             </div>
             <div class="carousel-slide"
@@ -131,7 +131,7 @@
                     <span class="slide-badge">✨ Elegancia</span>
                     <h2 class="slide-title">Suite Deluxe</h2>
                     <p class="slide-subtitle">Sala de estar • Cama King • Minibar Premium</p>
-                    <a href="#" class="slide-btn">Ver disponibilidad</a>
+
                 </div>
             </div>
             <div class="carousel-slide"
@@ -140,24 +140,9 @@
                     <span class="slide-badge">👨‍👩‍👧‍👦 Familiar</span>
                     <h2 class="slide-title">Habitación Familiar</h2>
                     <p class="slide-subtitle">Espaciosa • Camas múltiples • Zona de juegos</p>
-                    <a href="#" class="slide-btn">Detalles</a>
+
                 </div>
             </div>
-        </div>
-
-        <!-- Controles del carrusel -->
-        <button class="carousel-btn prev" id="carousel-prev" aria-label="Anterior">
-            <i data-lucide="chevron-left"></i>
-        </button>
-        <button class="carousel-btn next" id="carousel-next" aria-label="Siguiente">
-            <i data-lucide="chevron-right"></i>
-        </button>
-
-        <!-- Indicadores -->
-        <div class="carousel-dots" id="carousel-dots">
-            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
-            <button class="dot" data-index="1" aria-label="Slide 2"></button>
-            <button class="dot" data-index="2" aria-label="Slide 3"></button>
         </div>
 
         <!-- Barra de progreso automático -->
@@ -168,7 +153,7 @@
     <section class="search-section">
         <div class="search-container">
             <!-- Barra de búsqueda principal -->
-            <div class="search-bar-wrapper">
+            <div class="search-bar-wrapper search-bar-with-dates">
                 <div class="search-input-group">
                     <i data-lucide="search" class="search-icon-input"></i>
                     <input type="text" id="search-input"
@@ -178,9 +163,24 @@
                         <i data-lucide="x"></i>
                     </button>
                 </div>
-                <button type="button" class="search-btn" id="search-btn">
-                    <i data-lucide="search"></i> Buscar
-                </button>
+                
+                <!-- Fechas de búsqueda -->
+                <div class="search-dates-group">
+                    <div class="search-date-input">
+                        <i data-lucide="calendar"></i>
+                        <input type="date" id="search-checkin" class="date-input" 
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               value="@(ViewBag.FechaEntrada ?? DateTime.Today.ToString("yyyy-MM-dd"))">
+                    </div>
+                    <span class="date-separator">→</span>
+                    <div class="search-date-input">
+                        <i data-lucide="calendar"></i>
+                        <input type="date" id="search-checkout" class="date-input"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               value="@(ViewBag.FechaSalida ?? DateTime.Today.AddDays(1).ToString("yyyy-MM-dd"))">
+                    </div>
+                </div>
+                
                 <button type="button" class="filter-toggle-btn" id="filter-toggle">
                     <i data-lucide="sliders-horizontal"></i> Filtros
                 </button>
@@ -232,6 +232,18 @@
             </div>
         </div>
 
+        <!-- Mensaje de disponibilidad -->
+        @if (ViewBag.MensajeDisponibilidad != null)
+        {
+            <div class="no-availability-message" style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 12px; padding: 24px; margin-bottom: 24px; text-align: center;">
+                <i data-lucide="alert-circle" style="color: #f59e0b; width: 48px; height: 48px; margin-bottom: 12px;"></i>
+                <p style="color: #92400e; font-size: 1.1rem; margin-bottom: 16px;">@ViewBag.MensajeDisponibilidad</p>
+                <a href="@Url.Action("Habitaciones", "Habitaciones")" class="btn-secondary" style="display: inline-block; background: #f59e0b; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 500;">
+                    Ver habitaciones disponibles hoy
+                </a>
+            </div>
+        }
+
         <!-- Grid de habitaciones -->
         <div class="destinations-grid" id="destinations-grid">
 
@@ -249,7 +261,7 @@
                                      habitacion.categoria == "individual" ? "👤" : "👨‍👩‍👧‍👦";
                     var statusText = habitacion.presupuesto == "lujo" ? "Premium" : "Disponible";
                     
-                    <article class="card" data-categoria="@habitacion.categoria" data-presupuesto="@habitacion.presupuesto" data-clima="@habitacion.vista"
+                    <article class="card habitacion-card" data-id="@habitacion.id" data-categoria="@habitacion.categoria" data-presupuesto="@habitacion.presupuesto" data-clima="@habitacion.vista"
                              data-actividad="@habitacion.servicios" data-price="@habitacion.precio" data-rating="@habitacion.rating">
                         <div class="card-image">
                             <img src="" data-categoria="@habitacion.categoria"

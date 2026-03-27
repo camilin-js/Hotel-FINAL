@@ -328,9 +328,99 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Validaciones de fechas en la búsqueda de habitaciones
+    const searchCheckin = document.getElementById('search-checkin');
+    const searchCheckout = document.getElementById('search-checkout');
+
+    // Fecha máxima = hoy + 60 días (igual que en detalle.js)
+    const maxDiasBusqueda = 60;
+    const maxDateBusqueda = new Date();
+    maxDateBusqueda.setDate(maxDateBusqueda.getDate() + maxDiasBusqueda);
+    const fechaMaxBusqueda = maxDateBusqueda.toISOString().split('T')[0];
+
+    // Aplicar max a los inputs de fecha
+    if (searchCheckin) {
+        searchCheckin.max = fechaMaxBusqueda;
+    }
+    if (searchCheckout) {
+        searchCheckout.max = fechaMaxBusqueda;
+    }
+
+    if (searchCheckin && searchCheckout) {
+        // Actualizar min de checkout cuando cambia checkin
+        searchCheckin.addEventListener('change', function() {
+            searchCheckout.min = this.value;
+            if (searchCheckout.value && searchCheckout.value <= this.value) {
+                const tomorrow = new Date(this.value);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                searchCheckout.value = tomorrow.toISOString().split('T')[0];
+            }
+        });
+
+        // Búsqueda automática cuando se selecciona el checkout
+        searchCheckout.addEventListener('change', function() {
+            if (searchCheckin.value && this.value) {
+                // Validar que checkout > checkin
+                if (this.value > searchCheckin.value) {
+                    window.location.href = '/Habitaciones/Habitaciones?fechaEntrada=' + searchCheckin.value + '&fechaSalida=' + this.value;
+                } else {
+                    alert('La fecha de salida debe ser posterior a la fecha de entrada');
+                    const tomorrow = new Date(searchCheckin.value);
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    searchCheckout.value = tomorrow.toISOString().split('T')[0];
+                    // Reintentar búsqueda con la fecha corregida
+                    setTimeout(function() {
+                        window.location.href = '/Habitaciones/Habitaciones?fechaEntrada=' + searchCheckin.value + '&fechaSalida=' + searchCheckout.value;
+                    }, 100);
+                }
+            }
+        });
+    }
+
     if (searchBtn) {
         searchBtn.addEventListener('click', function () {
-            applyFilters();
+            const checkinInput = document.getElementById('search-checkin');
+            const checkoutInput = document.getElementById('search-checkout');
+            
+            const checkin = checkinInput ? checkinInput.value : null;
+            const checkout = checkoutInput ? checkoutInput.value : null;
+            
+            let hasError = false;
+            let errorMessage = '';
+
+            // Validar check-in obligatorio
+            if (!checkin) {
+                hasError = true;
+                errorMessage = 'Selecciona una fecha de entrada';
+            }
+            
+            // Validar check-out obligatorio
+            if (!checkout && !hasError) {
+                hasError = true;
+                errorMessage = 'Selecciona una fecha de salida';
+            }
+            
+            // Validar que check-out sea posterior a check-in
+            if (checkin && checkout && checkout <= checkin) {
+                hasError = true;
+                errorMessage = 'La fecha de salida debe ser posterior a la fecha de entrada';
+            }
+
+            if (hasError) {
+                alert(errorMessage);
+                return;
+            }
+
+            if (checkin && checkout) {
+                window.location.href = '/Habitaciones/Habitaciones?fechaEntrada=' + checkin + '&fechaSalida=' + checkout;
+            } else {
+                const hoy = new Date().toISOString().split('T')[0];
+                const manana = new Date();
+                manana.setDate(manana.getDate() + 1);
+                const mananaStr = manana.toISOString().split('T')[0];
+                
+                window.location.href = '/Habitaciones/Habitaciones?fechaEntrada=' + hoy + '&fechaSalida=' + mananaStr;
+            }
         });
     }
 
@@ -480,6 +570,91 @@ document.addEventListener('DOMContentLoaded', function () {
     initLucide();
     initChips();
     applyFilters();
+    
+    // ═════════════════════════════════════════════════════════════
+    // CONSULTA AUTOMÁTICA DE HABITACIONES DISPONIBLES (cada 60 seg)
+    // ═════════════════════════════════════════════════════════════
+    
+    function actualizarHabitacionesDisponibles() {
+        const checkin = document.getElementById('search-checkin');
+        const checkout = document.getElementById('search-checkout');
+        
+        const fechaEntrada = checkin ? checkin.value : null;
+        const fechaSalida = checkout ? checkout.value : null;
+        
+        $.ajax({
+            url: '/habitaciones/GetHabitacionesDisponibles',
+            type: 'GET',
+            data: { 
+                fechaEntrada: fechaEntrada, 
+                fechaSalida: fechaSalida 
+            },
+            success: function(response) {
+                if (response.success && response.data) {
+                    console.log('Habitaciones disponibles:', response.data.length);
+                    actualizarGridHabitaciones(response.data);
+                } else {
+                    console.log('Error en respuesta:', response);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error al actualizar habitaciones:', error);
+            }
+        });
+    }
+    
+    function actualizarGridHabitaciones(habitacionesDisponibles) {
+        const tarjetas = document.querySelectorAll('.habitacion-card');
+        const resultsCount = document.getElementById('results-count');
+        
+        // Crear set de IDs disponibles para búsqueda rápida (convertir a string para comparar)
+        const idsDisponibles = new Set(habitacionesDisponibles.map(h => String(h.id)));
+        
+        let countVisible = 0;
+        
+        tarjetas.forEach(function(tarjeta) {
+            const idHabitacion = tarjeta.getAttribute('data-id');
+            
+            if (idsDisponibles.has(idHabitacion)) {
+                tarjeta.style.display = '';
+                countVisible++;
+            } else {
+                tarjeta.style.display = 'none';
+            }
+        });
+        
+        // Actualizar contador
+        if (resultsCount) {
+            resultsCount.textContent = countVisible;
+        }
+        
+        // Mostrar/ocultar mensaje vacío
+        const emptyState = document.getElementById('empty-state');
+        const gridVacio = countVisible === 0;
+        
+        if (emptyState) {
+            emptyState.style.display = gridVacio ? 'block' : 'none';
+        }
+    }
+    
+    // Iniciar polling cada 60 segundos
+    setInterval(actualizarHabitacionesDisponibles, 60000);
+    
+    // Ejecutar inmediatamente al cargar la página
+    actualizarHabitacionesDisponibles();
+    
+    // También actualizar cuando cambian las fechas
+    if (searchCheckin) {
+        searchCheckin.addEventListener('change', function() {
+            setTimeout(actualizarHabitacionesDisponibles, 500);
+        });
+    }
+    
+    if (searchCheckout) {
+        searchCheckout.addEventListener('change', function() {
+            setTimeout(actualizarHabitacionesDisponibles, 500);
+        });
+    }
 });
 
 function openDetails(id) {

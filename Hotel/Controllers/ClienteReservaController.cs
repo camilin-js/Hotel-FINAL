@@ -36,16 +36,37 @@ namespace Hotel.Controllers
                 }
 
                 var reservasPorActualizar = db.Reserva
-                    .Where(r => r.id_usuario == idUsuario
-                        && r.fecha_fin_reserva < DateTime.Now
-                        && r.estado_reserva == "Confirmada")
+                    .Where(r => r.id_usuario == idUsuario)
                     .ToList();
 
                 foreach (var reserva in reservasPorActualizar)
                 {
-                    reserva.estado_reserva = "Finalizada";
+                    if (reserva.estado_reserva == "Pendiente" && reserva.fecha_ini_reserva <= DateTime.Now)
+                    {
+                        reserva.estado_reserva = "Confirmada";
+                    }
+                    else if (reserva.estado_reserva == "Confirmada" && reserva.fecha_fin_reserva < DateTime.Now)
+                    {
+                        reserva.estado_reserva = "Finalizada";
+                    }
                 }
                 if (reservasPorActualizar.Any())
+                {
+                    db.SaveChanges();
+                }
+
+                var reservasActivasAutomatico = db.Reserva
+                    .Where(r => r.id_usuario == idUsuario
+                        && r.estado_reserva == "Pendiente"
+                        && r.fecha_ini_reserva <= DateTime.Now)
+                    .ToList();
+
+                foreach (var reserva in reservasActivasAutomatico)
+                {
+                    reserva.estado_reserva = "Confirmada";
+                }
+
+                if (reservasPorActualizar.Any() || reservasActivasAutomatico.Any())
                 {
                     db.SaveChanges();
                 }
@@ -58,10 +79,10 @@ namespace Hotel.Controllers
                     .OrderByDescending(r => r.fecha_ini_reserva)
                     .ToList();
 
-                var reservasActivas = reservas.Where(r => r.estado_reserva != "Finalizada" && r.estado_reserva != "Completada").ToList();
+                var reservasActivas = reservas.Where(r => r.estado_reserva != "Finalizada" && r.estado_reserva != "Cancelada").ToList();
                 ViewBag.TotalReservas = reservasActivas.Count;
-                ViewBag.ReservasConfirmadas = reservasActivas.Count(r => r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente");
-                ViewBag.ReservasCompletadas = reservas.Count(r => r.estado_reserva == "Finalizada" || r.estado_reserva == "Completada");
+                ViewBag.ReservasActivas = reservasActivas.Count(r => r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente");
+                ViewBag.ReservasFinalizadas = reservas.Count(r => r.estado_reserva == "Finalizada");
                 ViewBag.ReservasCanceladas = reservas.Count(r => r.estado_reserva == "Cancelada");
 
                 var reservasRecientes = reservas
@@ -70,7 +91,7 @@ namespace Hotel.Controllers
                     .Take(5)
                     .Select(r => new {
                         titulo = r.estado_reserva == "Confirmada" ? "Reserva #" + r.id_reserva + " confirmada" :
-                                r.estado_reserva == "Pendiente" ? "Reserva #" + r.id_reserva + " pendiente de confirmación" :
+                                r.estado_reserva == "Pendiente" ? "Reserva #" + r.id_reserva + " pendiente" :
                                 "Reserva #" + r.id_reserva + " " + r.estado_reserva.ToLower(),
                         tipo = r.estado_reserva == "Confirmada" ? "confirmada" :
                                r.estado_reserva == "Pendiente" ? "pendiente" : "info",
@@ -152,102 +173,125 @@ namespace Hotel.Controllers
 
                 using (var db = new HOTEL0Entities())
                 {
-                    var habitacion = db.Habitacion.Find(request.id_habitacion);
-                    if (habitacion == null)
+                    try
                     {
-                        return Json(new { success = false, message = "Habitación no encontrada" });
-                    }
-
-                    decimal precioNoche = habitacion.precio_habitacion;
-                    decimal subtotal = precioNoche * noches;
-
-                    var nuevaReserva = new Reserva
-                    {
-                        id_habitacion = request.id_habitacion,
-                        id_usuario = idUsuario,
-                        estado_reserva = "Confirmada",
-                        fecha_ini_reserva = fechaEntrada,
-                        fecha_fin_reserva = fechaSalida
-                    };
-
-                    db.Reserva.Add(nuevaReserva);
-                    db.SaveChanges();
-
-                    var fechaCreacion = DateTime.Now;
-                    TempData["Reserva_" + nuevaReserva.id_reserva + "_FechaCreacion"] = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
-                    TempData.Keep();
-
-                    Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Value = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
-                    Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Expires = fechaCreacion.AddHours(2);
-
-                    decimal totalServicios = 0;
-                    if (request.servicios != null && request.servicios.Any())
-                    {
-                        foreach (var svc in request.servicios)
+                        var habitacion = db.Habitacion.Find(request.id_habitacion);
+                        if (habitacion == null)
                         {
-                            var servicio = db.Servicio
-                                .FirstOrDefault(s => s.nombre_servicio == svc.nombre);
-                            
-                            if (servicio != null)
+                            return Json(new { success = false, message = "Habitación no encontrada" });
+                        }
+
+                        var reservasConflicto = db.Reserva
+                            .Where(r => r.id_habitacion == request.id_habitacion
+                                     && (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                                     && r.fecha_ini_reserva <= fechaSalida
+                                     && r.fecha_fin_reserva >= fechaEntrada)
+                            .Any();
+
+                        if (reservasConflicto)
+                        {
+                            return Json(new { success = false, message = "La habitación no está disponible para las fechas seleccionadas" });
+                        }
+
+                        decimal precioNoche = habitacion.precio_habitacion;
+                        decimal subtotal = precioNoche * noches;
+
+                        string estadoInicial = fechaEntrada <= DateTime.Today ? "Confirmada" : "Pendiente";
+
+                        var nuevaReserva = new Reserva
+                        {
+                            id_habitacion = request.id_habitacion,
+                            id_usuario = idUsuario,
+                            estado_reserva = estadoInicial,
+                            fecha_ini_reserva = fechaEntrada,
+                            fecha_fin_reserva = fechaSalida
+                        };
+
+                        db.Reserva.Add(nuevaReserva);
+                        db.SaveChanges(); // Guardar para obtener id_reserva generado
+
+                        decimal totalServicios = 0;
+                        if (request.servicios != null && request.servicios.Any())
+                        {
+                            foreach (var svc in request.servicios)
                             {
-                                var reservaServicio = new Reserva_Servicio
+                                var servicio = db.Servicio
+                                    .FirstOrDefault(s => s.nombre_servicio == svc.nombre);
+                                
+                                if (servicio != null)
                                 {
-                                    id_reserva = nuevaReserva.id_reserva,
-                                    id_servicio = servicio.id_servicio,
-                                    cantidad = 1,
-                                    precio_unitario = svc.precio
-                                };
-                                db.Reserva_Servicio.Add(reservaServicio);
-                                totalServicios += svc.precio;
+                                    var reservaServicio = new Reserva_Servicio
+                                    {
+                                        id_reserva = nuevaReserva.id_reserva,
+                                        id_servicio = servicio.id_servicio,
+                                        cantidad = 1,
+                                        precio_unitario = svc.precio
+                                    };
+                                    db.Reserva_Servicio.Add(reservaServicio);
+                                    totalServicios += svc.precio;
+                                }
                             }
                         }
+
+                        decimal subtotalConServicios = subtotal + totalServicios;
+                        decimal iva = Math.Round(subtotalConServicios * 0.19m, 2);
+                        decimal descuento = 0;
+                        decimal total = subtotalConServicios + iva;
+
+                        string descripcionFactura = $"Reserva {habitacion.tipo_habitacion} - {noches} noche{(noches > 1 ? "s" : "")}";
+                        if (request.servicios != null && request.servicios.Any())
+                        {
+                            var nombresServicios = string.Join(", ", request.servicios.Select(s => s.nombre));
+                            descripcionFactura += $"\nServicios: {nombresServicios}";
+                        }
+                        
+                        var factura = new Factura
+                        {
+                            id_reserva = nuevaReserva.id_reserva,
+                            fecha_impreso = DateTime.Now,
+                            estado_pago = "Pagado",
+                            descripcion_factura = descripcionFactura,
+                            total_factura = total
+                        };
+
+                        db.Factura.Add(factura);
                         db.SaveChanges();
+
+                        var fechaCreacion = DateTime.Now;
+                        TempData["Reserva_" + nuevaReserva.id_reserva + "_FechaCreacion"] = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
+                        TempData.Keep();
+
+                        Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Value = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
+                        Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Expires = fechaCreacion.AddHours(2);
+
+                        TempData["ReservaConfirmada"] = nuevaReserva;
+                        TempData["Factura"] = factura;
+                        TempData["DatosPago"] = new {
+                            nombre_huesped = request.nombre_huesped ?? "",
+                            email_huesped = request.email_huesped ?? "",
+                            telefono_huesped = request.telefono_huesped ?? "",
+                            documento_huesped = request.documento_huesped ?? "",
+                            metodo_pago = request.metodo_pago ?? "tarjeta",
+                            noches = noches,
+                            precio_noche = precioNoche,
+                            subtotal = subtotal,
+                            iva = iva,
+                            descuento = descuento,
+                            total = total
+                        };
+                        TempData.Keep("ReservaConfirmada");
+                        TempData.Keep("Factura");
+                        TempData.Keep("DatosPago");
+
+                        return Json(new { success = true, redirectUrl = Url.Action("Factura", "ClienteReserva", new { id = nuevaReserva.id_reserva }) });
                     }
-
-                    decimal subtotalConServicios = subtotal + totalServicios;
-                    decimal iva = Math.Round(subtotalConServicios * 0.19m, 2);
-                    decimal descuento = 0;
-                    decimal total = subtotalConServicios + iva;
-
-                    string descripcionFactura = $"Reserva {habitacion.tipo_habitacion} - {noches} noche{(noches > 1 ? "s" : "")}";
-                    if (request.servicios != null && request.servicios.Any())
+                    catch (Exception ex)
                     {
-                        var nombresServicios = string.Join(", ", request.servicios.Select(s => s.nombre));
-                        descripcionFactura += $"\nServicios: {nombresServicios}";
+                        var innerMsg = ex.InnerException != null 
+                            ? (ex.InnerException.InnerException != null ? ex.InnerException.InnerException.Message : ex.InnerException.Message) 
+                            : ex.Message;
+                        return Json(new { success = false, message = "Error al procesar el pago: " + innerMsg });
                     }
-                    
-                    var factura = new Factura
-                    {
-                        id_reserva = nuevaReserva.id_reserva,
-                        fecha_impreso = DateTime.Now,
-                        estado_pago = "Pagado",
-                        descripcion_factura = descripcionFactura,
-                        total_factura = total
-                    };
-
-                    db.Factura.Add(factura);
-                    db.SaveChanges();
-
-                    TempData["ReservaConfirmada"] = nuevaReserva;
-                    TempData["Factura"] = factura;
-                    TempData["DatosPago"] = new {
-                        nombre_huesped = request.nombre_huesped ?? "",
-                        email_huesped = request.email_huesped ?? "",
-                        telefono_huesped = request.telefono_huesped ?? "",
-                        documento_huesped = request.documento_huesped ?? "",
-                        metodo_pago = request.metodo_pago ?? "tarjeta",
-                        noches = noches,
-                        precio_noche = precioNoche,
-                        subtotal = subtotal,
-                        iva = iva,
-                        descuento = descuento,
-                        total = total
-                    };
-                    TempData.Keep("ReservaConfirmada");
-                    TempData.Keep("Factura");
-                    TempData.Keep("DatosPago");
-
-                    return Json(new { success = true, redirectUrl = Url.Action("Factura", "ClienteReserva", new { id = nuevaReserva.id_reserva }) });
                 }
             }
             catch (Exception ex)
@@ -332,16 +376,64 @@ namespace Hotel.Controllers
                 var reserva = db.Reserva
                     .Include(r => r.Habitacion)
                     .Include(r => r.Factura)
+                    .Include(r => r.Usuario)
                     .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
 
-                if (reserva == null || reserva.Factura == null)
+                var factura = reserva.Factura.FirstOrDefault();
+                if (reserva == null || factura == null)
                 {
                     return HttpNotFound("Factura no encontrada");
                 }
 
                 ViewBag.Reserva = reserva;
-                ViewBag.Factura = reserva.Factura;
+                ViewBag.Factura = factura;
                 ViewBag.Habitacion = reserva.Habitacion;
+
+                // Calcular noches
+                int noches = (reserva.fecha_fin_reserva - reserva.fecha_ini_reserva).Days;
+                decimal precioNoche = reserva.Habitacion != null ? reserva.Habitacion.precio_habitacion : 0;
+                decimal subtotal = precioNoche * noches;
+                decimal iva = Math.Round(subtotal * 0.19m, 2);
+                decimal total = factura.total_factura;
+
+                // Usar el usuario cargado con Include (reserva.Usuario) para datos del huésped
+                var usuario = reserva.Usuario;
+
+                string nombreHabitacion = reserva.Habitacion != null ? reserva.Habitacion.tipo_habitacion : "Habitación";
+
+                // Construir datos del huésped de forma segura
+                string nombreCompleto = "";
+                string email = "";
+                string telefono = "";
+                string documento = "";
+
+                if (usuario != null)
+                {
+                    nombreCompleto = ((usuario.nombre_usuario ?? "") + " " + (usuario.apellido_usuario ?? "")).Trim();
+                    email = usuario.correo_usuario ?? "";
+                    telefono = usuario.telefono_usuario ?? "";
+                    documento = ((usuario.tipo_id_usuario ?? "") + " " + (usuario.numero_id_usuario ?? "")).Trim();
+                }
+
+                ViewBag.DatosPago = new {
+                    nombre_huesped = nombreCompleto,
+                    email_huesped = email,
+                    telefono_huesped = telefono,
+                    documento_huesped = documento,
+                    metodo_pago = "tarjeta",
+                    noches = noches,
+                    precio_noche = precioNoche,
+                    subtotal = subtotal,
+                    iva = iva,
+                    total = total,
+                    nombre_habitacion = nombreHabitacion
+                };
+
+                ViewBag.DatosReserva = new {
+                    id_reserva = reserva.id_reserva,
+                    fecha_ini_reserva = reserva.fecha_ini_reserva,
+                    fecha_fin_reserva = reserva.fecha_fin_reserva
+                };
             }
 
             return View("~/Views/cliente/factura.cshtml");

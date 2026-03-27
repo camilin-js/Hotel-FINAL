@@ -52,39 +52,6 @@
                 </a>
             </div>
 
-            <!-- Notificaciones -->
-            <div class="nav-icon-wrapper" id="btn-notificaciones">
-                <button class="icon-btn notification" aria-label="Notificaciones">
-                    <i data-lucide="bell"></i>
-                    <span class="dot"></span>
-                </button>
-                <div class="dropdown notif-dropdown" id="notif-dropdown">
-                    <p class="dropdown-title">Notificaciones</p>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Nueva oferta en Suite Presidencial!</p>
-                            <span>Hace 5 min</span>
-                        </div>
-                    </div>
-                    <div class="notif-item unread">
-                        <i data-lucide="tag"></i>
-                        <div>
-                            <p>Tu reserva fue confirmada</p>
-                            <span>Hace 1 hora</span>
-                        </div>
-                    </div>
-                    <div class="notif-item">
-                        <i data-lucide="star"></i>
-                        <div>
-                            <p>Califícanos tu experiencia</p>
-                            <span>Ayer</span>
-                        </div>
-                    </div>
-                    <a href="#" class="dropdown-footer">Ver todas</a>
-                </div>
-            </div>
-
           
 
             <!-- Perfil -->
@@ -417,6 +384,10 @@
     <script src="~/Scripts/clientejs/cliente.js"></script>
     <script src="~/Scripts/clientejs/pago.js"></script>
     <script>
+        // Datos del servidor para la factura
+        var datosPagoServidor = @Html.Raw(ViewBag.DatosPago != null ? Json.Encode(ViewBag.DatosPago) : "null");
+        var datosReservaServidor = @Html.Raw(ViewBag.DatosReserva != null ? Json.Encode(ViewBag.DatosReserva) : "null");
+        
         document.addEventListener('DOMContentLoaded', function() {
             const urlParams = new URLSearchParams(window.location.search);
             const reservaId = urlParams.get('id');
@@ -441,6 +412,11 @@
             }
             
             verificarTiempoCancelacion();
+            
+            // Cargar datos de la factura desde el servidor
+            if (typeof initFactura === 'function') {
+                initFactura();
+            }
             
             const btnCancelar = document.getElementById('btn-cancelar-factura');
             if (btnCancelar) {

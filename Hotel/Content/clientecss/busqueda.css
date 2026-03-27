@@ -162,6 +162,93 @@ body {
     height: 18px;
 }
 
+/* Search Bar with Dates */
+.search-bar-with-dates {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-dates-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.search-date-input {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-date-input i {
+    color: var(--gray-400);
+    width: 18px;
+    height: 18px;
+    margin-left: 0.5rem;
+}
+
+.date-input {
+    padding: 0.625rem 0.75rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    background: transparent;
+    color: var(--gray-700);
+    cursor: pointer;
+}
+
+.date-input:focus {
+    outline: none;
+    background: var(--gray-100);
+}
+
+.date-separator {
+    color: var(--gray-400);
+    font-weight: 500;
+}
+
+/* Filter Dates */
+.dates-filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-dates-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.filter-date-item {
+    flex: 1;
+}
+
+.filter-date-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 0.25rem;
+}
+
+.filter-date-input {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    background: white;
+    color: var(--gray-700);
+}
+
+.filter-date-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
+}
+
 .filter-toggle-btn {
     padding: 0.875rem 1.5rem;
     background: white;

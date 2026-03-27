@@ -62,7 +62,7 @@ function updateStatsCards(stats) {
 
     const elements = {
         'stat-total': stats.TotalReservas,
-        'stat-confirmadas': stats.Confirmadas,
+        'stat-activas': stats.Activas,
         'stat-pendientes': stats.Pendientes,
         'stat-facturado': formatCOP(stats.TotalFacturado)
     };

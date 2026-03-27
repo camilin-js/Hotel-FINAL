@@ -1,4 +1,4 @@
-/**
+/*
  * pago.js  –  Lógica del flujo de Pago y Factura
  * Hotelapp | 2026
  *
@@ -69,7 +69,7 @@ function fmt(num) {
 }
 
 /** Muestra una notificación tipo toast */
-function showToast(mensaje, tipo = 'info') {
+function showToastPagoPago(mensaje, tipo = 'info') {
     const iconos = { info: 'info', success: 'check-circle', error: 'alert-triangle' };
     const toast = document.createElement('div');
     toast.className = `toast-pago toast-${tipo}`;
@@ -318,12 +318,12 @@ function initFormularioPago(reserva) {
         const documento = document.getElementById('pago-documento')?.value.trim();
 
         if (!nombre) {
-            showToast('Por favor ingresa tu nombre completo.', 'error');
+            showToastPago('Por favor ingresa tu nombre completo.', 'error');
             document.getElementById('pago-nombre')?.focus();
             return;
         }
         if (!email || !email.includes('@')) {
-            showToast('Por favor ingresa un correo electrónico válido.', 'error');
+            showToastPago('Por favor ingresa un correo electrónico válido.', 'error');
             document.getElementById('pago-email')?.focus();
             return;
         }
@@ -337,20 +337,20 @@ function initFormularioPago(reserva) {
             const cvv = document.getElementById('card-cvv')?.value;
 
             if (!cardNum || cardNum.length < 16) {
-                showToast('Ingresa un número de tarjeta válido (16 dígitos).', 'error');
+                showToastPago('Ingresa un número de tarjeta válido (16 dígitos).', 'error');
                 return;
             }
             if (!cardName) {
-                showToast('Ingresa el nombre del titular de la tarjeta.', 'error');
+                showToastPago('Ingresa el nombre del titular de la tarjeta.', 'error');
                 return;
             }
             if (!expiry || expiry.length < 5) {
-                showToast('Ingresa la fecha de vencimiento (MM/AA).', 'error');
+                showToastPago('Ingresa la fecha de vencimiento (MM/AA).', 'error');
                 return;
             }
             const resultadoCVV = Validador.validarCVV(cvv);
             if (!resultadoCVV.valido) {
-                showToast(resultadoCVV.mensaje, 'error');
+                showToastPago(resultadoCVV.mensaje, 'error');
                 return;
             }
         }
@@ -476,7 +476,7 @@ function procesarPagoReal() {
     }
 
     if (observaciones.length > 100) {
-        showToast('Las solicitudes especiales no pueden exceder 100 caracteres.', 'error');
+        showToastPago('Las solicitudes especiales no pueden exceder 100 caracteres.', 'error');
         return;
     }
 
@@ -559,11 +559,41 @@ function procesarPagoReal() {
    ══════════════════════════════════════════════════ */
 
 function initFactura() {
+    // Primero intentar usar datos del servidor (más confiable)
+    if (typeof datosPagoServidor !== 'undefined' && datosPagoServidor) {
+        const reserva = {
+            habitacionNombre: datosPagoServidor.nombre_habitacion || 'Habitación',
+            noches: datosPagoServidor.noches || 1,
+            precioPorNoche: datosPagoServidor.precio_noche || 0,
+            baseTotal: datosPagoServidor.subtotal || 0,
+            subtotal: datosPagoServidor.subtotal || 0,
+            iva: datosPagoServidor.iva || 0,
+            total: datosPagoServidor.total || 0,
+            checkin: datosReservaServidor ? datosReservaServidor.fecha_ini_reserva : null,
+            checkout: datosReservaServidor ? datosReservaServidor.fecha_fin_reserva : null,
+            serviciosExtra: []
+        };
+        
+        const pago = {
+            huesped: {
+                nombre: datosPagoServidor.nombre_huesped || '—',
+                email: datosPagoServidor.email_huesped || '—',
+                telefono: datosPagoServidor.telefono_huesped || '—',
+                documento: datosPagoServidor.documento_huesped || '—'
+            },
+            metodo: datosPagoServidor.metodo_pago || 'tarjeta',
+            metodoBonito: formatMetodo(datosPagoServidor.metodo_pago || 'tarjeta')
+        };
+        
+        poblarFactura(reserva, pago);
+        return;
+    }
+    
+    // Fallback a sessionStorage
     const reserva = getCalc();
     const pago = getPago();
 
     if (!reserva || !pago) {
-        // Si no hay datos (acceso directo), mostrar demo
         cargarDemoFactura();
         return;
     }
@@ -656,7 +686,7 @@ function poblarFactura(r, p) {
     const btnDescargar = document.getElementById('btn-descargar');
     if (btnDescargar) {
         btnDescargar.addEventListener('click', function () {
-            showToast('Generando PDF... (función disponible en producción)', 'info');
+            showToastPago('Generando PDF... (función disponible en producción)', 'info');
         });
     }
 

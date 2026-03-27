@@ -425,6 +425,7 @@ Aris:";
                 .Include(r => r.Habitacion).ToList();
 
             var reservasActivas = db.Reserva
+<<<<<<< ours
                 .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Activa")
                 .Include(r => r.Habitacion).ToList();
 
