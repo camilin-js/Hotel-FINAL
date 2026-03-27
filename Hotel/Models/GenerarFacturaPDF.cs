@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
+using System.Data.Entity;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
 using Hotel;
@@ -25,6 +26,9 @@ namespace Hotel
         private static readonly Font FontTablaTotal = FontFactory.GetFont("Helvetica", 12, Font.BOLD, ColorTextoContenido);
         private static readonly Font FontTablaTotalMayor = FontFactory.GetFont("Helvetica", 16, Font.BOLD, ColorTextoContenido);
 
+        private const int BOTTOM_BORDER = 2;
+        private const int TOP_BORDER = 1;
+
         public byte[] GenerarPDF(int reservaId)
         {
             using (var db = new HOTEL0Entities())
@@ -46,19 +50,19 @@ namespace Hotel
                 int noches = (reserva.fecha_fin_reserva - reserva.fecha_ini_reserva).Days;
                 decimal precioNoche = habitacion != null ? habitacion.precio_habitacion : 0;
                 decimal subtotal = precioNoche * noches;
-                decimal serviciosTotal = reserva.Reserva_Servicio != null 
-                    ? reserva.Reserva_Servicio.Sum(rs => rs.precio_unitario * rs.cantidad) 
+                decimal serviciosTotal = reserva.Reserva_Servicio != null
+                    ? reserva.Reserva_Servicio.Sum(rs => rs.precio_unitario * rs.cantidad)
                     : 0;
                 decimal subtotalConServicios = subtotal + serviciosTotal;
                 decimal iva = Math.Round(subtotalConServicios * 0.19m, 2);
                 decimal total = subtotalConServicios + iva;
 
-                string clienteNombre = usuario != null 
-                    ? $"{usuario.nombre_usuario} {usuario.apellido_usuario}".Trim() 
+                string clienteNombre = usuario != null
+                    ? $"{usuario.nombre_usuario} {usuario.apellido_usuario}".Trim()
                     : "Cliente";
                 string clienteCorreo = usuario?.correo_usuario ?? "";
-                string clienteDocumento = usuario != null 
-                    ? $"{usuario.tipo_id_usuario} {usuario.numero_id_usuario}".Trim() 
+                string clienteDocumento = usuario != null
+                    ? $"{usuario.tipo_id_usuario} {usuario.numero_id_usuario}".Trim()
                     : "";
                 string clienteTelefono = usuario?.telefono_usuario ?? "";
 
@@ -109,22 +113,22 @@ namespace Hotel
                     metaTable.SpacingBefore = 10f;
                     metaTable.SpacingAfter = 15f;
 
-                    PdfPCell metaCellLeft = new PdfPCell() { Border = Rectangle.BOTTOM, BorderColor = BorderColor, Padding = 8 };
+                    PdfPCell metaCellLeft = new PdfPCell() { Border = BOTTOM_BORDER, BorderColor = BorderColor, Padding = 8 };
                     metaCellLeft.AddElement(new Paragraph("Estado", FontTablaHeader));
                     metaCellLeft.AddElement(new Paragraph(estadoPago, FontDetalleNegro));
                     metaTable.AddCell(metaCellLeft);
 
-                    PdfPCell metaCellRight = new PdfPCell() { Border = Rectangle.BOTTOM, BorderColor = BorderColor, Padding = 8 };
+                    PdfPCell metaCellRight = new PdfPCell() { Border = BOTTOM_BORDER, BorderColor = BorderColor, Padding = 8 };
                     metaCellRight.AddElement(new Paragraph("Código de Reserva", FontTablaHeader));
                     metaCellRight.AddElement(new Paragraph(codigoReserva, FontDetalleNegro));
                     metaTable.AddCell(metaCellRight);
 
-                    PdfPCell metaCellLeft2 = new PdfPCell() { Border = Rectangle.BOTTOM, BorderColor = BorderColor, Padding = 8 };
+                    PdfPCell metaCellLeft2 = new PdfPCell() { Border = BOTTOM_BORDER, BorderColor = BorderColor, Padding = 8 };
                     metaCellLeft2.AddElement(new Paragraph("Método de Pago", FontTablaHeader));
                     metaCellLeft2.AddElement(new Paragraph(metodoPago, FontDetalleNegro));
                     metaTable.AddCell(metaCellLeft2);
 
-                    PdfPCell metaCellRight2 = new PdfPCell() { Border = Rectangle.BOTTOM, BorderColor = BorderColor, Padding = 8 };
+                    PdfPCell metaCellRight2 = new PdfPCell() { Border = BOTTOM_BORDER, BorderColor = BorderColor, Padding = 8 };
                     metaCellRight2.AddElement(new Paragraph("Fecha de Entrada", FontTablaHeader));
                     metaCellRight2.AddElement(new Paragraph(reserva.fecha_ini_reserva.ToString("dd/MM/yyyy"), FontDetalleNegro));
                     metaTable.AddCell(metaCellRight2);
@@ -154,7 +158,7 @@ namespace Hotel
                     {
                         return new PdfPCell(new Phrase(text, FontTablaHeader))
                         {
-                            Border = Rectangle.BOTTOM,
+                            Border = BOTTOM_BORDER,
                             BorderColor = BorderColor,
                             Padding = 8,
                             HorizontalAlignment = align,
@@ -169,29 +173,29 @@ namespace Hotel
 
                     Font fontRow = FontFactory.GetFont("Helvetica", 10, Font.NORMAL, ColorTextoContenido);
 
-                    PdfPCell c1 = new PdfPCell(new Phrase($"{habitacionNombre}\nCheck-in: {reserva.fecha_ini_reserva:dd/MM/yyyy} | Check-out: {reserva.fecha_fin_reserva:dd/MM/yyyy}", fontRow)) 
-                    { 
-                        Border = Rectangle.NO_BORDER, 
-                        Padding = 5, 
-                        PaddingLeft = 0 
+                    PdfPCell c1 = new PdfPCell(new Phrase($"{habitacionNombre}\nCheck-in: {reserva.fecha_ini_reserva:dd/MM/yyyy} | Check-out: {reserva.fecha_fin_reserva:dd/MM/yyyy}", fontRow))
+                    {
+                        Border = Rectangle.NO_BORDER,
+                        Padding = 5,
+                        PaddingLeft = 0
                     };
-                    PdfPCell c2 = new PdfPCell(new Phrase($"{noches} noche{(noches > 1 ? "s" : "")}", fontRow)) 
-                    { 
-                        Border = Rectangle.NO_BORDER, 
-                        HorizontalAlignment = Element.ALIGN_CENTER, 
-                        Padding = 5 
+                    PdfPCell c2 = new PdfPCell(new Phrase($"{noches} noche{(noches > 1 ? "s" : "")}", fontRow))
+                    {
+                        Border = Rectangle.NO_BORDER,
+                        HorizontalAlignment = Element.ALIGN_CENTER,
+                        Padding = 5
                     };
-                    PdfPCell c3 = new PdfPCell(new Phrase($"${precioNoche:N0}/noche", fontRow)) 
-                    { 
-                        Border = Rectangle.NO_BORDER, 
-                        HorizontalAlignment = Element.ALIGN_RIGHT, 
-                        Padding = 5 
+                    PdfPCell c3 = new PdfPCell(new Phrase($"${precioNoche:N0}/noche", fontRow))
+                    {
+                        Border = Rectangle.NO_BORDER,
+                        HorizontalAlignment = Element.ALIGN_RIGHT,
+                        Padding = 5
                     };
-                    PdfPCell c4 = new PdfPCell(new Phrase($"${subtotal:N0}", fontRow)) 
-                    { 
-                        Border = Rectangle.NO_BORDER, 
-                        HorizontalAlignment = Element.ALIGN_RIGHT, 
-                        Padding = 5 
+                    PdfPCell c4 = new PdfPCell(new Phrase($"${subtotal:N0}", fontRow))
+                    {
+                        Border = Rectangle.NO_BORDER,
+                        HorizontalAlignment = Element.ALIGN_RIGHT,
+                        Padding = 5
                     };
 
                     tabla.AddCell(c1);
@@ -259,7 +263,7 @@ namespace Hotel
 
                     AddTotalRow(tablaTotales, "Subtotal:", $"${subtotalConServicios:N0}", FontDetalleNegro);
                     AddTotalRow(tablaTotales, "IVA (19%):", $"${iva:N0}", FontDetalleNegro);
-                    AddTotalRow(tablaTotales, "Total:", $"${total:N0}", FontTablaTotalMayor, Rectangle.TOP);
+                    AddTotalRow(tablaTotales, "Total:", $"${total:N0}", FontTablaTotalMayor, TOP_BORDER);
 
                     PdfPCell totalesCell = new PdfPCell(tablaTotales) { Border = Rectangle.NO_BORDER, Padding = 0 };
                     totalesWrapper.AddCell(totalesCell);

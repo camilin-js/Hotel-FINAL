@@ -160,6 +160,7 @@
     <Compile Include="Controllers\ServiciosController.cs" />
     <Compile Include="Controllers\UsuariosController.cs" />
     <Compile Include="Controllers\ReportesController.cs" />
+    <Compile Include="Models\GenerarFacturaPDF.cs" />
     <Compile Include="Models\Reportes\ReportesViewModels.cs" />
     <Compile Include="Conversaciones.cs">
       <DependentUpon>Model1.tt</DependentUpon>
