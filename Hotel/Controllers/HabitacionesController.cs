@@ -25,7 +25,7 @@ namespace Hotel.Controllers
                 if (filtroFechasActivo)
                 {
                     var ocupadas = db.Reserva
-                        .Where(r => (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                        .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
                                  && r.fecha_ini_reserva <= fechaFin
                                  && r.fecha_fin_reserva >= fechaInicio)
                         .Select(r => r.id_habitacion)
@@ -37,7 +37,7 @@ namespace Hotel.Controllers
                 {
                     var fechaReferencia = DateTime.Today;
                     var ocupadasHoy = db.Reserva
-                        .Where(r => (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                        .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
                                  && r.fecha_ini_reserva <= fechaReferencia
                                  && r.fecha_fin_reserva >= fechaReferencia)
                         .Select(r => r.id_habitacion)
@@ -101,7 +101,7 @@ namespace Hotel.Controllers
                     if (filtroFechasActivo)
                     {
                         var ocupadas = db.Reserva
-                            .Where(r => (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                            .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
                                      && r.fecha_ini_reserva <= fechaFin
                                      && r.fecha_fin_reserva >= fechaInicio)
                             .Select(r => r.id_habitacion)
@@ -113,7 +113,7 @@ namespace Hotel.Controllers
                     {
                         var fechaReferencia = DateTime.Today;
                         var ocupadasHoy = db.Reserva
-                            .Where(r => (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                            .Where(r => (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
                                      && r.fecha_ini_reserva <= fechaReferencia
                                      && r.fecha_fin_reserva >= fechaReferencia)
                             .Select(r => r.id_habitacion)
@@ -184,9 +184,9 @@ namespace Hotel.Controllers
                 {
                     var hoy = DateTime.Today;
                     var reservasActivas = db.Reserva
-                        .Where(r => r.id_habitacion == id
-                                 && (r.estado_reserva == "Confirmada" 
-                                  || r.estado_reserva == "Pendiente")
+                         .Where(r => r.id_habitacion == id
+                                  && (r.estado_reserva == "Activa" 
+                                   || r.estado_reserva == "Pendiente")
                                  && r.fecha_ini_reserva <= hoy
                                  && r.fecha_fin_reserva >= hoy)
                         .Any();
@@ -327,7 +327,7 @@ namespace Hotel.Controllers
 
                     var reservasConflicto = db.Reserva
                         .Where(r => r.id_habitacion == request.id_habitacion
-                                 && (r.estado_reserva == "Confirmada" 
+                                 && (r.estado_reserva == "Activa" 
                                   || r.estado_reserva == "Pendiente")
                                  && r.fecha_ini_reserva <= request.fecha_salida
                                  && r.fecha_fin_reserva >= request.fecha_entrada)

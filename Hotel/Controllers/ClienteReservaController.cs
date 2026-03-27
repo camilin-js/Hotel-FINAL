@@ -43,9 +43,9 @@ namespace Hotel.Controllers
                 {
                     if (reserva.estado_reserva == "Pendiente" && reserva.fecha_ini_reserva <= DateTime.Now)
                     {
-                        reserva.estado_reserva = "Confirmada";
+                        reserva.estado_reserva = "Activa";
                     }
-                    else if (reserva.estado_reserva == "Confirmada" && reserva.fecha_fin_reserva < DateTime.Now)
+                    else if (reserva.estado_reserva == "Activa" && reserva.fecha_fin_reserva < DateTime.Now)
                     {
                         reserva.estado_reserva = "Finalizada";
                     }
@@ -63,7 +63,7 @@ namespace Hotel.Controllers
 
                 foreach (var reserva in reservasActivasAutomatico)
                 {
-                    reserva.estado_reserva = "Confirmada";
+                    reserva.estado_reserva = "Activa";
                 }
 
                 if (reservasPorActualizar.Any() || reservasActivasAutomatico.Any())
@@ -81,7 +81,7 @@ namespace Hotel.Controllers
 
                 var reservasActivas = reservas.Where(r => r.estado_reserva != "Finalizada" && r.estado_reserva != "Cancelada").ToList();
                 ViewBag.TotalReservas = reservasActivas.Count;
-                ViewBag.ReservasActivas = reservasActivas.Count(r => r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente");
+                ViewBag.ReservasActivas = reservasActivas.Count(r => r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente");
                 ViewBag.ReservasFinalizadas = reservas.Count(r => r.estado_reserva == "Finalizada");
                 ViewBag.ReservasCanceladas = reservas.Count(r => r.estado_reserva == "Cancelada");
 
@@ -90,10 +90,10 @@ namespace Hotel.Controllers
                     .OrderByDescending(r => r.fecha_ini_reserva)
                     .Take(5)
                     .Select(r => new {
-                        titulo = r.estado_reserva == "Confirmada" ? "Reserva #" + r.id_reserva + " confirmada" :
+                        titulo = r.estado_reserva == "Activa" ? "Reserva #" + r.id_reserva + " activa" :
                                 r.estado_reserva == "Pendiente" ? "Reserva #" + r.id_reserva + " pendiente" :
                                 "Reserva #" + r.id_reserva + " " + r.estado_reserva.ToLower(),
-                        tipo = r.estado_reserva == "Confirmada" ? "confirmada" :
+                        tipo = r.estado_reserva == "Activa" ? "confirmada" :
                                r.estado_reserva == "Pendiente" ? "pendiente" : "info",
                         fecha = r.fecha_ini_reserva
                     })
@@ -183,7 +183,7 @@ namespace Hotel.Controllers
 
                         var reservasConflicto = db.Reserva
                             .Where(r => r.id_habitacion == request.id_habitacion
-                                     && (r.estado_reserva == "Confirmada" || r.estado_reserva == "Pendiente")
+                                     && (r.estado_reserva == "Activa" || r.estado_reserva == "Pendiente")
                                      && r.fecha_ini_reserva <= fechaSalida
                                      && r.fecha_fin_reserva >= fechaEntrada)
                             .Any();
@@ -196,7 +196,7 @@ namespace Hotel.Controllers
                         decimal precioNoche = habitacion.precio_habitacion;
                         decimal subtotal = precioNoche * noches;
 
-                        string estadoInicial = fechaEntrada <= DateTime.Today ? "Confirmada" : "Pendiente";
+                        string estadoInicial = fechaEntrada <= DateTime.Today ? "Activa" : "Pendiente";
 
                         var nuevaReserva = new Reserva
                         {

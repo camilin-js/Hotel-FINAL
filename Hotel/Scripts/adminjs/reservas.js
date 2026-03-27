@@ -201,7 +201,7 @@ let _estadoReservaId = null;
 let _cancelarReservaId = null;
 
 const ESTADOS_CONFIG = {
-    confirmada: { bg: '#DCFCE7', border: '#86EFAC', color: '#15803D', dot: '#22C55E' },
+    activa: { bg: '#DCFCE7', border: '#86EFAC', color: '#15803D', dot: '#22C55E' },
     pendiente: { bg: '#FEF3C7', border: '#FCD34D', color: '#B45309', dot: '#F59E0B' },
     cancelada: { bg: '#FEE2E2', border: '#FCA5A5', color: '#B91C1C', dot: '#EF4444' },
     finalizada: { bg: '#E0E7FF', border: '#A5B4FC', color: '#4F46E5', dot: '#6366F1' }

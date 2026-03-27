@@ -813,7 +813,7 @@
                     
                     switch (reserva.estado_reserva)
                     {
-                            case "Activo":
+                            case "Activa":
                                 badgeClass = "badge-confirmada";
                                 break;
                             case "Pendiente":
@@ -830,7 +830,7 @@
                                 break;
                         }
 
-                        bool puedeCancelar = reserva.estado_reserva == "Activo" || reserva.estado_reserva == "Pendiente";
+                        bool puedeCancelar = reserva.estado_reserva == "Activa" || reserva.estado_reserva == "Pendiente";
 
                         string tipoHab = habitacion?.tipo_habitacion ?? "standard";
 

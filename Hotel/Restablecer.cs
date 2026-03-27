@@ -24,6 +24,16 @@ namespace Hotel
                 if (usr == null)
                     return new ResultadoSolicitud { Exito = false, Mensaje = "Correo no encontrado." };
 
+                // INVALIDAR TOKENS ANTERIORES DEL MISMO USUARIO
+                var tokensAnteriores = db.Recuperacion
+                    .Where(r => r.id_usuario == usr.id_usuario && !r.usado)
+                    .ToList();
+                
+                foreach (var t in tokensAnteriores)
+                {
+                    t.usado = true; // Invalidar tokens anteriores
+                }
+
                 string tokenLimpio = GenerarTokenSimple();
                 string hashToken = GenerarSha256(tokenLimpio);
 

@@ -1,9 +1,9 @@
 /**
  * cambio_contrasena.js - HotelApp
- * Maneja la lógica de actualización de seguridad con diseño HUD y 3D.
+ * Maneja la lï¿½gica de actualizaciï¿½n de seguridad con diseï¿½o HUD y 3D.
  */
 
-// 1. Configuración de Alerta Global (SweetAlert2)
+// 1. Configuraciï¿½n de Alerta Global (SweetAlert2)
 const HotelAlert = Swal.mixin({
     customClass: {
         popup: 'hotelapp-popup-3d',
@@ -15,7 +15,7 @@ const HotelAlert = Swal.mixin({
 });
 
 /**
- * Inicializa el comportamiento del ojo (HUD Eye) para mostrar/ocultar contraseña
+ * Inicializa el comportamiento del ojo (HUD Eye) para mostrar/ocultar contraseï¿½a
  */
 function initEyeHUD(btnId, inputId) {
     const btn = document.getElementById(btnId);
@@ -33,12 +33,12 @@ function initEyeHUD(btnId, inputId) {
     btn.addEventListener('touchend', (e) => { e.preventDefault(); hidePass(); });
 }
 
-// Inicialización de campos
+// Inicializaciï¿½n de campos
 initEyeHUD('eye-new', 'new-password');
 initEyeHUD('eye-confirm', 'confirm-password');
 
 /**
- * Validación y envío de la nueva contraseña al servidor
+ * Validaciï¿½n y envï¿½o de la nueva contraseï¿½a al servidor
  */
 function validatePasswords() {
     const p1 = document.getElementById('new-password').value;
@@ -48,8 +48,28 @@ function validatePasswords() {
     if (p1.length < 8) {
         HotelAlert.fire({
             icon: 'warning',
-            title: 'SEGURIDAD D\u00C9BIL',
+            title: 'SEGURIDAD DÃ‰BIL',
             text: 'La clave debe contener al menos 8 caracteres.'
+        });
+        return;
+    }
+
+    if (p1.length > 25) {
+        HotelAlert.fire({
+            icon: 'warning',
+            title: 'SEGURIDAD EXCESIVA',
+            text: 'La clave no puede exceder 25 caracteres.'
+        });
+        return;
+    }
+
+    // Validar contraseÃ±a (letras + nÃºmeros + caracteres especiales)
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,25}$/;
+    if (!passwordRegex.test(p1)) {
+        HotelAlert.fire({
+            icon: 'warning',
+            title: 'CONTRASEÃ‘A INVÃLIDA',
+            text: 'La contraseÃ±a debe contener al menos una letra, un nÃºmero y un carÃ¡cter especial (@$!%*#?&).'
         });
         return;
     }
@@ -79,12 +99,12 @@ function validatePasswords() {
     })
         .then(response => {
             // Primero convertimos a JSON, sin importar si el status es 200 o 500
-            // ya que el controlador ahora siempre envía un objeto JSON.
+            // ya que el controlador ahora siempre envï¿½a un objeto JSON.
             return response.json();
         })
         .then(data => {
             if (data.success) {
-                // ÉXITO: Animación final y redirección
+                // ï¿½XITO: Animaciï¿½n final y redirecciï¿½n
                 HotelAlert.fire({
                     icon: 'success',
                     title: '\u00A1ACTUALIZADA!',
@@ -95,7 +115,7 @@ function validatePasswords() {
                     window.location.href = '/Home/Login';
                 });
             } else {
-                // ERROR LÓGICO: Muestra el mensaje enviado desde C# (ej: "Sesión expirada")
+                // ERROR Lï¿½GICO: Muestra el mensaje enviado desde C# (ej: "Sesiï¿½n expirada")
                 HotelAlert.fire({
                     icon: 'error',
                     title: 'ERROR DE SISTEMA',
@@ -104,8 +124,8 @@ function validatePasswords() {
             }
         })
         .catch(error => {
-            // ERROR DE RED/PARSING: Si el servidor falla catastróficamente
-            console.error('Error Crítico:', error);
+            // ERROR DE RED/PARSING: Si el servidor falla catastrï¿½ficamente
+            console.error('Error Crï¿½tico:', error);
             HotelAlert.fire({
                 icon: 'error',
                 title: 'ERROR DE CONEXI\u00D3N',

@@ -329,7 +329,7 @@ DÓNDE VER MIS RESERVAS:
 
 CÓMO CANCELAR/REPROGRAMAR UNA RESERVA:
 - Contacta directamente con nuestro equipo (opción disponible en el chat)
-- Solo se pueden cancelar reservas Pendiente o Confirmada
+- Solo se pueden cancelar reservas Pendiente o Activa
 
 CÓMO VER MI FACTURA:
 1. Ve a /Cliente/reservas
@@ -420,8 +420,8 @@ Aris:";
             var usuario = db.Usuario.Find(usuarioId);
             if (usuario == null) return "Cliente no encontrado en la base de datos.";
 
-            var reservasConfirmadas = db.Reserva
-                .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Confirmada")
+            var reservasProximas = db.Reserva
+                .Where(r => r.id_usuario == usuarioId && r.estado_reserva == "Activa")
                 .Include(r => r.Habitacion).ToList();
 
             var reservasActivas = db.Reserva
@@ -468,8 +468,8 @@ Aris:";
                 .Where(n => n != null).ToList();
 
             var idsReservasActivas = reservasActivas.Select(r => r.id_reserva).ToList();
-            var idsReservasConfirmadas = reservasConfirmadas.Select(r => r.id_reserva).ToList();
-            var allIdsReservas = idsReservasActivas.Concat(idsReservasConfirmadas).ToList();
+            var idsReservasProximas = reservasProximas.Select(r => r.id_reserva).ToList();
+            var allIdsReservas = idsReservasActivas.Concat(idsReservasProximas).ToList();
 
             var srvContratados = db.Reserva_Servicio
                 .Where(rs => allIdsReservas.Contains(rs.id_reserva))
@@ -477,16 +477,16 @@ Aris:";
                 .ToList();
 
             var ahora = DateTime.Now;
-            var proximasLlegadas = reservasConfirmadas
+            var proximasLlegadas = reservasProximas
                 .Where(r => r.fecha_ini_reserva >= ahora && r.fecha_ini_reserva <= ahora.AddHours(48))
                 .ToList();
 
             int totalReservas = db.Reserva.Count(r => r.id_usuario == usuarioId);
 
-            string blkConfirmadas = reservasConfirmadas.Any()
-                ? string.Join("\n", reservasConfirmadas.Select(r =>
+            string blkProximasReservas = reservasProximas.Any()
+                ? string.Join("\n", reservasProximas.Select(r =>
                     $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} ({r.fecha_ini_reserva:dd/MM} - {r.fecha_fin_reserva:dd/MM})"))
-                : "  Sin reservas confirmadas";
+                : "  Sin reservas proximas";
 
             string blkActivas = reservasActivas.Any()
                 ? string.Join("\n", reservasActivas.Select(r =>
@@ -503,7 +503,7 @@ Aris:";
                     $"  {r.Habitacion?.tipo_habitacion} [{r.estado_reserva}] ({r.fecha_ini_reserva:MMM yy})"))
                 : "  Sin historial";
 
-            string blkProximas = proximasLlegadas.Any()
+            string blkProximasLlegadas = proximasLlegadas.Any()
                 ? string.Join("\n", proximasLlegadas.Select(r =>
                     $"  #{r.id_reserva}: {r.Habitacion?.tipo_habitacion} - Llega {r.fecha_ini_reserva:dd/MM/yyyy HH:mm}"))
                 : "  No hay llegadas en las proximas 48 horas";
@@ -522,8 +522,8 @@ Aris:";
   Gasto historico: ${gastoTotal:N0} COP
 {(deudaTotal > 0 ? $"  Deuda pendiente: ${deudaTotal:N0} COP" : "")}
 
-RESERVAS CONFIRMADAS (proximas):
-{blkConfirmadas}
+RESERVAS PROXIMAS:
+{blkProximasReservas}
 
 RESERVAS ACTIVAS (en curso):
 {blkActivas}
@@ -532,7 +532,7 @@ RESERVAS PENDIENTES (por confirmar):
 {blkPendientes}
 
 CHECK-IN EXPRESS (proximas 48h):
-{blkProximas}
+{blkProximasLlegadas}
 
 HISTORIAL:
 {blkHistorial}

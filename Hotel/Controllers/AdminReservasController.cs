@@ -16,7 +16,7 @@ public class AdminReservasController : Controller
             {
                 // 1. Estadísticas
                 var totalReservas = db.Reserva.Count();
-                var activas = db.Reserva.Count(r => r.estado_reserva == "Confirmada");
+                var activas = db.Reserva.Count(r => r.estado_reserva == "Activa");
                 var pendientes = db.Reserva.Count(r => r.estado_reserva == "Pendiente");
                 var totalFacturado = db.Factura.Sum(f => (decimal?)f.total_factura) ?? 0;
 
