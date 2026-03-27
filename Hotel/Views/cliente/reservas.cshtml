@@ -1161,7 +1161,7 @@
                 if (currentReservaId) {
                     showConfirm('¿Cancelar reserva?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
                         if (result) {
-                            fetch('@Url.Action("Cancelar", "Reservas")', {
+                            fetch('@Url.Action("Cancelar", "ClienteReserva")', {
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -1197,7 +1197,7 @@
 
                     showConfirm('¿Cancelar reserva #' + codigo + '?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
                         if (result) {
-                            fetch('@Url.Action("Cancelar", "Reservas")', {
+                            fetch('@Url.Action("Cancelar", "ClienteReserva")', {
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -1276,48 +1276,6 @@
                 filterPills[0].classList.add('active');
                 applyFilters();
             });
-
-            function verificarTiempoCancelacion() {
-                const cards = document.querySelectorAll('.res-card');
-                cards.forEach(card => {
-                    const reservaId = card.dataset.reservaId;
-                    const cookieName = 'Reserva_' + reservaId + '_FechaPago';
-                    const cookie = document.cookie.split('; ').find(row => row.startsWith(cookieName + '='));
-                    
-                    if (cookie) {
-                        const fechaPagoStr = cookie.split('=')[1];
-                        const fechaPago = new Date(fechaPagoStr);
-                        const ahora = new Date();
-                        const horasTranscurridas = (ahora - fechaPago) / (1000 * 60 * 60);
-                        
-                        if (horasTranscurridas >= 2) {
-                            const btnCancelar = card.querySelector('.btn-cancelar');
-                            if (btnCancelar) {
-                                btnCancelar.style.display = 'none';
-                            }
-                        }
-                    }
-                });
-                
-                const btnCancelarPanel = document.getElementById('btn-cancelar-reserva-panel');
-                if (btnCancelarPanel && typeof currentReservaId !== 'undefined' && currentReservaId) {
-                    const cookieName = 'Reserva_' + currentReservaId + '_FechaPago';
-                    const cookie = document.cookie.split('; ').find(row => row.startsWith(cookieName + '='));
-                    
-                    if (cookie) {
-                        const fechaPagoStr = cookie.split('=')[1];
-                        const fechaPago = new Date(fechaPagoStr);
-                        const ahora = new Date();
-                        const horasTranscurridas = (ahora - fechaPago) / (1000 * 60 * 60);
-                        
-                        if (horasTranscurridas >= 2) {
-                            btnCancelarPanel.style.display = 'none';
-                        }
-                    }
-                }
-            }
-
-            verificarTiempoCancelacion();
         });
     </script>
 

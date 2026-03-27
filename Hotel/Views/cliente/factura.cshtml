@@ -424,7 +424,7 @@
                     if (reservaId) {
                         showConfirm('¿Cancelar reserva?', '¿Estás seguro de que deseas cancelar esta reserva? El proceso de reembolso será procesado en 3-5 días hábiles.', 'Sí, cancelar', 'Mantener reserva').then((result) => {
                             if (result) {
-                                fetch('@Url.Action("Cancelar", "Reservas")', {
+                                fetch('@Url.Action("Cancelar", "ClienteReserva")', {
                                     method: 'POST',
                                     headers: {
                                         'Content-Type': 'application/json',

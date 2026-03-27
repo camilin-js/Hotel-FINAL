@@ -522,7 +522,7 @@ function procesarPagoReal() {
     console.log('Enviando pago con datos:', pagoData);
 
     $.ajax({
-        url: '/Reservas/ProcesarPago',
+        url: '/ClienteReserva/ProcesarPago',
         type: 'POST',
         data: pagoData,
         dataType: 'json',

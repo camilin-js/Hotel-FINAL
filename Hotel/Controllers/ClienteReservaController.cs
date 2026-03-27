@@ -261,8 +261,7 @@ namespace Hotel.Controllers
                         TempData["Reserva_" + nuevaReserva.id_reserva + "_FechaCreacion"] = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
                         TempData.Keep();
 
-                        Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Value = fechaCreacion.ToString("yyyy-MM-dd HH:mm:ss");
-                        Response.Cookies["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"].Expires = fechaCreacion.AddHours(2);
+                        Session["Reserva_" + nuevaReserva.id_reserva + "_FechaPago"] = fechaCreacion;
 
                         TempData["ReservaConfirmada"] = nuevaReserva;
                         TempData["Factura"] = factura;
@@ -332,22 +331,17 @@ namespace Hotel.Controllers
                         return Json(new { success = false, message = "No se puede cancelar una reserva finalizada" });
                     }
 
-                    string fechaPagoKey = "Reserva_" + reserva.id_reserva + "_FechaPago";
-                    var cookie = Request.Cookies[fechaPagoKey];
-                    DateTime? fechaPago = null;
+                    var fechaPago = Session["Reserva_" + reserva.id_reserva + "_FechaPago"] as DateTime?;
 
-                    if (cookie != null && !string.IsNullOrEmpty(cookie.Value))
-                    {
-                        fechaPago = DateTime.Parse(cookie.Value);
-                        TimeSpan tiempoTranscurrido = DateTime.Now - fechaPago.Value;
-                        if (tiempoTranscurrido.TotalHours >= 2)
-                        {
-                            return Json(new { success = false, message = "No puedes cancelar la reserva después de 2 horas de su confirmación de pago" });
-                        }
-                    }
-                    else
+                    if (fechaPago == null)
                     {
                         return Json(new { success = false, message = "No se puede verificar el tiempo de cancelación. Contacte al soporte." });
+                    }
+
+                    TimeSpan tiempoTranscurrido = DateTime.Now - fechaPago.Value;
+                    if (tiempoTranscurrido.TotalHours >= 2)
+                    {
+                        return Json(new { success = false, message = "No puedes cancelar la reserva después de 2 horas de su confirmación de pago" });
                     }
 
                     reserva.estado_reserva = "Cancelada";
