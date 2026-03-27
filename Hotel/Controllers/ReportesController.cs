@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
 using Hotel.Models.Reportes;
+using Hotel.Reports;
 
 namespace Hotel.Controllers
 {
@@ -37,13 +38,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteOcupacion.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteOcupacion.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = db.Habitacion
                     .GroupBy(h => 1)
                     .Select(g => new OcupacionViewModel
@@ -55,6 +49,7 @@ namespace Hotel.Controllers
                         FechaReporte = DateTime.Now
                     }).ToList();
 
+                rd = new ReporteOcupacion();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -78,13 +73,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteReservasEstado.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteReservasEstado.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = db.Reserva
                     .GroupBy(r => r.estado_reserva)
                     .Select(g => new ReservasEstadoViewModel
@@ -93,6 +81,7 @@ namespace Hotel.Controllers
                         Total = g.Count()
                     }).ToList();
 
+                rd = new ReporteReservasEstado();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -116,13 +105,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteFacturacion.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteFacturacion.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = db.Factura
                     .GroupBy(f => f.estado_pago)
                     .Select(g => new FacturacionViewModel
@@ -132,6 +114,7 @@ namespace Hotel.Controllers
                         FechaImpreso = DateTime.Now
                     }).ToList();
 
+                rd = new ReporteFacturacion();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -155,13 +138,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteTopClientes.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteTopClientes.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = (from u in db.Usuario
                             where u.rol_usuario == "Cliente"
                             join r in db.Reserva on u.id_usuario equals r.id_usuario
@@ -176,6 +152,7 @@ namespace Hotel.Controllers
                                 NumReservas = g.Count()
                             }).ToList();
 
+                rd = new ReporteTopClientes();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -199,13 +176,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteServicios.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteServicios.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = (from s in db.Servicio
                             join rs in db.Reserva_Servicio on s.id_servicio equals rs.id_servicio
                             group rs by new { s.nombre_servicio, s.tipo_servicio } into g
@@ -218,6 +188,7 @@ namespace Hotel.Controllers
                                 IngresoTotal = g.Sum(x => x.cantidad * x.precio_unitario)
                             }).ToList();
 
+                rd = new ReporteServicios();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -241,13 +212,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteRendimientoAdmin.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteRendimientoAdmin.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = (from u in db.Usuario
                             where u.rol_usuario == "Administrador"
                             join h in db.Habitacion on u.id_usuario equals h.id_admin_creador
@@ -263,6 +227,7 @@ namespace Hotel.Controllers
                                 HabitacionesCreadas = g.Select(x => x.f.id_reserva).Distinct().Count()
                             }).ToList();
 
+                rd = new ReporteRendimientoAdmin();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -286,13 +251,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteHuespedesActuales.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteHuespedesActuales.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var hoy = DateTime.Now.Date;
                 var datos = (from r in db.Reserva
                             where r.estado_reserva == "Activa"
@@ -309,6 +267,7 @@ namespace Hotel.Controllers
                                 FechaFin = r.fecha_fin_reserva
                             }).ToList();
 
+                rd = new ReporteHuespedesActuales();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
@@ -332,13 +291,6 @@ namespace Hotel.Controllers
             ReportDocument rd = new ReportDocument();
             try
             {
-                string reportPath = Path.Combine(Server.MapPath("~/Reports"), "ReporteMaestro.rpt");
-                if (!System.IO.File.Exists(reportPath))
-                {
-                    return Content("El archivo ReporteMaestro.rpt no existe. Crea el reporte en Crystal Reports.");
-                }
-                rd.Load(reportPath);
-
                 var datos = (from r in db.Reserva
                             join u in db.Usuario on r.id_usuario equals u.id_usuario
                             join h in db.Habitacion on r.id_habitacion equals h.id_habitacion
@@ -355,6 +307,7 @@ namespace Hotel.Controllers
                                 EstadoReserva = r.estado_reserva
                             }).ToList();
 
+                rd = new ReporteMaestro();
                 rd.SetDataSource(datos);
 
                 Stream stream = rd.ExportToStream(ExportFormatType.PortableDocFormat);
