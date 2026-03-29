@@ -48,6 +48,16 @@ namespace Hotel.Controllers
                     else if (reserva.estado_reserva == "Activa" && reserva.fecha_fin_reserva < DateTime.Now)
                     {
                         reserva.estado_reserva = "Finalizada";
+
+                        // Eliminar servicios asociados a la reserva finalizada
+                        var serviciosReserva = db.Reserva_Servicio
+                       .Where(rs => rs.id_reserva == reserva.id_reserva)
+                       .ToList();
+
+                        foreach (var servicio in serviciosReserva)
+                        {
+                            db.Reserva_Servicio.Remove(servicio);
+                        }
                     }
                 }
                 if (reservasPorActualizar.Any())
