@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HotelApp - Gestión de Estancias Inmersiva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.js"></script>
 
-    <link rel="stylesheet" href="~/Content/css/bienvenido.css">
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/bienvenido.css")">
 </head>
 <body>
     <div class="bg-grid"></div>
@@ -168,10 +168,10 @@
 
         <div class="footer-bottom">
             <div class="social-icons">
-                <i data-lucide="facebook"></i>
-                <i data-lucide="instagram"></i>
-                <i data-lucide="linkedin"></i>
-                <i data-lucide="twitter"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-twitter"></i>
             </div>
             <div class="copyright">
                 <p>&copy; 2026 HotelApp. Licencia Creative Commons 4.0.</p>
@@ -232,7 +232,7 @@
         </div>
     </div>
 
-    <script src="~/Scripts/js/bienvenido.js"></script>
+    <script src="@Url.Content("~/Scripts/js/bienvenido.js")"></script>
     <script>
         lucide.createIcons();
     </script>

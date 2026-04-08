@@ -8,14 +8,15 @@
     <meta name="description"
           content="Reserva las mejores habitaciones en Hotelapp. Suites de lujo, habitaciones dobles y servicios premium para una estancia inolvidable.">
     <title>Hotelapp – Reserva de Habitaciones</title>
-    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
-    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
-    <link rel="stylesheet" href="~/Content/clientecss/busqueda.css?v=@DateTime.Now.Ticks">
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/clientecss/cliente.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/clientecss/busqueda.css?v=@DateTime.Now.Ticks")">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
           rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
-    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Eliminado lucide CDN -->
+    <script src="@Url.Content("~/Scripts/jquery-3.7.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
 </head>
 
 <body>
@@ -352,10 +353,10 @@
                     perfecta con nuestro sistema inteligente de gestión de habitaciones.
                 </p>
                 <div class="social-links">
-                    <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-                    <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                    <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
-                    <a href="#" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
 
@@ -416,10 +417,10 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="~/Scripts/Global/imagenes-habitacion.js"></script>
-    <script src="~/Scripts/Global/validaciones.js"></script>
-    <script src="~/Scripts/clientejs/cliente.js"></script>
-    <script src="~/Scripts/clientejs/busqueda.js?v=@DateTime.Now.Ticks"></script>
+    <script src="@Url.Content("~/Scripts/Global/imagenes-habitacion.js")"></script>
+    <script src="@Url.Content("~/Scripts/Global/validaciones.js")"></script>
+    <script src="@Url.Content("~/Scripts/clientejs/cliente.js")"></script>
+    <script src="@Url.Content("~/Scripts/clientejs/busqueda.js")?v=@DateTime.Now.Ticks"></script>
     <script>
         document.querySelectorAll('.card').forEach(function(card) {
             var categoria = card.dataset.categoria;

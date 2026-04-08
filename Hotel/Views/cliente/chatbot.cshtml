@@ -11,16 +11,17 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asistente Virtual - HotelApp</title>
-    <link rel="stylesheet" href="~/Content/bootstrap.min.css">
-    <link rel="stylesheet" href="~/Content/clientecss/cliente.css">
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/clientecss/cliente.css")">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
-    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Eliminado lucide CDN -->
+    <script src="@Url.Content("~/Scripts/jquery-3.7.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <link rel="stylesheet" href="~/Content/clientecss/chatbot.css">
+    <link rel="stylesheet" href="@Url.Content("~/Content/clientecss/chatbot.css")">
 </head>
 
 <body>
@@ -179,10 +180,10 @@
                     perfecta con nuestro sistema inteligente de gestión de habitaciones.
                 </p>
                 <div class="social-links">
-                    <a href="#" class="social-btn" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-                    <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                    <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
-                    <a href="#" class="social-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
 
@@ -239,8 +240,8 @@
         </div>
     </footer>
 
-    <script src="~/Scripts/clientejs/cliente.js"></script>
-    <script src="~/Scripts/clientejs/chatbot.js"></script>
+    <script src="@Url.Content("~/Scripts/clientejs/cliente.js")"></script>
+    <script src="@Url.Content("~/Scripts/clientejs/chatbot.js")"></script>
 </body>
 
 </html>
