@@ -69,7 +69,7 @@ function fmt(num) {
 }
 
 /** Muestra una notificación tipo toast */
-function showToastPagoPago(mensaje, tipo = 'info') {
+function showToastPago(mensaje, tipo = 'info') {
     const iconos = { info: 'info', success: 'check-circle', error: 'alert-triangle' };
     const toast = document.createElement('div');
     toast.className = `toast-pago toast-${tipo}`;
