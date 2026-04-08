@@ -5,9 +5,40 @@ using System.Web.Mvc;
 using System.Data.Entity;
 using Hotel;
 using Hotel.Helpers;
+using System.IO;
+using System.Text;
+using Rotativa;
 
 namespace Hotel.Controllers
 {
+    public class ServicioPdfModel
+    {
+        public string Nombre { get; set; }
+        public int Cantidad { get; set; }
+        public decimal PrecioUnitario { get; set; }
+        public decimal Total { get; set; }
+    }
+
+    public class FacturaPdfModel
+    {
+        public int IdReserva { get; set; }
+        public string FechaActual { get; set; }
+        public string NombreCliente { get; set; }
+        public string DocumentoCliente { get; set; }
+        public string EmailCliente { get; set; }
+        public string TelefonoCliente { get; set; }
+        public string TipoHabitacion { get; set; }
+        public string FechaCheckin { get; set; }
+        public string FechaCheckout { get; set; }
+        public int Noches { get; set; }
+        public decimal PrecioNoche { get; set; }
+        public decimal SubtotalHabitacion { get; set; }
+        public List<ServicioPdfModel> Servicios { get; set; }
+        public decimal Subtotal { get; set; }
+        public decimal Iva { get; set; }
+        public decimal Total { get; set; }
+    }
+
     public class ClienteReservaController : Controller
     {
         public ActionResult Index()
@@ -443,7 +474,10 @@ namespace Hotel.Controllers
             return View("~/Views/cliente/factura.cshtml");
         }
 
+<<<<<<< Updated upstream
         [HttpGet]
+=======
+>>>>>>> Stashed changes
         public ActionResult DescargarFacturaPDF(int id)
         {
             int idUsuario = SesionUsuario.ObtenerId(Session);
@@ -458,6 +492,11 @@ namespace Hotel.Controllers
                 using (var db = new HOTEL0Entities())
                 {
                     var reserva = db.Reserva
+<<<<<<< Updated upstream
+=======
+                        .Include(r => r.Habitacion)
+                        .Include(r => r.Factura)
+>>>>>>> Stashed changes
                         .FirstOrDefault(r => r.id_reserva == id && r.id_usuario == idUsuario);
 
                     if (reserva == null)
@@ -465,16 +504,99 @@ namespace Hotel.Controllers
                         return HttpNotFound("Reserva no encontrada");
                     }
 
+<<<<<<< Updated upstream
                     var generador = new GenerarFacturaPDF();
                     byte[] pdfBytes = generador.GenerarPDF(id);
 
                     string fileName = $"Factura_Hotelapp_{id}_{DateTime.Now:yyyyMMdd}.pdf";
                     return File(pdfBytes, "application/pdf", fileName);
+=======
+                    var factura = reserva.Factura.FirstOrDefault();
+                    if (factura == null)
+                    {
+                        return HttpNotFound("Factura no encontrada");
+                    }
+
+                    var usuario = db.Usuario.Find(idUsuario);
+                    var servicios = db.Reserva_Servicio
+                        .Include(rs => rs.Servicio)
+                        .Where(rs => rs.id_reserva == id)
+                        .ToList();
+
+                    int noches = (reserva.fecha_fin_reserva - reserva.fecha_ini_reserva).Days;
+                    decimal precioNoche = reserva.Habitacion != null ? reserva.Habitacion.precio_habitacion : 0;
+                    decimal subtotalHabitacion = precioNoche * noches;
+                    decimal totalServicios = servicios.Sum(s => s.precio_unitario * s.cantidad);
+                    decimal subtotal = subtotalHabitacion + totalServicios;
+                    decimal iva = Math.Round(subtotal * 0.19m, 2);
+                    decimal total = subtotal + iva;
+
+                    string nombreCliente = usuario != null ? (usuario.nombre_usuario + " " + usuario.apellido_usuario) : "";
+                    string documentoCliente = usuario != null ? (usuario.tipo_id_usuario + " " + usuario.numero_id_usuario) : "";
+                    string emailCliente = usuario != null ? usuario.correo_usuario : "";
+                    string telefonoCliente = usuario != null ? usuario.telefono_usuario : "";
+                    string tipoHabitacion = reserva.Habitacion != null ? reserva.Habitacion.tipo_habitacion : "";
+                    string fechaCheckin = reserva.fecha_ini_reserva.ToString("dd/MM/yyyy");
+                    string fechaCheckout = reserva.fecha_fin_reserva.ToString("dd/MM/yyyy");
+                    string fechaActual = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+
+                    var serviciosList = servicios.Select(s => new ServicioPdfModel
+                    {
+                        Nombre = s.Servicio != null ? s.Servicio.nombre_servicio : "Servicio",
+                        Cantidad = s.cantidad,
+                        PrecioUnitario = s.precio_unitario,
+                        Total = s.precio_unitario * s.cantidad
+                    }).ToList();
+
+                    var pdfModel = new FacturaPdfModel
+                    {
+                        IdReserva = id,
+                        FechaActual = fechaActual,
+                        NombreCliente = nombreCliente,
+                        DocumentoCliente = documentoCliente,
+                        EmailCliente = emailCliente,
+                        TelefonoCliente = telefonoCliente,
+                        TipoHabitacion = tipoHabitacion,
+                        FechaCheckin = fechaCheckin,
+                        FechaCheckout = fechaCheckout,
+                        Noches = noches,
+                        PrecioNoche = precioNoche,
+                        SubtotalHabitacion = subtotalHabitacion,
+                        Servicios = serviciosList,
+                        Subtotal = subtotal,
+                        Iva = iva,
+                        Total = total
+                    };
+
+                    return new Rotativa.ViewAsPdf("FacturaPdf", pdfModel)
+                    {
+                        FileName = "Factura_" + id + ".pdf",
+                        PageSize = Rotativa.Options.Size.A4,
+                        PageOrientation = Rotativa.Options.Orientation.Portrait
+                    };
+>>>>>>> Stashed changes
                 }
             }
             catch (Exception ex)
             {
+<<<<<<< Updated upstream
                 return Json(new { success = false, message = "Error al generar PDF: " + ex.Message }, JsonRequestBehavior.AllowGet);
+=======
+                return Content("Error al generar factura: " + ex.Message);
+            }
+        }
+
+        private string RenderRazorViewToString(string viewName, object model)
+        {
+            ViewData.Model = model;
+            using (var sw = new System.IO.StringWriter())
+            {
+                var viewResult = ViewEngines.Engines.FindPartialView(ControllerContext, viewName);
+                var viewContext = new ViewContext(ControllerContext, viewResult.View, ViewData, TempData, sw);
+                viewResult.View.Render(viewContext, sw);
+                viewResult.ViewEngine.ReleaseView(ControllerContext, viewResult.View);
+                return sw.GetStringBuilder().ToString();
+>>>>>>> Stashed changes
             }
         }
     }

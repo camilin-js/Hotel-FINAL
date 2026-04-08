@@ -681,12 +681,31 @@ function poblarFactura(r, p) {
     setEl('fact-subtotal', 'textContent', fmt(subtotal));
     setEl('fact-iva', 'textContent', fmt(iva));
     setEl('fact-total', 'textContent', fmt(total));
-
-    // Botón descargar (PDF demo)
+    
+    // Botón descargar PDF
     const btnDescargar = document.getElementById('btn-descargar');
     if (btnDescargar) {
-        btnDescargar.addEventListener('click', function () {
-            showToastPago('Generando PDF... (función disponible en producción)', 'info');
+        btnDescargar.addEventListener('click', function (e) {
+            e.preventDefault();
+            const urlParams = new URLSearchParams(window.location.search);
+            const reservaId = urlParams.get('id');
+            
+            console.log('Reserva ID:', reservaId);
+            
+            if (reservaId) {
+                window.location.href = '/ClienteReserva/DescargarFacturaPDF?id=' + reservaId;
+            } else {
+                // Intentar obtener de otras fuentes
+                const pathParts = window.location.pathname.split('/');
+                const possibleId = pathParts[pathParts.length - 1];
+                console.log('Possible ID from URL:', possibleId);
+                
+                if (possibleId && !isNaN(possibleId)) {
+                    window.location.href = '/ClienteReserva/DescargarFacturaPDF?id=' + possibleId;
+                } else {
+                    showToastPago('No se pudo obtener el ID de la factura', 'error');
+                }
+            }
         });
     }
 
